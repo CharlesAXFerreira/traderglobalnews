@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escritório virtual de traders | TraderGlobalNews</title>
+  <meta name="description" content="Escritório virtual em 3D: cada conta MT5 conectada vira uma mesa com um trader operando, e os resultados aparecem ao vivo. Sem pedir senha.">
+  <meta property="og:title" content="Escritório virtual de traders | TraderGlobalNews">
+  <meta property="og:description" content="Cada conta MT5 conectada vira uma mesa com um trader operando, e os resultados aparecem ao vivo.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261128o">
+  <link rel="stylesheet" href="assets/escritorio.css?v=20261128e1">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1 class="hl">Escritório virtual <span class="of-badge" id="of-modo" hidden>exemplo</span></h1>
+    <p>Cada conta MT5 conectada ganha uma mesa e um trader. Quem está com posição aberta aparece digitando; quem está desconectado deixa a cadeira vazia. Os números de cada conta ficam logo abaixo.</p>
+  </div>
+
+  <section class="of-stage" aria-label="Escritório em 3D">
+    <div id="office" class="of-canvas"></div>
+    <p class="of-hint">Arraste para girar, use a roda ou dois dedos para o zoom, toque numa mesa para ver a conta.</p>
+    <div class="of-pick" id="of-pick" hidden></div>
+  </section>
+
+  <div class="dash" id="of-resumo"></div>
+
+  <section class="of-results">
+    <div class="of-results-head">
+      <h2 class="hl">Resultados das contas</h2>
+      <div class="filters" role="group" aria-label="Organizar contas">
+        <label class="small muted" for="of-ordem">Ordenar por</label>
+        <select id="of-ordem" class="of-select">
+          <option value="mes">Ganho no mês</option>
+          <option value="total">Ganho desde o início</option>
+          <option value="hoje">Resultado de hoje</option>
+          <option value="nome">Nome</option>
+        </select>
+        <select id="of-tipo" class="of-select" aria-label="Tipo de conta">
+          <option value="">Todas as contas</option>
+          <option value="real">Só contas reais</option>
+          <option value="demo">Só contas demo</option>
+        </select>
+      </div>
+    </div>
+    <div class="of-cards" id="of-cards"></div>
+  </section>
+
+  <section class="tool of-connect" id="conectar">
+    <h2 class="hl">Conecte a sua conta MT5</h2>
+    <p>Você não entrega senha a ninguém. Um robô de leitura roda no seu próprio MetaTrader 5 e manda só os números para cá.</p>
+    <ol>
+      <li><strong>Peça o seu código de conexão.</strong> Cada conta tem um código próprio. Ele só serve para enviar os números daquela mesa e pode ser trocado a qualquer hora.</li>
+      <li><strong>Baixe o robô</strong> <a href="mt5/TGN_Escritorio.mq5" download>TGN_Escritorio.mq5</a> e coloque na pasta <code>MQL5/Experts</code> do seu MT5 (Arquivo, Abrir pasta de dados).</li>
+      <li><strong>Libere o envio:</strong> em Ferramentas, Opções, Expert Advisors, marque "Permitir WebRequest" e adicione o endereço que vem junto com o código.</li>
+      <li><strong>Arraste o robô para qualquer gráfico</strong>, cole o código e confirme. Em até um minuto a sua mesa acende aqui.</li>
+    </ol>
+    <ul class="of-safe">
+      <li>O robô só lê. Ele não abre, não fecha e não muda nenhuma operação.</li>
+      <li>O site nunca recebe a sua senha, nem a senha de investidor, nem o número da conta.</li>
+      <li>Os resultados ficam públicos nesta página, com o apelido que você escolher.</li>
+      <li>Para sair, é só tirar o robô do gráfico. A mesa apaga em 10 minutos.</li>
+    </ul>
+    <p class="small muted" id="of-pedir">Os códigos ainda não estão sendo distribuídos. Esta página mostra contas de exemplo enquanto o escritório é montado.</p>
+  </section>
+
+  <p class="small muted" style="margin-top:18px">Resultados passados não garantem resultados futuros. Nada aqui é recomendação de compra ou venda. Os números vêm do próprio MT5 de cada trader e não são auditados pelo TraderGlobalNews.</p>
+</div></main>
+<script src="assets/common.js?v=20261128o"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="assets/escritorio.js?v=20261128e1"></script>
+</body>
+</html>
