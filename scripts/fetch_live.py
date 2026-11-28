@@ -42,8 +42,11 @@ def check(cid):
         headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8", "Cookie": "CONSENT=YES+1"},
     )
     html = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
-    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', html)
+    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', html) or \
+        re.search(r'"videoDetails":\{"videoId":"([\w-]{11})"', html)
     if not m:
+        c = re.search(r'<link rel="canonical"[^>]*>', html)
+        print(cid, len(html), c.group(0) if c else "sem canonical", "consent" in html[:3000])
         return None  # canal sem live agora
     live = '"isLiveNow":true' in html or '"isLive":true' in html
     embed = '"playableInEmbed":false' not in html
