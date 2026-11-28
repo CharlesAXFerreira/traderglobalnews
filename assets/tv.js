@@ -24,11 +24,16 @@
   let mode = st("tgnTvMode") || "1";
   let slots = st("tgnTvSlots");
   if (!Array.isArray(slots) || slots.length !== 4 || !slots.every(s => byId[s]))
-    slots = [CH[0].id, CH[1].id, CH[7].id, CH[8].id];
+    slots = null;
+  if (!slots) { const on = CH.filter(c => !known || (window.TGN_TV.live || {})[c.id]); const pool = on.length >= 4 ? on : CH; slots = [pool[0].id, pool[1].id, pool[2].id, pool[3].id]; }
   let active = Math.min(st("tgnTvActive") || 0, 3);
   const $s = document.getElementById("tv-screens"), $l = document.getElementById("tv-list"), $now = document.getElementById("tv-now");
   const watch = c => "https://www.youtube.com/channel/" + c.id + "/live";
-  const src = (c, muted) => "https://www.youtube.com/embed/live_stream?channel=" + c.id + "&autoplay=1&playsinline=1&rel=0" + (muted ? "&mute=1" : "");
+  const LIVE = (window.TGN_TV && window.TGN_TV.live) || {};
+  const known = Object.keys(LIVE).length > 0;
+  const isOn = c => !known || !!LIVE[c.id];
+  const src = (c, muted) => (LIVE[c.id] ? "https://www.youtube.com/embed/" + LIVE[c.id] + "?" : "https://www.youtube.com/embed/live_stream?channel=" + c.id + "&") +
+    "autoplay=1&playsinline=1&rel=0" + (muted ? "&mute=1" : "");
   const save = () => { st("tgnTvGroup", group); st("tgnTvMode", mode); st("tgnTvSlots", slots); st("tgnTvActive", active); };
 
   function screen(i) {
@@ -48,14 +53,17 @@
   }
   function renderNow() {
     const c = byId[slots[active]];
-    $now.innerHTML = '<div><span class="pill">AO VIVO</span> <strong>' + TGN.esc(c.n) + '</strong> <span class="muted">' + TGN.esc(c.d) + '</span>' +
+    $now.innerHTML = '<div>' + (isOn(c) ? '<span class="pill">AO VIVO</span>' : '<span class="pill off">FORA DO AR</span>') + ' <strong>' + TGN.esc(c.n) + '</strong> <span class="muted">' + TGN.esc(c.d) + '</span>' +
       (mode === "4" ? ' <span class="muted small">· clique numa tela e depois num canal para trocar</span>' : "") +
+      (known ? '<br><span class="muted small">Lista de canais ao vivo atualizada ' + TGN.esc(TGN.ago(window.TGN_TV.updated)) + "</span>" : "") +
       '</div><a class="btn" href="' + watch(c) + '" target="_blank" rel="noopener">Abrir no YouTube</a>';
   }
   function renderList() {
     const cur = slots[active];
-    $l.innerHTML = CH.filter(c => group === "all" || c.g === group).map(c =>
-      '<li><button data-id="' + c.id + '"' + (c.id === cur ? ' aria-current="true"' : "") + '><span class="tv-flag">' + (c.g === "br" ? "BR" : "INT") + '</span><span><strong>' + TGN.esc(c.n) + '</strong><em>' + TGN.esc(c.d) + '</em></span></button></li>').join("");
+    const list = CH.filter(c => group === "all" || c.g === group);
+    list.sort((a, b) => isOn(b) - isOn(a));
+    $l.innerHTML = list.map(c =>
+      '<li><button data-id="' + c.id + '"' + (c.id === cur ? ' aria-current="true"' : "") + (isOn(c) ? "" : ' class="off"') + '><span class="tv-flag">' + (c.g === "br" ? "BR" : "INT") + '</span><span><strong>' + TGN.esc(c.n) + '</strong><em>' + (known ? (isOn(c) ? '<b class="tv-on">● ao vivo</b> · ' : "fora do ar agora · ") : "") + TGN.esc(c.d) + '</em></span></button></li>').join("");
   }
   $l.addEventListener("click", e => {
     const b = e.target.closest("button[data-id]"); if (!b) return;
