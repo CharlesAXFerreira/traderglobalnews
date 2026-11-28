@@ -28,6 +28,8 @@ jobs:
       - name: Calcular dados do Painel (candles)
         run: python3 scripts/fetch_candles.py
         continue-on-error: true
+        env:
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
       - name: Salvar se mudou
         run: |
           git config user.name "tgn-bot"

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do trader de forex | TraderGlobalNews</title>
+  <meta name="description" content="Painel do trader: fase do mercado com contagem regressiva, bolsas abertas, volatilidade, movimento médio, radar de indicadores, pressão, sessões e mapa de volatilidade.">
+  <meta property="og:title" content="Painel do trader de forex | TraderGlobalNews">
+  <meta property="og:description" content="Painel do trader: fase do mercado com contagem regressiva, bolsas abertas, volatilidade, movimento médio, radar de indicadores, pressão, sessões e mapa de volatilidade.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261128e">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head"><h1 class="hl">Painel do trader</h1><p id="painel-upd">Tudo o que importa para decidir se é hora de operar.</p></div>
+  <div class="dash">
+    <section class="tool"><h2 class="hl">Momento do mercado</h2><div id="phase"></div></section>
+    <section class="tool"><h2 class="hl">Bolsas abertas agora</h2><table class="data compact" id="exch"></table>
+      <p class="small muted" style="margin:8px 0 0">Horário normal de pregão. Não considera feriados.</p></section>
+    <section class="tool"><h2 class="hl">Impacto alto nos próximos dias</h2><div class="tv" id="tv-impact" style="height:330px;border:0"></div></section>
+  </div>
+
+  <div class="pair-bar">
+    <div class="filters" id="pairs" role="group" aria-label="Escolher par"></div>
+    <div id="pair-head" class="pair-head"></div>
+  </div>
+
+  <div class="dash">
+    <section class="tool"><h2 class="hl">Volatilidade agora</h2><div id="vol" class="needs-data"></div></section>
+    <section class="tool"><h2 class="hl">Movimento médio em pips</h2><div id="ranges" class="needs-data"></div></section>
+    <section class="tool"><h2 class="hl">Pressão compradora e vendedora</h2><div id="press" class="needs-data"></div></section>
+  </div>
+  <div class="dash two">
+    <section class="tool"><h2 class="hl">Radar de indicadores: <span class="pair-name"></span></h2><div id="radar" class="needs-data"></div></section>
+    <section class="tool"><h2 class="hl">Sessões dos últimos dias</h2><div id="sessions" class="needs-data"></div>
+      <p class="small muted" style="margin:8px 0 0">Quantos pips cada sessão andou e para que lado fechou.</p></section>
+  </div>
+  <section class="tool" style="margin-top:24px"><h2 class="hl">Mapa de volatilidade: <span class="pair-name"></span></h2>
+    <p>Quanto o par costuma andar em cada hora de cada dia da semana. Quanto mais forte a cor, mais movimento.</p>
+    <div id="heat" class="needs-data"></div></section>
+  <p class="small muted" style="margin-top:18px">Tudo aqui é estatística e indicador automático. Não é recomendação de compra ou venda.</p>
+</div></main>
+<script src="data/painel.js?v=20261128e"></script>
+<script src="assets/common.js?v=20261128e"></script>
+<script src="assets/painel.js?v=20261128e"></script>
+</body>
+</html>

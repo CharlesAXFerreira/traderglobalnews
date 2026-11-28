@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261128d">
+  <link rel="stylesheet" href="assets/style.css?v=20261128e">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -23,14 +23,14 @@
   <section class="block" style="margin-top:32px"><h2 class="block-title hl">Visão rápida</h2>
     <div class="grid-3" id="minis"></div></section>
 </div></main>
-<script src="assets/common.js?v=20261128d"></script>
+<script src="assets/common.js?v=20261128e"></script>
 <script>
   let current = new URLSearchParams(location.search).get("s") || "FX:EURUSD";
   const pick = document.getElementById("pick");
   pick.innerHTML = TGN.SYMBOLS.map(s => `<button class="chip" type="button" data-s="${s.proName}">${s.title}</button>`).join("");
   function chart() {
     TGN.widgets = TGN.widgets.filter(w => w.target.id !== "tv-chart");
-    TGN.tv("tv-chart", "advanced-chart", { symbol: current, interval: "60", timezone: "America/Sao_Paulo", style: "1", autosize: true, allow_symbol_change: true, calendar: false, isTransparent: false, support_host: "https://www.tradingview.com" });
+    TGN.tv("tv-chart", "advanced-chart", { symbol: current, interval: "60", timezone: TGN.tz === "UTC" ? "Etc/UTC" : TGN.tz, style: "1", autosize: true, allow_symbol_change: true, calendar: false, isTransparent: false, support_host: "https://www.tradingview.com" });
     pick.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === current));
   }
   pick.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { current = c.dataset.s; history.replaceState(null, "", "?s=" + current); chart(); } });

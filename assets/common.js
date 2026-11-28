@@ -3,6 +3,7 @@
   const TGN = (window.TGN = {});
   const NAV = [
     ["index.html", "Início"],
+    ["painel.html", "Painel"],
     ["noticias.html", "Notícias"],
     ["cotacoes.html", "Cotações"],
     ["graficos.html", "Gráficos"],
@@ -40,7 +41,7 @@
     if (h < 24) return `há ${h} h`;
     return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
   };
-  TGN.hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) : "");
+  TGN.hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString("pt-BR", { timeZone: TGN.tz, hour: "2-digit", minute: "2-digit" }) : "");
   TGN.nf = (v, d = 2) => (v == null || isNaN(v) ? "–" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }));
   TGN.CATS = { forex: "Forex", mercados: "Mercados", geopolitica: "Geopolítica", bancos: "Bancos centrais" };
   const store = {
@@ -48,6 +49,17 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   };
   TGN.store = store;
+
+  /* Fuso horário escolhido pelo visitante (padrão: Brasília). */
+  TGN.TZS = [
+    ["America/Sao_Paulo", "Brasília"], ["America/Manaus", "Manaus"], ["America/Rio_Branco", "Rio Branco"], ["America/Noronha", "Noronha"],
+    ["Europe/Lisbon", "Lisboa"], ["Europe/London", "Londres"], ["America/New_York", "Nova York"], ["UTC", "UTC"],
+    ["Europe/Berlin", "Frankfurt"], ["Asia/Tokyo", "Tóquio"], ["Australia/Sydney", "Sydney"],
+  ];
+  TGN.tz = store.get("tgnTz", "America/Sao_Paulo");
+  if (!TGN.TZS.some((z) => z[0] === TGN.tz)) TGN.tz = "America/Sao_Paulo";
+  TGN.tzName = () => (TGN.TZS.find((z) => z[0] === TGN.tz) || [, "Brasília"])[1];
+  TGN.setTz = (tz) => { store.set("tgnTz", tz); location.reload(); };
 
   TGN.toast = function (msg) {
     let t = document.querySelector(".toast");
@@ -184,7 +196,8 @@
     const off = Date.UTC(q.y, q.m - 1, q.d, Math.floor(q.h), Math.round((q.h % 1) * 60)) - guess;
     return new Date(guess - off);
   }
-  const brtMin = (d) => { const p = parts("America/Sao_Paulo", d); return p.h * 60; };
+  const brtMin = (d) => { const p = parts(TGN.tz, d); return p.h * 60; };
+  TGN.parts = parts; TGN.atLocal = (tz, ref, h) => atLocal(tz, ref, h); TGN.tzMin = brtMin;
   function weekendClosed(d) {
     const ny = parts("America/New_York", d);
     return ny.wd === "Sat" || (ny.wd === "Fri" && ny.h >= 17) || (ny.wd === "Sun" && ny.h < 17);
@@ -199,7 +212,7 @@
     });
   };
   window.TGN_sessionStatus = (d) => TGN.sessions(d).map((s) => ({ ...s, open: s.isOpen }));
-  TGN.brtTime = (d) => d.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+  TGN.brtTime = (d) => d.toLocaleTimeString("pt-BR", { timeZone: TGN.tz, hour: "2-digit", minute: "2-digit" });
 
   function renderRail() {
     const el = document.getElementById("rail-track");
@@ -225,7 +238,13 @@
       const sunday = new Date(now.getTime() + ((7 - ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(ny.wd)) % 7) * 864e5);
       status = `Fechado. Abre domingo às ${TGN.brtTime(atLocal("America/New_York", sunday, 17))}`;
     } else status = open.length ? `Abertas: ${open.join(" e ")}` : "Entre sessões";
-    document.getElementById("rail-status").innerHTML = `<strong>Brasília ${TGN.brtTime(now)}</strong><span class="muted">${status}</span>`;
+    const st = document.getElementById("rail-status");
+    if (!st.querySelector("select")) {
+      st.innerHTML = `<strong><label class="sr" for="tz-pick">Fuso horário</label><select id="tz-pick" class="tz-pick" title="Escolher fuso horário">${TGN.TZS.map(([z, n]) => `<option value="${z}"${z === TGN.tz ? " selected" : ""}>${n}</option>`).join("")}</select> <span id="rail-clock"></span></strong><span class="muted" id="rail-msg"></span>`;
+      st.querySelector("select").addEventListener("change", (e) => TGN.setTz(e.target.value));
+    }
+    document.getElementById("rail-clock").textContent = TGN.brtTime(now);
+    document.getElementById("rail-msg").textContent = status;
   }
 
   /* ---------- montagem da página ---------- */
@@ -239,13 +258,13 @@
     <a class="icon-btn" href="noticias.html#busca" aria-label="Buscar notícias">${icon.search}</a>
     ${themeBtn()}
   </div></header>
-  <div class="rail" aria-label="Sessões do mercado de câmbio no horário de Brasília"><div class="wrap">
+  <div class="rail" aria-label="Sessões do mercado de câmbio no seu fuso horário"><div class="wrap">
     <div class="rail-status" id="rail-status"></div>
     <div class="rail-track" id="rail-track"></div>
   </div></div>
   <div class="ticker" id="ticker"></div>`;
 
-  const bottom = [["index.html", "Início", icon.home], ["noticias.html", "Notícias", icon.news], ["cotacoes.html", "Cotações", icon.chart], ["calendario.html", "Calendário", icon.cal]];
+  const bottom = [["index.html", "Início", icon.home], ["painel.html", "Painel", icon.cal], ["noticias.html", "Notícias", icon.news], ["cotacoes.html", "Cotações", icon.chart]];
   const bottomNav = `
   <nav class="bottom-nav" aria-label="Navegação rápida">
     ${bottom.map(([h, t, i]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ""}>${i}${t}</a>`).join("")}

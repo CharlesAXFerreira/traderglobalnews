@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Calcula os dados do Painel a partir de candles gratuitos e gera data/painel.js.
 
-Fonte dos candles: gráfico público do Yahoo Finance (sem chave). É uma fonte
-não oficial: se mudar ou bloquear, o script mantém o último arquivo bom.
+Fonte dos candles: Twelve Data, plano grátis (precisa de uma chave grátis
+guardada no GitHub como segredo TWELVEDATA_KEY). O plano grátis dá 800
+consultas por dia, então o Painel é recalculado a cada 2 horas.
+Sem a chave, ou se a fonte falhar, o script mantém o último arquivo bom.
 
 Para cada par calcula: tamanho médio dos movimentos, radar de indicadores em
 4 tempos gráficos, pressão compradora/vendedora, sessões dos últimos dias e o
@@ -10,8 +12,10 @@ mapa de volatilidade por dia da semana e horário (em UTC; o site converte).
 """
 import json
 import math
+import os
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,27 +26,30 @@ OUT = ROOT / "data"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 
 PAIRS = [
-    ("EURUSD", "EURUSD=X", 0.0001), ("GBPUSD", "GBPUSD=X", 0.0001), ("USDJPY", "JPY=X", 0.01),
-    ("AUDUSD", "AUDUSD=X", 0.0001), ("USDCAD", "CAD=X", 0.0001), ("USDCHF", "CHF=X", 0.0001),
-    ("NZDUSD", "NZDUSD=X", 0.0001), ("EURJPY", "EURJPY=X", 0.01), ("GBPJPY", "GBPJPY=X", 0.01),
-    ("EURGBP", "EURGBP=X", 0.0001), ("USDBRL", "BRL=X", 0.0001), ("XAUUSD", "GC=F", 0.1),
+    ("EURUSD", "EUR/USD", 0.0001), ("GBPUSD", "GBP/USD", 0.0001), ("USDJPY", "USD/JPY", 0.01),
+    ("AUDUSD", "AUD/USD", 0.0001), ("USDCAD", "USD/CAD", 0.0001), ("USDCHF", "USD/CHF", 0.0001),
+    ("NZDUSD", "NZD/USD", 0.0001), ("EURJPY", "EUR/JPY", 0.01), ("GBPJPY", "GBP/JPY", 0.01),
+    ("EURGBP", "EUR/GBP", 0.0001), ("USDBRL", "USD/BRL", 0.0001), ("XAUUSD", "XAU/USD", 0.1),
 ]
+KEY = os.environ.get("TWELVEDATA_KEY", "").strip()
+EVERY_MIN = 110  # recalcula no máximo a cada ~2 horas para caber no plano grátis
 SESSIONS = [("Tóquio", "Asia/Tokyo", 9, 18), ("Europa", "Europe/London", 8, 17), ("EUA", "America/New_York", 8, 17)]
 
 
-def chart(sym, interval, rng):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval={interval}&range={rng}"
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+def chart(sym, interval, size):
+    q = urllib.parse.urlencode({"symbol": sym, "interval": interval, "outputsize": size, "timezone": "UTC", "order": "ASC", "apikey": KEY})
+    req = urllib.request.Request("https://api.twelvedata.com/time_series?" + q, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=40) as r:
         j = json.loads(r.read().decode("utf-8"))
-    res = j["chart"]["result"][0]
-    q = res["indicators"]["quote"][0]
+    if j.get("status") != "ok":
+        raise ValueError(j.get("message", "resposta inválida")[:120])
     out = []
-    for i, t in enumerate(res.get("timestamp") or []):
-        o, h, l, c = q["open"][i], q["high"][i], q["low"][i], q["close"][i]
-        if None in (o, h, l, c) or h < l:
-            continue
-        out.append((t, o, h, l, c))
+    for v in j.get("values", []):
+        t = int(datetime.strptime(v["datetime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).timestamp())
+        o, h, l, c = (float(v[k]) for k in ("open", "high", "low", "close"))
+        if h >= l:
+            out.append((t, o, h, l, c))
+    time.sleep(8.5)  # plano grátis: até 8 consultas por minuto
     return out
 
 
@@ -222,10 +229,8 @@ def heatmap(h1, pip):
 
 
 def analyse(name, sym, pip):
-    m5 = chart(sym, "5m", "5d")
-    time.sleep(1)
-    h1 = chart(sym, "60m", "60d")
-    time.sleep(1)
+    m5 = chart(sym, "5min", 1500)
+    h1 = chart(sym, "1h", 1440)
     if len(m5) < 100 or len(h1) < 200:
         raise ValueError("poucos candles")
     m15, h4, d1 = resample(m5, 900), resample(h1, 14400), daily(h1)
@@ -265,11 +270,20 @@ def clean(o):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    old = {}
+    if not KEY:
+        print("Sem TWELVEDATA_KEY: Painel não recalculado.")
+        return
+    old, prev = {}, {}
     try:
-        old = {p["pair"]: p for p in json.loads((OUT / "painel.json").read_text(encoding="utf-8")).get("pairs", [])}
+        prev = json.loads((OUT / "painel.json").read_text(encoding="utf-8"))
+        old = {p["pair"]: p for p in prev.get("pairs", [])}
     except (OSError, ValueError):
         pass
+    if prev.get("updated"):
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(prev["updated"])).total_seconds() / 60
+        if age < EVERY_MIN:
+            print(f"Painel calculado há {age:.0f} min; próxima vez depois de {EVERY_MIN} min.")
+            return
     pairs, ok = [], 0
     for name, sym, pip in PAIRS:
         try:
