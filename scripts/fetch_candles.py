@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Calcula os dados do Painel a partir de candles gratuitos e gera data/painel.js.
+
+Fonte dos candles: gráfico público do Yahoo Finance (sem chave). É uma fonte
+não oficial: se mudar ou bloquear, o script mantém o último arquivo bom.
+
+Para cada par calcula: tamanho médio dos movimentos, radar de indicadores em
+4 tempos gráficos, pressão compradora/vendedora, sessões dos últimos dias e o
+mapa de volatilidade por dia da semana e horário (em UTC; o site converte).
+"""
+import json
+import math
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+
+PAIRS = [
+    ("EURUSD", "EURUSD=X", 0.0001), ("GBPUSD", "GBPUSD=X", 0.0001), ("USDJPY", "JPY=X", 0.01),
+    ("AUDUSD", "AUDUSD=X", 0.0001), ("USDCAD", "CAD=X", 0.0001), ("USDCHF", "CHF=X", 0.0001),
+    ("NZDUSD", "NZDUSD=X", 0.0001), ("EURJPY", "EURJPY=X", 0.01), ("GBPJPY", "GBPJPY=X", 0.01),
+    ("EURGBP", "EURGBP=X", 0.0001), ("USDBRL", "BRL=X", 0.0001), ("XAUUSD", "GC=F", 0.1),
+]
+SESSIONS = [("Tóquio", "Asia/Tokyo", 9, 18), ("Europa", "Europe/London", 8, 17), ("EUA", "America/New_York", 8, 17)]
+
+
+def chart(sym, interval, rng):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval={interval}&range={rng}"
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        j = json.loads(r.read().decode("utf-8"))
+    res = j["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    out = []
+    for i, t in enumerate(res.get("timestamp") or []):
+        o, h, l, c = q["open"][i], q["high"][i], q["low"][i], q["close"][i]
+        if None in (o, h, l, c) or h < l:
+            continue
+        out.append((t, o, h, l, c))
+    return out
+
+
+def resample(candles, seconds):
+    out, cur = [], None
+    for t, o, h, l, c in candles:
+        b = t - t % seconds
+        if cur and cur[0] == b:
+            cur = (b, cur[1], max(cur[2], h), min(cur[3], l), c)
+        else:
+            if cur:
+                out.append(cur)
+            cur = (b, o, h, l, c)
+    if cur:
+        out.append(cur)
+    return out
+
+
+def daily(candles):
+    """Dias de negociação do forex: fecham às 17h de Nova York."""
+    ny = ZoneInfo("America/New_York")
+    out, cur, key = [], None, None
+    for t, o, h, l, c in candles:
+        d = datetime.fromtimestamp(t, ny)
+        k = (d.date().toordinal() + (1 if d.hour >= 17 else 0))
+        if cur and key == k:
+            cur = (cur[0], cur[1], max(cur[2], h), min(cur[3], l), c)
+        else:
+            if cur:
+                out.append(cur)
+            cur, key = (t, o, h, l, c), k
+    if cur:
+        out.append(cur)
+    return out
+
+
+# ---------- indicadores ----------
+def ema(vals, n):
+    k, e, out = 2 / (n + 1), None, []
+    for v in vals:
+        e = v if e is None else v * k + e * (1 - k)
+        out.append(e)
+    return out
+
+
+def rsi(c, n=14):
+    if len(c) <= n:
+        return None
+    g = l = 0.0
+    for i in range(1, n + 1):
+        d = c[i] - c[i - 1]
+        g += max(d, 0); l += max(-d, 0)
+    g, l = g / n, l / n
+    for i in range(n + 1, len(c)):
+        d = c[i] - c[i - 1]
+        g = (g * (n - 1) + max(d, 0)) / n
+        l = (l * (n - 1) + max(-d, 0)) / n
+    return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
+
+
+def true_ranges(cs):
+    return [cs[i][2] - cs[i][3] if i == 0 else max(cs[i][2] - cs[i][3], abs(cs[i][2] - cs[i - 1][4]), abs(cs[i][3] - cs[i - 1][4])) for i in range(len(cs))]
+
+
+def wilder(vals, n):
+    if len(vals) < n:
+        return []
+    s = sum(vals[:n]) / n
+    out = [s]
+    for v in vals[n:]:
+        s = (s * (n - 1) + v) / n
+        out.append(s)
+    return out
+
+
+def atr(cs, n=14):
+    w = wilder(true_ranges(cs), n)
+    return w[-1] if w else None
+
+
+def adx(cs, n=14):
+    if len(cs) < 2 * n + 2:
+        return None, 0
+    pdm, mdm = [], []
+    for i in range(1, len(cs)):
+        up, dn = cs[i][2] - cs[i - 1][2], cs[i - 1][3] - cs[i][3]
+        pdm.append(up if up > dn and up > 0 else 0)
+        mdm.append(dn if dn > up and dn > 0 else 0)
+    tr = wilder(true_ranges(cs)[1:], n)
+    p, m = wilder(pdm, n), wilder(mdm, n)
+    dx, pdi, mdi = [], 0, 0
+    for a, b, t in zip(p, m, tr):
+        if t == 0:
+            continue
+        pdi, mdi = 100 * a / t, 100 * b / t
+        dx.append(0 if pdi + mdi == 0 else 100 * abs(pdi - mdi) / (pdi + mdi))
+    ax = wilder(dx, n)
+    return (ax[-1] if ax else None), (1 if pdi > mdi else -1)
+
+
+def cci(cs, n=20):
+    if len(cs) < n:
+        return None
+    tp = [(x[2] + x[3] + x[4]) / 3 for x in cs[-n:]]
+    m = sum(tp) / n
+    md = sum(abs(v - m) for v in tp) / n
+    return 0 if md == 0 else (tp[-1] - m) / (0.015 * md)
+
+
+def macd_hist(c):
+    if len(c) < 35:
+        return None, None
+    line = [a - b for a, b in zip(ema(c, 12), ema(c, 26))]
+    sig = ema(line, 9)
+    return line[-1] - sig[-1], line[-2] - sig[-2]
+
+
+def willr(cs, n=14):
+    if len(cs) < n:
+        return None
+    h, l = max(x[2] for x in cs[-n:]), min(x[3] for x in cs[-n:])
+    return -50 if h == l else -100 * (h - cs[-1][4]) / (h - l)
+
+
+def radar(cs, pip):
+    c = [x[4] for x in cs]
+    r, (a, adir), cc, (mh, mh_prev), w = rsi(c), adx(cs), cci(cs), macd_hist(c), willr(cs)
+    tr = true_ranges(cs)
+    at = wilder(tr, 14)
+    atr_now = at[-1] if at else None
+    atr_avg = (sum(at[-50:]) / len(at[-50:])) if at else None
+    sig = lambda v, lo, hi: None if v is None else (1 if v >= hi else -1 if v <= lo else 0)
+    return {
+        "rsi": {"v": r, "s": sig(r, 40, 60)},
+        "adx": {"v": a, "s": None if a is None else (adir if a >= 25 else 0)},
+        "cci": {"v": cc, "s": sig(cc, -100, 100)},
+        "macd": {"v": None if mh is None else mh / pip, "s": None if mh is None else (1 if mh > 0 and mh >= mh_prev else -1 if mh < 0 and mh <= mh_prev else 0)},
+        "atr": {"v": None if atr_now is None else atr_now / pip, "s": None if atr_now is None else (1 if atr_now > atr_avg * 1.1 else -1 if atr_now < atr_avg * 0.9 else 0)},
+        "wpr": {"v": w, "s": sig(w, -80, -20)},
+    }
+
+
+def avg_range(cs, pip, last):
+    xs = cs[-last:]
+    return None if not xs else sum(x[2] - x[3] for x in xs) / len(xs) / pip
+
+
+def sessions(m5, pip, days=5):
+    out = []
+    for name, tz, h0, h1 in SESSIONS:
+        z = ZoneInfo(tz)
+        by = {}
+        for t, o, h, l, c in m5:
+            d = datetime.fromtimestamp(t, z)
+            if d.weekday() >= 5 or not (h0 <= d.hour < h1):
+                continue
+            k = d.date().isoformat()
+            if k in by:
+                b = by[k]
+                by[k] = (b[0], b[1], max(b[2], h), min(b[3], l), c)
+            else:
+                by[k] = (t, o, h, l, c)
+        for k in sorted(by)[-days:]:
+            t, o, h, l, c = by[k]
+            out.append({"session": name, "date": k, "range": (h - l) / pip, "move": (c - o) / pip,
+                        "start": t, "open_pos": None if h == l else round(100 * (o - l) / (h - l), 1)})
+    return out
+
+
+def heatmap(h1, pip):
+    acc = [[[0, 0] for _ in range(24)] for _ in range(7)]
+    for t, o, h, l, c in h1:
+        d = datetime.fromtimestamp(t, timezone.utc)
+        a = acc[d.weekday()][d.hour]
+        a[0] += (h - l) / pip; a[1] += 1
+    return [[round(a[0] / a[1], 1) if a[1] else None for a in row] for row in acc]
+
+
+def analyse(name, sym, pip):
+    m5 = chart(sym, "5m", "5d")
+    time.sleep(1)
+    h1 = chart(sym, "60m", "60d")
+    time.sleep(1)
+    if len(m5) < 100 or len(h1) < 200:
+        raise ValueError("poucos candles")
+    m15, h4, d1 = resample(m5, 900), resample(h1, 14400), daily(h1)
+    last = h1[-1]
+    d = datetime.fromtimestamp(last[0], timezone.utc)
+    hm = heatmap(h1, pip)
+    typical = hm[d.weekday()][d.hour]
+    rng_last = (last[2] - last[3]) / pip
+    recent = h1[-24:]
+    up = sum(max(x[4] - x[1], 0) for x in recent)
+    dn = sum(max(x[1] - x[4], 0) for x in recent)
+    m5_recent = m5[-36:]
+    up5 = sum(max(x[4] - x[1], 0) for x in m5_recent)
+    dn5 = sum(max(x[1] - x[4], 0) for x in m5_recent)
+    return {
+        "pair": name, "pip": pip, "price": m5[-1][4], "time": m5[-1][0],
+        "day_change_pips": (m5[-1][4] - d1[-1][1]) / pip if d1 else None,
+        "ranges": {"M5": avg_range(m5, pip, 288), "H1": avg_range(h1, pip, 120), "H4": avg_range(h4, pip, 60), "D1": avg_range(d1[:-1], pip, 20)},
+        "today_range": (d1[-1][2] - d1[-1][3]) / pip if d1 else None,
+        "radar": {"M15": radar(m15, pip), "H1": radar(h1, pip), "H4": radar(h4, pip), "D1": radar(d1, pip)},
+        "pressure": {"H24": None if up + dn == 0 else round(100 * up / (up + dn), 1), "H3": None if up5 + dn5 == 0 else round(100 * up5 / (up5 + dn5), 1)},
+        "activity": {"last_hour_utc": last[0], "range": rng_last, "typical": typical, "ratio": None if not typical else round(rng_last / typical, 2)},
+        "sessions": sessions(m5, pip),
+        "heatmap": hm,
+    }
+
+
+def clean(o):
+    if isinstance(o, float):
+        return None if math.isnan(o) or math.isinf(o) else round(o, 5 if abs(o) < 10 else 2)
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [clean(v) for v in o]
+    return o
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    old = {}
+    try:
+        old = {p["pair"]: p for p in json.loads((OUT / "painel.json").read_text(encoding="utf-8")).get("pairs", [])}
+    except (OSError, ValueError):
+        pass
+    pairs, ok = [], 0
+    for name, sym, pip in PAIRS:
+        try:
+            pairs.append(clean(analyse(name, sym, pip)))
+            ok += 1
+            print(f"OK   {name}")
+        except Exception as e:
+            print(f"ERRO {name}: {e}", file=sys.stderr)
+            if name in old:
+                pairs.append(old[name])
+    if not pairs:
+        sys.exit(1)
+    data = {"updated": datetime.now(timezone.utc).isoformat(), "pairs": pairs}
+    js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    (OUT / "painel.json").write_text(js, encoding="utf-8")
+    (OUT / "painel.js").write_text("window.TGN_PAINEL = " + js + ";\n", encoding="utf-8")
+    print(f"{ok}/{len(PAIRS)} pares atualizados")
+
+
+if __name__ == "__main__":
+    main()
