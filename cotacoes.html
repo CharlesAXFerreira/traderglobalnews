@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotações de moedas, índices e commodities | TraderGlobalNews</title>
+  <meta name="description" content="Cotações ao vivo de moedas, índices, commodities, juros e criptomoedas, mapa de calor e cruzamentos das moedas.">
+  <meta property="og:title" content="Cotações de moedas, índices e commodities | TraderGlobalNews">
+  <meta property="og:description" content="Cotações ao vivo de moedas, índices, commodities, juros e criptomoedas, mapa de calor e cruzamentos das moedas.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head"><h1 class="hl">Cotações</h1><p>Preços com atraso de alguns minutos em alguns mercados. Toque num ativo para ver o gráfico.</p></div>
+  <div class="layout">
+    <div class="stack">
+      <div class="tv" id="tv-quotes" style="height:620px"></div>
+      <div class="grid-2">
+        <section class="block"><h2 class="block-title hl">Força das moedas</h2><div class="tv" id="tv-heat" style="height:420px"></div></section>
+        <section class="block"><h2 class="block-title hl">Cruzamentos</h2><div class="tv" id="tv-cross" style="height:420px"></div></section>
+      </div>
+    </div>
+    <aside class="rail-col">
+      <section class="block"><h2 class="block-title hl">Indicadores do Brasil</h2><div class="panel" id="ind"></div></section>
+      <section class="block"><h2 class="block-title hl">Dólar e euro hoje</h2><div class="tv" id="tv-usdbrl" style="height:380px"></div></section>
+    </aside>
+  </div>
+</div></main>
+<script src="data/market.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/market.js"></script>
+<script>
+  const g = (n, l) => ({ name: n, symbols: l.map(([s, d]) => ({ name: s, displayName: d })) });
+  TGN.tv("tv-quotes", "market-quotes", { width: "100%", height: "100%", showSymbolLogo: true, symbolsGroups: [
+    g("Principais", [["FX:EURUSD","EUR/USD"],["FX:GBPUSD","GBP/USD"],["FX:USDJPY","USD/JPY"],["FX:USDCHF","USD/CHF"],["FX:AUDUSD","AUD/USD"],["FX:USDCAD","USD/CAD"],["FX:NZDUSD","NZD/USD"],["TVC:DXY","Índice dólar"]]),
+    g("Real e emergentes", [["FX_IDC:USDBRL","USD/BRL"],["FX_IDC:EURBRL","EUR/BRL"],["FX_IDC:USDMXN","USD/MXN"],["FX_IDC:USDZAR","USD/ZAR"],["FX_IDC:USDTRY","USD/TRY"],["FX:USDCNH","USD/CNH"],["FX_IDC:USDCLP","USD/CLP"]]),
+    g("Cruzadas", [["FX:EURGBP","EUR/GBP"],["FX:EURJPY","EUR/JPY"],["FX:GBPJPY","GBP/JPY"],["FX:EURCHF","EUR/CHF"],["FX:AUDJPY","AUD/JPY"],["FX:EURAUD","EUR/AUD"]]),
+    g("Índices", [["FOREXCOM:SPXUSD","S&P 500"],["FOREXCOM:NSXUSD","Nasdaq 100"],["FOREXCOM:DJI","Dow Jones"],["BMFBOVESPA:IBOV","Ibovespa"],["XETR:DAX","DAX (Alemanha)"],["TVC:NI225","Nikkei"]]),
+    g("Commodities", [["OANDA:XAUUSD","Ouro"],["OANDA:XAGUSD","Prata"],["TVC:USOIL","Petróleo WTI"],["TVC:UKOIL","Petróleo Brent"],["CAPITALCOM:COPPER","Cobre"]]),
+    g("Juros", [["TVC:US02Y","EUA 2 anos"],["TVC:US10Y","EUA 10 anos"],["TVC:DE10Y","Alemanha 10 anos"],["TVC:JP10Y","Japão 10 anos"],["TVC:BR10Y","Brasil 10 anos"]]),
+    g("Cripto", [["BITSTAMP:BTCUSD","Bitcoin"],["BITSTAMP:ETHUSD","Ethereum"],["BINANCE:SOLUSDT","Solana"],["BINANCE:XRPUSDT","XRP"]])
+  ]});
+  const CUR = ["EUR","USD","JPY","GBP","CHF","AUD","CAD","NZD","CNY"];
+  TGN.tv("tv-heat", "forex-heat-map", { width: "100%", height: "100%", currencies: CUR });
+  TGN.tv("tv-cross", "forex-cross-rates", { width: "100%", height: "100%", currencies: CUR });
+  TGN.tv("tv-usdbrl", "symbol-overview", { symbols: [["Dólar","FX_IDC:USDBRL|1D"],["Euro","FX_IDC:EURBRL|1D"]], width: "100%", height: "100%", chartType: "area", lineWidth: 2, dateRanges: ["1d|1","1m|30","3m|60","12m|1D","60m|1W","all|1M"] });
+  TGN.renderIndicators("ind", window.TGN_MARKET || {});
+</script>
+</body>
+</html>

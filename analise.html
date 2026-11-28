@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análise técnica e posição dos grandes | TraderGlobalNews</title>
+  <meta name="description" content="Resumo de indicadores técnicos por par de moedas, rastreador de forex e o relatório COT com a posição dos grandes especuladores.">
+  <meta property="og:title" content="Análise técnica e posição dos grandes | TraderGlobalNews">
+  <meta property="og:description" content="Resumo de indicadores técnicos por par de moedas, rastreador de forex e o relatório COT com a posição dos grandes especuladores.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head"><h1 class="hl">Análise</h1><p>Sinais técnicos automáticos e a posição dos grandes participantes do mercado. Use como apoio, nunca como recomendação.</p></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="tec">Sinais técnicos</button>
+    <button role="tab" aria-selected="false" data-tab="cot">Posição dos grandes (COT)</button>
+    <button role="tab" aria-selected="false" data-tab="scr">Rastreador</button>
+  </div>
+  <section id="tab-tec" role="tabpanel">
+    <div class="filters" id="pick"></div>
+    <div class="grid-2">
+      <div class="tv" id="tv-ta" style="height:460px"></div>
+      <div>
+        <h2 class="block-title hl">Como ler</h2>
+        <p class="muted">O medidor junta médias móveis e osciladores (RSI, MACD, estocástico e outros) no tempo gráfico escolhido. "Compra forte" quer dizer que a maioria dos indicadores aponta alta naquele momento. Mude o tempo gráfico no próprio medidor: um sinal no 15 minutos pode ser o contrário do sinal no diário.</p>
+        <div class="tv" id="tv-ta-d" style="height:300px"></div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-cot" role="tabpanel" hidden>
+    <div class="layout">
+      <div id="cot-table"></div>
+      <aside><h2 class="block-title hl">O que é o COT</h2>
+        <p class="muted">Toda semana a CFTC, órgão que regula os futuros nos EUA, publica quantos contratos os grandes especuladores (fundos) têm comprados e vendidos em cada moeda.</p>
+        <p class="muted">Saldo positivo quer dizer que os fundos apostam na alta daquela moeda contra o dólar. Mudanças grandes de uma semana para outra e extremos históricos costumam chamar atenção.</p>
+        <p class="muted">Os dados são da terça-feira e saem na sexta, então mostram a tendência, não o dia.</p></aside>
+    </div>
+  </section>
+  <section id="tab-scr" role="tabpanel" hidden>
+    <div class="tv" id="tv-scr" style="height:620px"></div>
+  </section>
+</div></main>
+<script src="data/market.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/market.js"></script>
+<script>
+  let sym = "FX:EURUSD";
+  const pick = document.getElementById("pick");
+  pick.innerHTML = TGN.SYMBOLS.slice(0, 10).map(s => `<button class="chip" type="button" data-s="${s.proName}">${s.title}</button>`).join("");
+  function ta() {
+    TGN.widgets = TGN.widgets.filter(w => !["tv-ta","tv-ta-d"].includes(w.target.id));
+    TGN.tv("tv-ta", "technical-analysis", { interval: "1h", width: "100%", height: "100%", symbol: sym, showIntervalTabs: true, displayMode: "single" });
+    TGN.tv("tv-ta-d", "technical-analysis", { interval: "1D", width: "100%", height: "100%", symbol: sym, showIntervalTabs: false, displayMode: "single" });
+    pick.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === sym));
+  }
+  pick.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { sym = c.dataset.s; ta(); } });
+  ta();
+  TGN.renderCotTable("cot-table", window.TGN_MARKET || {});
+  let scr = false;
+  function tab(name) {
+    document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+    document.querySelectorAll("[role=tabpanel]").forEach(p => p.hidden = p.id !== "tab-" + name);
+    if (name === "scr" && !scr) { scr = true; TGN.tv("tv-scr", "screener", { width: "100%", height: "100%", defaultColumn: "overview", defaultScreen: "general", market: "forex", showToolbar: true }); }
+  }
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) { tab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); } });
+  if (["#cot", "#scr"].includes(location.hash)) tab(location.hash.slice(1));
+</script>
+</body>
+</html>

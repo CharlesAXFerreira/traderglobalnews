@@ -1,113 +1,281 @@
-/* Partes comuns a todas as páginas: cabeçalho, rodapé, sessões do mercado e widgets TradingView. */
+/* Partes comuns: cabeçalho, régua das sessões, tema, widgets TradingView, utilidades de notícias. */
 (function () {
-  const PAGES = [
-    ["index.html", "Notícias"],
-    ["calendario.html", "Calendário"],
+  const TGN = (window.TGN = {});
+  const NAV = [
+    ["index.html", "Início"],
+    ["noticias.html", "Notícias"],
+    ["cotacoes.html", "Cotações"],
     ["graficos.html", "Gráficos"],
+    ["calendario.html", "Calendário"],
+    ["analise.html", "Análise"],
     ["ferramentas.html", "Ferramentas"],
+    ["glossario.html", "Glossário"],
   ];
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const icon = {
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    news: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+    bookmarkOn: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>',
+  };
+  TGN.icon = icon;
 
-  // Sessões em horário local de cada praça (o navegador cuida do horário de verão).
-  const SESSIONS = [
-    { name: "Sydney", tz: "Australia/Sydney", open: 7, close: 16 },
-    { name: "Tóquio", tz: "Asia/Tokyo", open: 9, close: 18 },
-    { name: "Londres", tz: "Europe/London", open: 8, close: 17 },
-    { name: "Nova York", tz: "America/New_York", open: 8, close: 17 },
-  ];
+  /* ---------- utilidades ---------- */
+  TGN.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  TGN.safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
+  TGN.ago = function (iso) {
+    if (!iso) return "";
+    const m = Math.round((Date.now() - new Date(iso)) / 60000);
+    if (m < 1) return "agora";
+    if (m < 60) return `há ${m} min`;
+    const h = Math.round(m / 60);
+    if (h < 24) return `há ${h} h`;
+    return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+  };
+  TGN.hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) : "");
+  TGN.nf = (v, d = 2) => (v == null || isNaN(v) ? "–" : Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }));
+  TGN.CATS = { forex: "Forex", mercados: "Mercados", geopolitica: "Geopolítica", bancos: "Bancos centrais" };
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  };
+  TGN.store = store;
 
-  function localParts(tz, d) {
-    const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour12: false, weekday: "short", hour: "2-digit", minute: "2-digit" });
-    const p = Object.fromEntries(f.formatToParts(d).map((x) => [x.type, x.value]));
-    return { wd: p.weekday, h: (+p.hour % 24) + +p.minute / 60 };
-  }
-  // Forex fecha de sexta 17h até domingo 17h (horário de Nova York).
-  function forexWeekendClosed(d) {
-    const ny = localParts("America/New_York", d);
-    return ny.wd === "Sat" || (ny.wd === "Fri" && ny.h >= 17) || (ny.wd === "Sun" && ny.h < 17);
-  }
-  window.TGN_sessionStatus = function (d = new Date()) {
-    const weekend = forexWeekendClosed(d);
-    return SESSIONS.map((s) => {
-      const lp = localParts(s.tz, d);
-      const isWeekday = !["Sat", "Sun"].includes(lp.wd);
-      const open = !weekend && isWeekday && lp.h >= s.open && lp.h < s.close;
-      return { ...s, open };
-    });
+  TGN.toast = function (msg) {
+    let t = document.querySelector(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200);
   };
 
-  function renderTopbar() {
-    const now = new Date();
-    const st = window.TGN_sessionStatus(now);
-    const br = now.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
-    const el = document.getElementById("sessions");
-    if (el) {
-      el.innerHTML = st.map((s) => `<span class="session"><i class="dot ${s.open ? "open" : ""}"></i>${s.name}</span>`).join("");
+  /* Notícias salvas (ficam só neste navegador). */
+  TGN.saved = {
+    all: () => store.get("tgnSaved", []),
+    has: (link) => TGN.saved.all().some((x) => x.link === link),
+    toggle(it) {
+      let a = TGN.saved.all();
+      if (a.some((x) => x.link === it.link)) { a = a.filter((x) => x.link !== it.link); TGN.toast("Removida das salvas"); }
+      else { a.unshift(it); TGN.toast("Notícia salva"); }
+      store.set("tgnSaved", a.slice(0, 200));
+      document.dispatchEvent(new CustomEvent("tgn:saved"));
+    },
+  };
+
+  /* Assuntos acompanhados pelo trader. Conta quantas manchetes citam cada um. */
+  const TOPICS = [
+    ["Fed", /\b(fed|federal reserve|powell|fomc)\b/i], ["BCE", /\b(bce|ecb|lagarde)\b/i], ["Copom e Selic", /\b(copom|selic|galípolo)\b/i],
+    ["Dólar", /\b(dólar|dolar|dollar|usd)\b/i], ["Euro", /\b(euro|eur\/usd)\b/i], ["Iene", /\b(iene|yen|boj|usd\/jpy)\b/i], ["Libra", /\b(libra esterlina|pound|sterling|gbp)\b/i],
+    ["Ouro", /\b(ouro|gold)\b/i], ["Petróleo", /\b(petróleo|petroleo|oil|opep|opec|brent)\b/i], ["Bitcoin", /\b(bitcoin|btc|cripto)/i],
+    ["Inflação", /\b(inflação|inflation|ipca|cpi)\b/i], ["Juros", /\b(juros|rates?|treasur)/i], ["Tarifas", /\b(tarifa|tariff)/i],
+    ["China", /\b(china|chinês|chinesa|pequim|beijing|xi jinping)\b/i], ["EUA", /\b(eua|trump|casa branca|white house|washington)\b/i],
+    ["Rússia e Ucrânia", /\b(rússia|russia|ucrânia|ukraine|putin|zelensky|kremlin)\b/i], ["Oriente Médio", /\b(israel|gaza|irã|iran|hamas|hezbollah|líbano|síria|iêmen)\b/i],
+    ["Japão", /\b(japão|japan|tóquio|tokyo)\b/i], ["Europa", /\b(europa|europe|alemanha|germany|frança|france|ue)\b/i],
+    ["Ibovespa", /\b(ibovespa|b3)\b/i], ["Wall Street", /\b(wall street|s&p|nasdaq|dow jones)\b/i], ["Payroll e emprego", /\b(payroll|emprego|desemprego|jobs|nfp)\b/i],
+    ["América Latina", /\b(argentina|milei|venezuela|maduro|méxico|mexico|chile|colômbia)\b/i], ["Governo Lula", /\b(lula|haddad|fiscal|arcabouço)\b/i],
+  ];
+  TGN.TOPICS = TOPICS;
+  TGN.topicCounts = function (items, hours = 48) {
+    const since = Date.now() - hours * 3600e3;
+    const recent = items.filter((i) => !i.date || new Date(i.date) > since);
+    return TOPICS.map(([name, re]) => ({ name, n: recent.filter((i) => re.test(i.title + " " + (i.summary || ""))).length }))
+      .filter((t) => t.n > 1).sort((a, b) => b.n - a.n);
+  };
+  TGN.topicRegex = (name) => (TOPICS.find((t) => t[0] === name) || [])[1];
+
+  /* HTML de uma notícia. variant: feed | list | timeline | lead | side */
+  TGN.item = function (it, variant = "feed") {
+    const { esc, safeUrl } = TGN;
+    const link = safeUrl(it.link);
+    const kicker = `<span class="kicker ${esc(it.category)}">${esc(TGN.CATS[it.category] || "")}</span>`;
+    const meta = `<div class="meta">${variant === "timeline" ? "" : kicker}<span class="src">${esc(it.source)}</span>${variant === "timeline" ? "" : `<span>${TGN.ago(it.date)}</span>`}${it.lang === "en" ? '<span class="en" title="Em inglês">EN</span>' : ""}</div>`;
+    const title = `<a href="${link}" target="_blank" rel="noopener">${esc(it.title)}</a>`;
+    const saved = TGN.saved.has(it.link);
+    const acts = `<div class="acts" data-link="${esc(it.link)}">
+      <button type="button" data-act="save" aria-pressed="${saved}" class="${saved ? "saved" : ""}" title="Salvar para ler depois">${saved ? icon.bookmarkOn : icon.bookmark}<span>${saved ? "Salva" : "Salvar"}</span></button>
+      <a href="https://wa.me/?text=${encodeURIComponent(it.title + " " + it.link)}" target="_blank" rel="noopener" title="Enviar no WhatsApp">${icon.wa}<span>WhatsApp</span></a>
+      <button type="button" data-act="share" title="Compartilhar">${icon.share}<span class="sr">Compartilhar</span></button>
+      ${it.lang === "en" ? `<a href="https://translate.google.com/translate?sl=en&tl=pt&u=${encodeURIComponent(it.link)}" target="_blank" rel="noopener">Traduzir</a>` : ""}
+    </div>`;
+    const summary = it.summary ? `<p>${esc(it.summary)}</p>` : "";
+    if (variant === "timeline") return `<article><time datetime="${esc(it.date || "")}">${TGN.hhmm(it.date)}</time><div>${meta}<h3>${title}</h3>${summary}</div></article>`;
+    if (variant === "list") return `<article>${meta}<h3>${title}</h3></article>`;
+    if (variant === "side") return `<article>${meta}<h3 class="hl">${title}</h3></article>`;
+    if (variant === "lead") return `<article class="lead-main">${it.image ? `<div class="pic" style="background-image:url('${esc(safeUrl(it.image))}')" role="img" aria-label=""></div>` : ""}${meta}<h2 class="hl">${title}</h2>${summary}${acts}</article>`;
+    return `<article class="${it.image ? "" : "noimg"}">${it.image ? `<img class="thumb" loading="lazy" src="${esc(safeUrl(it.image))}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">` : ""}<div>${meta}<h3>${title}</h3>${summary}${acts}</div></article>`;
+  };
+  TGN.byLink = {};
+  TGN.indexNews = (items) => items.forEach((i) => (TGN.byLink[i.link] = i));
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest(".acts [data-act]");
+    if (!b) return;
+    const link = b.closest(".acts").dataset.link;
+    const it = TGN.byLink[link] || TGN.saved.all().find((x) => x.link === link);
+    if (!it) return;
+    if (b.dataset.act === "save") {
+      TGN.saved.toggle(it);
+      const on = TGN.saved.has(link);
+      b.setAttribute("aria-pressed", on); b.classList.toggle("saved", on);
+      b.innerHTML = `${on ? icon.bookmarkOn : icon.bookmark}<span>${on ? "Salva" : "Salvar"}</span>`;
+    } else if (b.dataset.act === "share") {
+      if (navigator.share) { try { await navigator.share({ title: it.title, url: it.link }); } catch (err) {} }
+      else { try { await navigator.clipboard.writeText(it.link); TGN.toast("Link copiado"); } catch (err) { TGN.toast("Não foi possível copiar o link"); } }
     }
-    const clock = document.getElementById("clock");
-    if (clock) clock.textContent = `Brasília ${br}`;
+  });
+
+  /* ---------- tema ---------- */
+  const root = document.documentElement;
+  if (!root.dataset.theme) root.dataset.theme = store.get("tgnTheme", null) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  TGN.theme = () => root.dataset.theme;
+  function setTheme(t) {
+    root.dataset.theme = t; store.set("tgnTheme", t);
+    document.querySelectorAll(".theme").forEach((b) => { b.innerHTML = t === "dark" ? icon.sun : icon.moon; b.title = t === "dark" ? "Usar tema claro" : "Usar tema escuro"; });
+    TGN.widgets.forEach((w) => TGN.tv(w.target, w.name, w.config, true));
   }
 
-  const header = `
-  <div class="topbar"><div class="wrap">
-    <div class="sessions" id="sessions" title="Sessões do mercado forex (verde = aberta)"></div>
-    <div id="clock"></div>
-  </div></div>
-  <header class="site"><div class="wrap">
-    <a class="logo" href="index.html">Trader<span>Global</span>News<small>Forex · Mercados · Geopolítica</small></a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('nav.main').classList.toggle('open')">☰</button>
-    <nav class="main">${PAGES.map(([h, t]) => `<a href="${h}" class="${h === here ? "active" : ""}">${t}</a>`).join("")}</nav>
-  </div></header>
-  <div class="ticker" id="ticker"></div>`;
-
-  const footer = `
-  <footer class="site"><div class="wrap">
-    <div><strong>TraderGlobalNews</strong> · traderglobalnews.com.br</div>
-    <div><strong>Aviso de risco:</strong> negociar forex e CFDs envolve alto risco e pode resultar na perda de todo o capital.
-    O conteúdo deste site é informativo e não é recomendação de investimento.</div>
-    <div>As notícias pertencem às fontes citadas; mostramos apenas título, resumo curto e link para a matéria original.
-    Cotações, gráficos e calendário fornecidos por <a href="https://br.tradingview.com/" rel="noopener" target="_blank">TradingView</a>.
-    Câmbio de referência por <a href="https://frankfurter.dev/" rel="noopener" target="_blank">Frankfurter</a> (dados do BCE).</div>
-  </div></footer>`;
-
-  document.body.insertAdjacentHTML("afterbegin", header);
-  document.body.insertAdjacentHTML("beforeend", footer);
-  renderTopbar();
-  setInterval(renderTopbar, 30000);
-
-  /* Insere um widget gratuito do TradingView. name = nome do arquivo embed-widget-XXX.js */
-  window.tvWidget = function (target, name, config) {
+  /* ---------- widgets TradingView (grátis, com crédito obrigatório) ---------- */
+  TGN.widgets = [];
+  TGN.tv = function (target, name, config, rerender) {
     const box = typeof target === "string" ? document.getElementById(target) : target;
     if (!box) return;
+    if (!rerender) TGN.widgets.push({ target: box, name, config });
     box.innerHTML = "";
     const c = document.createElement("div");
-    c.className = "tradingview-widget-container";
-    c.style.height = "100%";
+    c.className = "tradingview-widget-container"; c.style.height = "100%";
     const w = document.createElement("div");
-    w.className = "tradingview-widget-container__widget";
-    w.style.height = "100%";
+    w.className = "tradingview-widget-container__widget"; w.style.height = "100%";
     c.appendChild(w);
     const s = document.createElement("script");
-    s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`;
-    s.async = true;
-    s.innerHTML = JSON.stringify(Object.assign({ locale: "br", colorTheme: "dark", isTransparent: true }, config));
-    c.appendChild(s);
-    box.appendChild(c);
+    s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`; s.async = true;
+    s.innerHTML = JSON.stringify(Object.assign({ locale: "br", colorTheme: TGN.theme(), isTransparent: true }, config));
+    c.appendChild(s); box.appendChild(c);
   };
-
-  window.TGN_SYMBOLS = [
-    { proName: "FX:EURUSD", title: "EUR/USD" },
-    { proName: "FX:GBPUSD", title: "GBP/USD" },
-    { proName: "FX:USDJPY", title: "USD/JPY" },
-    { proName: "FX_IDC:USDBRL", title: "USD/BRL" },
-    { proName: "FX:AUDUSD", title: "AUD/USD" },
-    { proName: "FX:USDCHF", title: "USD/CHF" },
-    { proName: "FX:USDCAD", title: "USD/CAD" },
-    { proName: "TVC:DXY", title: "Índice Dólar" },
-    { proName: "OANDA:XAUUSD", title: "Ouro" },
-    { proName: "TVC:USOIL", title: "Petróleo WTI" },
-    { proName: "FOREXCOM:SPXUSD", title: "S&P 500" },
-    { proName: "BITSTAMP:BTCUSD", title: "Bitcoin" },
+  TGN.SYMBOLS = [
+    { proName: "FX:EURUSD", title: "EUR/USD" }, { proName: "FX:GBPUSD", title: "GBP/USD" }, { proName: "FX:USDJPY", title: "USD/JPY" },
+    { proName: "FX_IDC:USDBRL", title: "USD/BRL" }, { proName: "FX:AUDUSD", title: "AUD/USD" }, { proName: "FX:USDCHF", title: "USD/CHF" },
+    { proName: "FX:USDCAD", title: "USD/CAD" }, { proName: "TVC:DXY", title: "Índice dólar" }, { proName: "OANDA:XAUUSD", title: "Ouro" },
+    { proName: "TVC:USOIL", title: "Petróleo WTI" }, { proName: "FOREXCOM:SPXUSD", title: "S&P 500" }, { proName: "BITSTAMP:BTCUSD", title: "Bitcoin" },
   ];
-  tvWidget("ticker", "ticker-tape", { symbols: window.TGN_SYMBOLS, showSymbolLogo: true, displayMode: "adaptive" });
+  window.TGN_SYMBOLS = TGN.SYMBOLS;
+
+  /* ---------- sessões do mercado ---------- */
+  const SESSIONS = [
+    { name: "Sydney", tz: "Australia/Sydney", open: 7, close: 16, row: 0 },
+    { name: "Tóquio", tz: "Asia/Tokyo", open: 9, close: 18, row: 1 },
+    { name: "Londres", tz: "Europe/London", open: 8, close: 17, row: 0 },
+    { name: "Nova York", tz: "America/New_York", open: 8, close: 17, row: 1 },
+  ];
+  function parts(tz, d) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour12: false, weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(d).map((x) => [x.type, x.value]));
+    return { wd: p.weekday, y: +p.year, m: +p.month, d: +p.day, h: (+p.hour % 24) + +p.minute / 60 };
+  }
+  // instante (Date) em que o relógio do fuso tz marca "hora" no dia local de "ref"
+  function atLocal(tz, ref, hour) {
+    const p = parts(tz, ref);
+    const guess = Date.UTC(p.y, p.m - 1, p.d, hour);
+    const q = parts(tz, new Date(guess));
+    const off = Date.UTC(q.y, q.m - 1, q.d, Math.floor(q.h), Math.round((q.h % 1) * 60)) - guess;
+    return new Date(guess - off);
+  }
+  const brtMin = (d) => { const p = parts("America/Sao_Paulo", d); return p.h * 60; };
+  function weekendClosed(d) {
+    const ny = parts("America/New_York", d);
+    return ny.wd === "Sat" || (ny.wd === "Fri" && ny.h >= 17) || (ny.wd === "Sun" && ny.h < 17);
+  }
+  TGN.sessions = function (d = new Date()) {
+    const wk = weekendClosed(d);
+    return SESSIONS.map((s) => {
+      const lp = parts(s.tz, d);
+      const open = !wk && !["Sat", "Sun"].includes(lp.wd) && lp.h >= s.open && lp.h < s.close;
+      const o = atLocal(s.tz, d, s.open), c = atLocal(s.tz, d, s.close);
+      return { ...s, isOpen: open, startMin: brtMin(o), endMin: brtMin(c), openAt: o, closeAt: c };
+    });
+  };
+  window.TGN_sessionStatus = (d) => TGN.sessions(d).map((s) => ({ ...s, open: s.isOpen }));
+  TGN.brtTime = (d) => d.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+
+  function renderRail() {
+    const el = document.getElementById("rail-track");
+    if (!el) return;
+    const now = new Date();
+    const ss = TGN.sessions(now);
+    const pct = (m) => (m / 1440) * 100;
+    const rows = [0, 1].map((r) => {
+      const spans = ss.filter((s) => s.row === r).map((s) => {
+        const segs = s.endMin > s.startMin ? [[s.startMin, s.endMin]] : [[s.startMin, 1440], [0, s.endMin]];
+        const main = segs.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
+        return segs.map((g) => `<span class="${s.isOpen ? "on" : ""}" style="left:${pct(g[0])}%;width:${pct(g[1] - g[0])}%"></span>${g === main ? `<em class="lb" style="left:${pct(g[0])}%">${s.name}</em>` : ""}`).join("");
+      }).join("");
+      return `<div class="rail-band r${r}">${spans}</div>`;
+    }).join("");
+    const hours = [0, 3, 6, 9, 12, 15, 18, 21].map((h) => `<i style="left:${pct(h * 60)}%">${h}h</i>`).join("");
+    const wk = weekendClosed(now);
+    el.innerHTML = rows + `<div class="rail-hours">${hours}</div>` + (wk ? `<div class="rail-weekend">Fim de semana: mercado de câmbio fechado</div>` : `<div class="rail-now" style="left:${pct(brtMin(now))}%" title="Agora"></div>`);
+    const open = ss.filter((s) => s.isOpen).map((s) => s.name);
+    let status;
+    if (wk) {
+      const ny = parts("America/New_York", now);
+      const sunday = new Date(now.getTime() + ((7 - ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(ny.wd)) % 7) * 864e5);
+      status = `Fechado. Abre domingo às ${TGN.brtTime(atLocal("America/New_York", sunday, 17))}`;
+    } else status = open.length ? `Abertas: ${open.join(" e ")}` : "Entre sessões";
+    document.getElementById("rail-status").innerHTML = `<strong>Brasília ${TGN.brtTime(now)}</strong><span class="muted">${status}</span>`;
+  }
+
+  /* ---------- montagem da página ---------- */
+  const navLinks = NAV.map(([h, t]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  const themeBtn = () => `<button class="icon-btn theme" type="button" aria-label="Trocar tema">${TGN.theme() === "dark" ? icon.sun : icon.moon}</button>`;
+  const header = `
+  <a class="sr" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site"><div class="wrap mast">
+    <a class="logo hl" href="index.html" aria-label="TraderGlobalNews, início">Trader<b>Global</b>News</a>
+    <nav class="main" aria-label="Seções">${navLinks}</nav>
+    <a class="icon-btn" href="noticias.html#busca" aria-label="Buscar notícias">${icon.search}</a>
+    ${themeBtn()}
+  </div></header>
+  <div class="rail" aria-label="Sessões do mercado de câmbio no horário de Brasília"><div class="wrap">
+    <div class="rail-status" id="rail-status"></div>
+    <div class="rail-track" id="rail-track"></div>
+  </div></div>
+  <div class="ticker" id="ticker"></div>`;
+
+  const bottom = [["index.html", "Início", icon.home], ["noticias.html", "Notícias", icon.news], ["cotacoes.html", "Cotações", icon.chart], ["calendario.html", "Calendário", icon.cal]];
+  const bottomNav = `
+  <nav class="bottom-nav" aria-label="Navegação rápida">
+    ${bottom.map(([h, t, i]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ""}>${i}${t}</a>`).join("")}
+    <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-sheet">${icon.more}Mais</button>
+  </nav>
+  <div class="more-sheet" id="more-sheet">${NAV.filter(([h]) => !bottom.some((b) => b[0] === h)).map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="noticias.html#salvas">Notícias salvas</a></div>`;
+
+  const footer = `
+  <footer class="site"><div class="wrap cols">
+    <div>
+      <h4 class="hl" style="font-size:22px">Trader<b style="color:var(--cedula)">Global</b>News</h4>
+      <p>Notícias e ferramentas para quem opera câmbio. Atualizado a cada 30 minutos.</p>
+      <p><strong>Aviso de risco.</strong> Operar forex e CFDs tem alto risco e pode levar à perda de todo o capital. Nada aqui é recomendação de investimento.</p>
+    </div>
+    <div><h4>Seções</h4><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
+    <div><h4>Fontes</h4>
+      <p>As notícias pertencem aos veículos citados. Mostramos título, resumo curto e link para a matéria original.</p>
+      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Câmbio das calculadoras: Frankfurter (BCE).</p>
+    </div>
+  </div></footer>`;
+
+  const main = document.querySelector("main");
+  if (main && !main.id) main.id = "conteudo";
+  document.body.insertAdjacentHTML("afterbegin", header);
+  document.body.insertAdjacentHTML("beforeend", footer + bottomNav);
+  document.querySelectorAll(".theme").forEach((b) => b.addEventListener("click", () => setTheme(TGN.theme() === "dark" ? "light" : "dark")));
+  const mb = document.getElementById("more-btn");
+  mb.addEventListener("click", () => { const s = document.getElementById("more-sheet"); const o = s.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+  renderRail();
+  setInterval(renderRail, 30000);
+  TGN.tv("ticker", "ticker-tape", { symbols: TGN.SYMBOLS, showSymbolLogo: true, displayMode: "adaptive" });
+  window.tvWidget = TGN.tv;
 })();
