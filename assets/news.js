@@ -1,83 +1,61 @@
-/* Página de notícias: lê data/news.js (gerado pelo scripts/fetch_news.py). */
+/* Página de notícias: filtros, busca, assuntos e notícias salvas. */
 (function () {
-  const CATS = { all: "Todas", forex: "Forex", mercados: "Mercados", geopolitica: "Geopolítica e guerras", bancos: "Bancos centrais" };
-  const data = window.TGN_NEWS || { items: [], updated: null };
-  const state = { cat: new URLSearchParams(location.search).get("cat") || "all", q: "", ptOnly: false, shown: 30 };
+  const data = window.TGN_NEWS || { items: [] };
+  const { esc } = TGN;
+  TGN.indexNews(data.items);
+  const qs = new URLSearchParams(location.search);
+  const state = {
+    cat: location.hash === "#salvas" ? "salvas" : qs.get("cat") || "all",
+    q: qs.get("q") || "", topic: qs.get("assunto") || "", ptOnly: false, shown: 25,
+  };
+  const CHIPS = Object.assign({ all: "Todas" }, TGN.CATS, { salvas: "Salvas" });
 
-  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
-
-  function ago(iso) {
-    if (!iso) return "";
-    const m = Math.round((Date.now() - new Date(iso)) / 60000);
-    if (m < 1) return "agora";
-    if (m < 60) return `há ${m} min`;
-    const h = Math.round(m / 60);
-    if (h < 24) return `há ${h} h`;
-    return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
-  }
-  function meta(it) {
-    const tr = it.lang === "en"
-      ? ` · <a class="tr" target="_blank" rel="noopener" href="https://translate.google.com/translate?sl=en&tl=pt&u=${encodeURIComponent(it.link)}">traduzir</a>`
-      : "";
-    return `<span class="tag ${it.category}">${esc(CATS[it.category] || it.category)}</span>
-      <span>${esc(it.source)}</span><span>${ago(it.date)}</span>
-      ${it.lang === "en" ? '<span class="lang">EN</span>' : ""}${tr}`;
-  }
-  function filtered() {
+  function list() {
+    if (state.cat === "salvas") return TGN.saved.all();
     const q = state.q.trim().toLowerCase();
+    const re = state.topic && TGN.topicRegex(state.topic);
     return data.items.filter((it) =>
       (state.cat === "all" || it.category === state.cat) &&
       (!state.ptOnly || it.lang === "pt") &&
-      (!q || (it.title + " " + it.summary + " " + it.source).toLowerCase().includes(q)));
+      (!re || re.test(it.title + " " + (it.summary || ""))) &&
+      (!q || (it.title + " " + (it.summary || "") + " " + it.source).toLowerCase().includes(q)));
   }
 
   function render() {
-    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === state.cat));
-    const items = filtered();
-    const hero = document.getElementById("hero");
-    const list = document.getElementById("list");
+    document.querySelectorAll("#chips .chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.cat === state.cat));
+    document.querySelectorAll("#topics .topic").forEach((c) => c.setAttribute("aria-pressed", c.dataset.topic === state.topic));
+    const items = list();
+    const head = document.getElementById("feed-title");
+    head.textContent = state.cat === "salvas" ? "Notícias salvas" : state.topic ? `Assunto: ${state.topic}` : CHIPS[state.cat] === "Todas" ? "Todas as notícias" : CHIPS[state.cat];
+    const feed = document.getElementById("feed");
     if (!items.length) {
-      hero.innerHTML = "";
-      list.innerHTML = `<div class="empty">Nenhuma notícia encontrada${data.items.length ? " com esse filtro" : ". O atualizador ainda não rodou."}</div>`;
-      document.getElementById("more").hidden = true;
-      return;
-    }
-    let rest = items;
-    if (!state.q && items.length > 4) {
-      const main = items.find((i) => i.image) || items[0];
-      const side = items.filter((i) => i !== main).slice(0, 3);
-      hero.innerHTML = `
-        <div class="hero-main" style="background-image:url('${esc(safeUrl(main.image))}')">
-          <div class="shade"></div><div class="txt"><div class="meta">${meta(main)}</div>
-          <h2><a href="${safeUrl(main.link)}" target="_blank" rel="noopener">${esc(main.title)}</a></h2></div></div>
-        <div class="hero-side">${side.map((i) => `
-          <div class="mini"><div class="meta">${meta(i)}</div>
-          <h4><a href="${safeUrl(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a></h4></div>`).join("")}</div>`;
-      rest = items.filter((i) => i !== main && !side.includes(i));
-    } else hero.innerHTML = "";
-
-    list.innerHTML = rest.slice(0, state.shown).map((i) => `
-      <article class="news ${i.image ? "" : "noimg"}">
-        ${i.image ? `<img class="thumb" loading="lazy" src="${esc(safeUrl(i.image))}" alt="" onerror="this.remove();this.parentNode&&this.parentNode.classList.add('noimg')">` : ""}
-        <div><div class="meta">${meta(i)}</div>
-        <h3><a href="${safeUrl(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
-        ${i.summary ? `<p>${esc(i.summary)}</p>` : ""}</div>
-      </article>`).join("");
-    document.getElementById("more").hidden = rest.length <= state.shown;
+      feed.innerHTML = `<div class="empty">${state.cat === "salvas" ? "Você ainda não salvou nenhuma notícia. Toque em Salvar em qualquer notícia para guardar aqui. Elas ficam só neste navegador." : "Nenhuma notícia encontrada. Tente outra palavra ou limpe os filtros."}</div>`;
+    } else feed.innerHTML = items.slice(0, state.shown).map((i) => TGN.item(i, "feed")).join("");
+    document.getElementById("count").textContent = `${items.length} ${items.length === 1 ? "notícia" : "notícias"}`;
+    document.getElementById("more").hidden = items.length <= state.shown;
   }
 
-  document.getElementById("chips").innerHTML = Object.entries(CATS)
-    .map(([k, v]) => `<button class="chip" data-cat="${k}">${v}</button>`).join("");
+  document.getElementById("chips").innerHTML = Object.entries(CHIPS).map(([k, v]) => `<button class="chip" type="button" data-cat="${k}">${v}</button>`).join("");
   document.getElementById("chips").addEventListener("click", (e) => {
-    const c = e.target.closest(".chip");
-    if (!c) return;
-    state.cat = c.dataset.cat; state.shown = 30; render();
+    const c = e.target.closest(".chip"); if (!c) return;
+    state.cat = c.dataset.cat; state.shown = 25; render();
   });
-  document.getElementById("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  const topics = TGN.topicCounts(data.items).slice(0, 14);
+  document.getElementById("topics").innerHTML = topics.map((t) => `<button class="topic" type="button" data-topic="${esc(t.name)}">${esc(t.name)}<small>${t.n}</small></button>`).join("");
+  document.getElementById("topics").addEventListener("click", (e) => {
+    const c = e.target.closest(".topic"); if (!c) return;
+    state.topic = state.topic === c.dataset.topic ? "" : c.dataset.topic;
+    if (state.cat === "salvas") state.cat = "all";
+    state.shown = 25; render();
+  });
+  const q = document.getElementById("busca");
+  q.value = state.q;
+  q.addEventListener("input", () => { state.q = q.value; if (state.cat === "salvas") state.cat = "all"; render(); });
   document.getElementById("pt").addEventListener("change", (e) => { state.ptOnly = e.target.checked; render(); });
-  document.getElementById("more").addEventListener("click", () => { state.shown += 30; render(); });
-  const up = document.getElementById("updated");
-  if (data.updated) up.textContent = `Atualizado ${ago(data.updated)} · ${data.items.length} notícias`;
+  document.getElementById("more").addEventListener("click", () => { state.shown += 25; render(); });
+  document.addEventListener("tgn:saved", () => { if (state.cat === "salvas") render(); });
+  if (location.hash === "#busca") setTimeout(() => q.focus(), 50);
+  window.addEventListener("hashchange", () => { if (location.hash === "#salvas") { state.cat = "salvas"; render(); } if (location.hash === "#busca") q.focus(); });
+  if (data.updated) document.getElementById("updated").textContent = `Atualizado ${TGN.ago(data.updated)}. Fontes: ${(data.feeds || []).filter((f) => f.ok).length} veículos.`;
   render();
 })();

@@ -3,37 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gráficos ao vivo · TraderGlobalNews</title>
-  <meta name="description" content="Gráficos de forex ao vivo, mapa de calor das moedas e tabela de cruzamentos.">
+  <title>Gráficos de forex ao vivo | TraderGlobalNews</title>
+  <meta name="description" content="Gráfico profissional ao vivo com indicadores e ferramentas de desenho para pares de moedas, ouro, petróleo e índices.">
+  <meta property="og:title" content="Gráficos de forex ao vivo | TraderGlobalNews">
+  <meta property="og:description" content="Gráfico profissional ao vivo com indicadores e ferramentas de desenho para pares de moedas, ouro, petróleo e índices.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
 <main><div class="wrap">
-  <h1 class="page-title">Gráficos ao vivo</h1>
-  <p class="page-sub">Escolha o ativo. O gráfico tem indicadores e ferramentas de desenho.</p>
-  <div class="filters" id="pick"></div>
-  <div class="tv-box" id="tv-chart" style="height:600px"></div>
-  <div class="tools" style="margin-top:20px">
-    <div class="card"><h3>Mapa de calor das moedas</h3><div id="tv-heat" style="height:400px"></div></div>
-    <div class="card"><h3>Cruzamentos de moedas</h3><div id="tv-cross" style="height:400px"></div></div>
-  </div>
+  <div class="page-head"><h1 class="hl">Gráficos</h1><p>Escolha o ativo ou digite outro direto no gráfico. Tem indicadores e ferramentas de desenho.</p></div>
+  <div class="filters" id="pick" role="group" aria-label="Escolher ativo"></div>
+  <div class="tv" id="tv-chart" style="height:min(78vh,680px)"></div>
+  <section class="block" style="margin-top:32px"><h2 class="block-title hl">Visão rápida</h2>
+    <div class="grid-3" id="minis"></div></section>
 </div></main>
 <script src="assets/common.js"></script>
 <script>
-  const CURR = ["EUR", "USD", "JPY", "GBP", "CHF", "AUD", "CAD", "NZD", "BRL"];
   let current = new URLSearchParams(location.search).get("s") || "FX:EURUSD";
+  const pick = document.getElementById("pick");
+  pick.innerHTML = TGN.SYMBOLS.map(s => `<button class="chip" type="button" data-s="${s.proName}">${s.title}</button>`).join("");
   function chart() {
-    tvWidget("tv-chart", "advanced-chart", {
-      symbol: current, interval: "60", timezone: "America/Sao_Paulo", style: "1",
-      autosize: true, allow_symbol_change: true, calendar: false, support_host: "https://www.tradingview.com"
-    });
-    document.querySelectorAll("#pick .chip").forEach(c => c.classList.toggle("active", c.dataset.s === current));
+    TGN.widgets = TGN.widgets.filter(w => w.target.id !== "tv-chart");
+    TGN.tv("tv-chart", "advanced-chart", { symbol: current, interval: "60", timezone: "America/Sao_Paulo", style: "1", autosize: true, allow_symbol_change: true, calendar: false, isTransparent: false, support_host: "https://www.tradingview.com" });
+    pick.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === current));
   }
-  document.getElementById("pick").innerHTML = TGN_SYMBOLS.map(s => `<button class="chip" data-s="${s.proName}">${s.title}</button>`).join("");
-  document.getElementById("pick").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { current = c.dataset.s; chart(); } });
+  pick.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { current = c.dataset.s; history.replaceState(null, "", "?s=" + current); chart(); } });
   chart();
-  tvWidget("tv-heat", "forex-heat-map", { width: "100%", height: "100%", currencies: CURR });
-  tvWidget("tv-cross", "forex-cross-rates", { width: "100%", height: "100%", currencies: CURR });
+  const minis = document.getElementById("minis");
+  ["FX:EURUSD","FX_IDC:USDBRL","FX:USDJPY","FX:GBPUSD","OANDA:XAUUSD","TVC:DXY"].forEach((s, i) => {
+    const d = document.createElement("div"); d.className = "tv"; d.style.height = "220px"; d.id = "mini" + i; minis.appendChild(d);
+    TGN.tv(d, "mini-symbol-overview", { symbol: s, width: "100%", height: "100%", dateRange: "1M", chartOnly: false, noTimeScale: false });
+  });
 </script>
 </body>
 </html>

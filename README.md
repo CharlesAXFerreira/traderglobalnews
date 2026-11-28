@@ -4,13 +4,19 @@ Site de notícias e ferramentas para traders de forex. Custo: **R$ 0** (só o do
 
 ## O que tem no site
 
-| Página | Conteúdo | De onde vem |
-|---|---|---|
-| `index.html` | Notícias de forex, mercados, geopolítica/guerras e bancos centrais, com filtros e busca. Lateral: calendário do dia, cotações e manchetes | Feeds RSS (lista em `scripts/feeds.json`) + widgets TradingView |
-| `calendario.html` | Calendário econômico completo + sessões do mercado no horário de Brasília | Widget TradingView |
-| `graficos.html` | Gráfico profissional, mapa de calor e cruzamentos de moedas | Widgets TradingView |
-| `ferramentas.html` | Calculadoras: tamanho do lote, valor do pip, margem, risco/retorno, pivôs, Fibonacci, conversor | Código próprio + API Frankfurter |
-| Todas | Faixa de cotações ao vivo, sessões abertas/fechadas, aviso de risco | TradingView + código próprio |
+| Página | Conteúdo |
+|---|---|
+| `index.html` | Faixa "Agora", manchete e destaques, assuntos do momento, editorias (Forex, Mercados, Geopolítica, Bancos centrais), tempo real, indicadores do Brasil, dólar e euro hoje, agenda do dia, posição dos grandes |
+| `noticias.html` | Todas as notícias com busca, filtros por editoria e assunto, só em português, notícias salvas |
+| `cotacoes.html` | Moedas, emergentes, cruzadas, índices, commodities, juros e cripto; força das moedas; cruzamentos |
+| `graficos.html` | Gráfico profissional e mini gráficos |
+| `calendario.html` | Calendário econômico e sessões em Brasília |
+| `analise.html` | Sinais técnicos por par, relatório COT (posição dos grandes), rastreador de forex |
+| `ferramentas.html` | Lote, pip, lucro/prejuízo, margem, risco/retorno, crescimento da banca, recuperação de perdas, pivôs, Fibonacci, conversor |
+| `glossario.html` | 48 termos explicados |
+| Todas | Régua das sessões no horário de Brasília, faixa de cotações, tema claro/escuro, menu inferior no celular, salvar e compartilhar no WhatsApp |
+
+Dados próprios gerados pelo robô (`scripts/fetch_data.py`): indicadores do Banco Central (Selic, IPCA 12 meses, CDI, dólar e euro PTAX) e o relatório COT da CFTC.
 
 ## Fontes gratuitas usadas e limites
 

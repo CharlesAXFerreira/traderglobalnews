@@ -41,6 +41,7 @@ def clean(text, limit=None):
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s*The post .{0,300}? appeared first on .{0,80}?\.?\s*$", "", text)
     if limit and len(text) > limit:
         text = text[:limit].rsplit(" ", 1)[0] + "…"
     return text

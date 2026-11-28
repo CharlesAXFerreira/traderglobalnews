@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notícias de forex, mercados e geopolítica | TraderGlobalNews</title>
+  <meta name="description" content="Todas as notícias que mexem com o câmbio, com busca, filtros por editoria e por assunto, e notícias salvas.">
+  <meta property="og:title" content="Notícias de forex, mercados e geopolítica | TraderGlobalNews">
+  <meta property="og:description" content="Todas as notícias que mexem com o câmbio, com busca, filtros por editoria e por assunto, e notícias salvas.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head"><h1 class="hl">Notícias</h1><p id="updated"></p></div>
+  <div class="filters"><div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="filters">
+    <label class="sr" for="busca">Buscar notícias</label>
+    <input id="busca" class="search" type="search" placeholder="Buscar: Powell, EUR/USD, petróleo, Copom">
+    <label class="check" style="margin:0"><input id="pt" type="checkbox" style="width:auto"> Só em português</label>
+  </div>
+  <div class="topics" id="topics" style="margin:12px 0 22px" aria-label="Filtrar por assunto"></div>
+  <div class="layout">
+    <section>
+      <h2 class="section-title hl"><span id="feed-title">Todas as notícias</span><span class="muted small" id="count" style="font-stretch:100%;font-weight:500"></span></h2>
+      <div class="feed" id="feed"></div>
+      <button class="btn-more" id="more" type="button" hidden>Carregar mais notícias</button>
+    </section>
+    <aside class="rail-col">
+      <section class="block"><h2 class="block-title hl">Manchetes do mercado</h2><div class="tv" id="tv-news" style="height:560px"></div></section>
+    </aside>
+  </div>
+</div></main>
+<script src="data/news.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/news.js"></script>
+<script>TGN.tv("tv-news","timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%"});</script>
+</body>
+</html>
