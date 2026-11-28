@@ -50,6 +50,7 @@
     return apiReady;
   }
   const players = new Map(); // iframe -> {p, slot, skips, jumped}
+  TGN.tvPlayers = players;
   function soundFor(slot) { return mode === "4" ? slot === active : true; }
   function applySound() {
     players.forEach(o => { try { if (soundFor(o.slot)) { o.p.unMute(); o.p.setVolume(100); } else o.p.mute(); } catch (e) {} });
