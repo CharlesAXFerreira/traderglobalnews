@@ -48,8 +48,9 @@
       const main = items.find((i) => i.image) || items[0];
       const side = items.filter((i) => i !== main).slice(0, 3);
       hero.innerHTML = `
-        <a class="hero-main" href="${safeUrl(main.link)}" target="_blank" rel="noopener" style="background-image:url('${esc(safeUrl(main.image))}')">
-          <div class="shade"></div><div class="txt"><div class="meta">${meta(main)}</div><h2>${esc(main.title)}</h2></div></a>
+        <div class="hero-main" style="background-image:url('${esc(safeUrl(main.image))}')">
+          <div class="shade"></div><div class="txt"><div class="meta">${meta(main)}</div>
+          <h2><a href="${safeUrl(main.link)}" target="_blank" rel="noopener">${esc(main.title)}</a></h2></div></div>
         <div class="hero-side">${side.map((i) => `
           <div class="mini"><div class="meta">${meta(i)}</div>
           <h4><a href="${safeUrl(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a></h4></div>`).join("")}</div>`;
