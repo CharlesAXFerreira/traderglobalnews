@@ -7,6 +7,7 @@
     ["noticias.html", "Notícias"],
     ["tv.html", "TV Trader"],
     ["escritorio.html", "Escritório"],
+    ["jogo.html", "Jogo"],
     ["cotacoes.html", "Cotações"],
     ["graficos.html", "Gráficos"],
     ["calendario.html", "Calendário"],
