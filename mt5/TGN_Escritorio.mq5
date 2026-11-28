@@ -12,7 +12,7 @@
 //+------------------------------------------------------------------+
 #property copyright "TraderGlobalNews"
 #property link      "https://www.traderglobalnews.com.br/escritorio.html"
-#property version   "1.00"
+#property version   "1.01"
 #property description "Envia os resultados da conta para o Escritório virtual do TraderGlobalNews. Só leitura: não opera e não usa senha."
 
 input string InpCodigo    = "";   // Código de conexão (você recebe do TraderGlobalNews)
@@ -113,7 +113,11 @@ void Enviar()
          if(tem_dia && d != dia_atual && dia_atual >= corte_curva)
             curva += (StringLen(curva) ? "," : "") + "[\"" + DataISO(dia_atual) + "\"," + Num(saldo_dia) + "]";
 
-         if(tipo == DEAL_TYPE_BALANCE || tipo == DEAL_TYPE_CREDIT || tipo == DEAL_TYPE_BONUS)
+         if(tipo == DEAL_TYPE_CREDIT || tipo == DEAL_TYPE_BONUS)
+           {
+            // crédito e bônus da corretora não são dinheiro do trader: ficam fora do saldo e dos depósitos
+           }
+         else if(tipo == DEAL_TYPE_BALANCE)
            {
             depositos     += HistoryDealGetDouble(tk, DEAL_PROFIT);
             saldo_corrido += HistoryDealGetDouble(tk, DEAL_PROFIT);

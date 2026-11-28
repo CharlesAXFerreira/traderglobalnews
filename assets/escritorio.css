@@ -55,3 +55,14 @@
   .of-pick { top: auto; bottom: 44px; }
   .of-hint { font-size: 11.5px; right: 12px; }
 }
+
+/* sala de operações */
+.of-stage { background: #101418; border-color: #22302b; }
+.of-canvas { height: min(68vh, 620px); }
+.of-hint { color: #e4ece7; background: rgba(12,18,16,.72); }
+.of-fail { color: #e4ece7; }
+.of-cam { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.of-cam button { font: inherit; font-size: 13px; font-weight: 600; color: #f2f5f3; background: rgba(12,18,16,.75); border: 1px solid rgba(217,169,68,.55); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.of-cam button:hover { background: rgba(217,169,68,.25); }
+.of-cam button[data-cam="telas"] { background: #b8892b; color: #1b1405; border-color: #b8892b; }
+@media (max-width: 640px) { .of-cam { right: 12px; } .of-cam button { font-size: 12px; padding: 5px 10px; } }
