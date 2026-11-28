@@ -19,8 +19,8 @@ input string InpCodigo    = "";   // Código de conexão (você recebe do Trader
 input int    InpIntervalo = 60;   // Enviar a cada quantos segundos (mínimo 30)
 
 // Endereço do banco do escritório. Preenchido pelo TraderGlobalNews; a chave "anon" é pública por natureza.
-string URL_BANCO  = "https://SEU-PROJETO.supabase.co";
-string CHAVE_ANON = "SUA_CHAVE_ANON_PUBLICA";
+string URL_BANCO  = "https://twioekostttbmgxiwcdd.supabase.co";
+string CHAVE_ANON = "sb_publishable_4ebWWemI1oDd5Qu_R5wXqQ_sC-4fEhY";
 
 int    g_falhas = 0;
 

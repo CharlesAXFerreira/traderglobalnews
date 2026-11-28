@@ -6,7 +6,7 @@
      Depois de criar o projeto grátis no Supabase e rodar supabase/escritorio.sql,
      preencha os dois campos abaixo (Project URL e a chave "anon public", que é pública por natureza).
      Enquanto estiverem vazios, a página mostra contas de EXEMPLO. */
-  const CONFIG = { url: "", anon: "" };
+  const CONFIG = { url: "https://twioekostttbmgxiwcdd.supabase.co", anon: "sb_publishable_4ebWWemI1oDd5Qu_R5wXqQ_sC-4fEhY" };
   const OFFLINE_MIN = 10;      // sem notícias da conta há mais que isso = cadeira vazia
   const ATUALIZA_SEG = 60;
 
