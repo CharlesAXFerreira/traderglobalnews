@@ -36,7 +36,7 @@
   pick.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { current = c.dataset.s; history.replaceState(null, "", "?s=" + current); chart(); } });
   chart();
   const minis = document.getElementById("minis");
-  ["FX:EURUSD","FX_IDC:USDBRL","FX:USDJPY","FX:GBPUSD","OANDA:XAUUSD","TVC:DXY"].forEach((s, i) => {
+  ["FX:EURUSD","FX_IDC:USDBRL","FX:USDJPY","FX:GBPUSD","OANDA:XAUUSD","CAPITALCOM:DXY"].forEach((s, i) => {
     const d = document.createElement("div"); d.className = "tv"; d.style.height = "220px"; d.id = "mini" + i; minis.appendChild(d);
     TGN.tv(d, "mini-symbol-overview", { symbol: s, width: "100%", height: "100%", dateRange: "1M", chartOnly: false, noTimeScale: false });
   });

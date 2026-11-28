@@ -90,7 +90,9 @@ nav.main a[aria-current="page"] { color: var(--cedula); box-shadow: inset 0 -2px
 .rail-now::before { content: ""; position: absolute; top: -3px; left: -4px; border: 5px solid transparent; border-top-color: var(--brass); }
 .rail-weekend { position: absolute; inset: 0 0 14px; z-index: 3; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--ink-2); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--cedula-soft) 6px 7px), var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
 
-.ticker { background: var(--surface); border-bottom: 1px solid var(--rule); min-height: 46px; }
+.ticker { background: var(--surface); border-bottom: 1px solid var(--rule); height: 46px; overflow: hidden; }
+/* Widgets TradingView: sem isso o navegador pinta o fundo do iframe de branco no tema escuro. */
+.tradingview-widget-container iframe { color-scheme: normal; background: transparent; }
 
 /* Faixa "agora" */
 .now-bar { border-bottom: 1px solid var(--rule); background: var(--paper); }

@@ -160,7 +160,7 @@
   TGN.SYMBOLS = [
     { proName: "FX:EURUSD", title: "EUR/USD" }, { proName: "FX:GBPUSD", title: "GBP/USD" }, { proName: "FX:USDJPY", title: "USD/JPY" },
     { proName: "FX_IDC:USDBRL", title: "USD/BRL" }, { proName: "FX:AUDUSD", title: "AUD/USD" }, { proName: "FX:USDCHF", title: "USD/CHF" },
-    { proName: "FX:USDCAD", title: "USD/CAD" }, { proName: "TVC:DXY", title: "Índice dólar" }, { proName: "OANDA:XAUUSD", title: "Ouro" },
+    { proName: "FX:USDCAD", title: "USD/CAD" }, { proName: "CAPITALCOM:DXY", title: "Índice dólar" }, { proName: "OANDA:XAUUSD", title: "Ouro" },
     { proName: "TVC:USOIL", title: "Petróleo WTI" }, { proName: "FOREXCOM:SPXUSD", title: "S&P 500" }, { proName: "BITSTAMP:BTCUSD", title: "Bitcoin" },
   ];
   window.TGN_SYMBOLS = TGN.SYMBOLS;
@@ -276,6 +276,6 @@
   mb.addEventListener("click", () => { const s = document.getElementById("more-sheet"); const o = s.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
   renderRail();
   setInterval(renderRail, 30000);
-  TGN.tv("ticker", "ticker-tape", { symbols: TGN.SYMBOLS, showSymbolLogo: true, displayMode: "adaptive" });
+  TGN.tv("ticker", "ticker-tape", { symbols: TGN.SYMBOLS, showSymbolLogo: false, displayMode: "compact" });
   window.tvWidget = TGN.tv;
 })();
