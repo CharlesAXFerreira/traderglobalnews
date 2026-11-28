@@ -12,7 +12,7 @@ import json
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,11 +20,11 @@ OUT = ROOT / "data"
 UA = "Mozilla/5.0 (compatible; TraderGlobalNewsBot/1.0; +https://www.traderglobalnews.com.br)"
 
 BCB_SERIES = {
-    "selic": {"code": 432, "name": "Selic (meta)", "unit": "% a.a.", "n": 400},
-    "ipca12": {"code": 13522, "name": "IPCA 12 meses", "unit": "%", "n": 24},
-    "cdi": {"code": 4389, "name": "CDI", "unit": "% a.a.", "n": 30},
-    "usd": {"code": 1, "name": "Dólar PTAX", "unit": "R$", "n": 30},
-    "eur": {"code": 21619, "name": "Euro PTAX", "unit": "R$", "n": 30},
+    "selic": {"code": 432, "name": "Selic (meta)", "unit": "% a.a.", "n": 20, "days": 500},
+    "ipca12": {"code": 13522, "name": "IPCA 12 meses", "unit": "%", "n": 20},
+    "cdi": {"code": 4389, "name": "CDI", "unit": "% a.a.", "n": 20},
+    "usd": {"code": 1, "name": "Dólar PTAX", "unit": "R$", "n": 20},
+    "eur": {"code": 21619, "name": "Euro PTAX", "unit": "R$", "n": 20},
 }
 
 # Códigos de contrato da CFTC (relatório Legacy, só futuros).
@@ -60,8 +60,18 @@ def num(v):
 def fetch_bcb():
     out = {}
     for key, s in BCB_SERIES.items():
-        url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{s['code']}/dados/ultimos/{s['n']}?formato=json"
-        rows = get_json(url)
+        base = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{s['code']}/dados"
+        if s.get("days"):  # o BCB limita "ultimos" a 20 pontos; para a Selic usamos um intervalo de datas
+            today = datetime.now(timezone.utc).date()
+            ini = (today - timedelta(days=s["days"])).strftime("%d/%m/%Y")
+            url = f"{base}?formato=json&dataInicial={ini}&dataFinal={today.strftime('%d/%m/%Y')}"
+        else:
+            url = f"{base}/ultimos/{s['n']}?formato=json"
+        try:
+            rows = get_json(url)
+        except Exception as e:
+            print(f"ERRO BCB {s['name']}: {e}", file=sys.stderr)
+            continue
         pts = [{"date": r["data"], "value": num(r["valor"])} for r in rows if num(r.get("valor")) is not None]
         if not pts:
             raise ValueError(f"série {s['code']} vazia")
@@ -74,6 +84,8 @@ def fetch_bcb():
             "history": [p["value"] for p in pts[-30:]],
         }
         print(f"OK   BCB {s['name']}: {last['value']} ({last['date']})")
+    if not out:
+        raise ValueError("nenhuma série do BCB respondeu")
     return out
 
 
