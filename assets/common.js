@@ -263,7 +263,7 @@
     <div><h4>Seções</h4><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
     <div><h4>Fontes</h4>
       <p>As notícias pertencem aos veículos citados. Mostramos título, resumo curto e link para a matéria original.</p>
-      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Câmbio das calculadoras: Frankfurter (BCE).</p>
+      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Faixa de cotações: AwesomeAPI. Câmbio das calculadoras: Frankfurter (BCE).</p>
     </div>
   </div></footer>`;
 
@@ -276,12 +276,38 @@
   mb.addEventListener("click", () => { const s = document.getElementById("more-sheet"); const o = s.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
   renderRail();
   setInterval(renderRail, 30000);
-  const tickCfg = { symbols: TGN.SYMBOLS, showSymbolLogo: false, displayMode: "compact" };
-  // Com "reduzir animações" ligado no sistema, o TradingView deixa a faixa parada.
-  // Nesse caso a gente mesmo faz a faixa rolar, com duas cópias lado a lado.
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.getElementById("ticker").innerHTML = '<div class="ticker-track"><div class="tt"></div><div class="tt"></div></div>';
-    document.querySelectorAll("#ticker .tt").forEach((el) => TGN.tv(el, "ticker-tape", tickCfg));
-  } else TGN.tv("ticker", "ticker-tape", tickCfg);
+  /* Faixa de cotações própria: AwesomeAPI (grátis, sem chave), atualiza a cada minuto. */
+  const TICK = [
+    ["EUR-USD", "EUR/USD", 4], ["GBP-USD", "GBP/USD", 4], ["USD-JPY", "USD/JPY", 2], ["USD-BRL", "USD/BRL", 4],
+    ["EUR-BRL", "EUR/BRL", 4], ["AUD-USD", "AUD/USD", 4], ["USD-CHF", "USD/CHF", 4], ["USD-CAD", "USD/CAD", 4],
+    ["NZD-USD", "NZD/USD", 4], ["USD-MXN", "USD/MXN", 4], ["XAU-USD", "Ouro", 2], ["XAG-USD", "Prata", 2],
+    ["BTC-USD", "Bitcoin", 0], ["ETH-USD", "Ethereum", 0],
+  ];
+  async function loadTicker() {
+    const box = document.getElementById("ticker");
+    try {
+      const r = await fetch("https://economia.awesomeapi.com.br/json/last/" + TICK.map((t) => t[0]).join(","));
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      const items = TICK.map(([code, name, dec]) => {
+        const q = j[code.replace("-", "")];
+        if (!q) return "";
+        const pct = parseFloat(q.pctChange), up = pct > 0, down = pct < 0;
+        const cls = up ? "up" : down ? "down" : "muted";
+        return `<span class="tk"><b>${name}:</b> ${TGN.nf(parseFloat(q.bid), dec)} <span class="${cls}">${up ? "▲" : down ? "▼" : "■"} ${TGN.nf(Math.abs(pct), 2)}%</span></span>`;
+      }).join("");
+      if (!items) throw new Error("vazio");
+      const track = box.querySelector(".ticker-track");
+      if (track && track.dataset.own) { track.querySelectorAll(".tt").forEach((el) => (el.innerHTML = items)); return; }
+      box.innerHTML = `<div class="ticker-track" data-own="1"><div class="tt">${items}</div><div class="tt" aria-hidden="true">${items}</div></div>`;
+      const w = box.querySelector(".tt").scrollWidth;
+      box.querySelector(".ticker-track").style.animationDuration = Math.max(30, w / 40) + "s";
+    } catch (e) {
+      // Sem a API: volta para a faixa do TradingView.
+      if (!box.querySelector("iframe")) box.style.height = "46px", TGN.tv("ticker", "ticker-tape", { symbols: TGN.SYMBOLS, showSymbolLogo: false, displayMode: "compact" });
+    }
+  }
+  loadTicker();
+  setInterval(() => { if (!document.hidden) loadTicker(); }, 60000);
   window.tvWidget = TGN.tv;
 })();

@@ -90,10 +90,13 @@ nav.main a[aria-current="page"] { color: var(--cedula); box-shadow: inset 0 -2px
 .rail-now::before { content: ""; position: absolute; top: -3px; left: -4px; border: 5px solid transparent; border-top-color: var(--brass); }
 .rail-weekend { position: absolute; inset: 0 0 14px; z-index: 3; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--ink-2); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--cedula-soft) 6px 7px), var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
 
-.ticker { background: var(--surface); border-bottom: 1px solid var(--rule); height: 46px; overflow: hidden; }
-.ticker-track { display: flex; width: max-content; animation: tick 80s linear infinite; }
+.ticker { background: var(--surface); border-bottom: 1px solid var(--rule); height: 36px; overflow: hidden; }
+.ticker-track { display: flex; width: max-content; animation: tick 60s linear infinite; }
 .ticker-track:hover { animation-play-state: paused; }
-.ticker-track .tt { width: 1720px; height: 46px; flex: none; }
+.ticker-track .tt { flex: none; display: flex; align-items: center; height: 36px; }
+.ticker-track .tt:has(iframe), .ticker > .tradingview-widget-container { width: 100%; }
+.tk { white-space: nowrap; font-size: 14px; padding: 0 22px; border-right: 1px solid var(--rule); line-height: 18px; }
+.tk b { font-weight: 700; }
 @keyframes tick { to { transform: translateX(-50%); } }
 /* Widgets TradingView: sem isso o navegador pinta o fundo do iframe de branco no tema escuro. */
 .tradingview-widget-container iframe { color-scheme: normal; background: transparent; }
