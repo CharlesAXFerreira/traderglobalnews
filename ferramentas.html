@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferramentas para Trader · TraderGlobalNews</title>
+  <meta name="description" content="Calculadora de lote, valor do pip, margem, risco/retorno, pivôs, Fibonacci e conversor de moedas grátis.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main><div class="wrap">
+  <h1 class="page-title">Ferramentas para trader</h1>
+  <p class="page-sub">Calculadoras grátis. As taxas de conversão são de referência diária do Banco Central Europeu, não são cotação em tempo real. <span id="ratesInfo"></span></p>
+
+  <div class="tools">
+    <div class="card"><h3>Tamanho da posição (lote)</h3>
+      <div class="row">
+        <div><label>Saldo da conta</label><input id="ps-bal" type="number" value="1000"></div>
+        <div><label>Moeda da conta</label><select id="ps-acc" class="acc"></select></div>
+      </div>
+      <div class="row">
+        <div><label>Risco por operação (%)</label><input id="ps-risk" type="number" value="1" step="0.1"></div>
+        <div><label>Stop loss (pips)</label><input id="ps-stop" type="number" value="20"></div>
+      </div>
+      <label>Par</label><select id="ps-pair" class="pair"></select>
+      <button class="btn" onclick="posSize()">Calcular</button>
+      <div class="result" id="ps-out">Preencha e clique em calcular.</div>
+    </div>
+
+    <div class="card"><h3>Valor do pip</h3>
+      <label>Par</label><select id="pv-pair" class="pair"></select>
+      <div class="row">
+        <div><label>Lotes</label><input id="pv-lots" type="number" value="1" step="0.01"></div>
+        <div><label>Moeda da conta</label><select id="pv-acc" class="acc"></select></div>
+      </div>
+      <button class="btn" onclick="pipVal()">Calcular</button>
+      <div class="result" id="pv-out">1 lote padrão = 100.000 unidades. Mini = 0,1. Micro = 0,01.</div>
+    </div>
+
+    <div class="card"><h3>Margem necessária</h3>
+      <label>Par</label><select id="mg-pair" class="pair"></select>
+      <div class="row">
+        <div><label>Lotes</label><input id="mg-lots" type="number" value="1" step="0.01"></div>
+        <div><label>Alavancagem (1:x)</label><input id="mg-lev" type="number" value="100"></div>
+      </div>
+      <label>Moeda da conta</label><select id="mg-acc" class="acc"></select>
+      <button class="btn" onclick="margin()">Calcular</button>
+      <div class="result" id="mg-out">Quanto da conta fica preso como garantia.</div>
+    </div>
+
+    <div class="card"><h3>Risco / retorno</h3>
+      <div class="row">
+        <div><label>Entrada</label><input id="rr-in" type="number" value="1.0850" step="0.0001"></div>
+        <div><label>Direção</label><select id="rr-dir"><option value="1">Compra</option><option value="-1">Venda</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Stop loss</label><input id="rr-sl" type="number" value="1.0820" step="0.0001"></div>
+        <div><label>Alvo (take profit)</label><input id="rr-tp" type="number" value="1.0940" step="0.0001"></div>
+      </div>
+      <button class="btn" onclick="rr()">Calcular</button>
+      <div class="result" id="rr-out">Mostra quantos pips arrisca e quanto pode ganhar.</div>
+    </div>
+
+    <div class="card"><h3>Pontos de pivô</h3>
+      <div class="row">
+        <div><label>Máxima anterior</label><input id="pp-h" type="number" value="1.0900" step="0.0001"></div>
+        <div><label>Mínima anterior</label><input id="pp-l" type="number" value="1.0800" step="0.0001"></div>
+      </div>
+      <label>Fechamento anterior</label><input id="pp-c" type="number" value="1.0870" step="0.0001">
+      <button class="btn" onclick="pivots()">Calcular</button>
+      <div class="result" id="pp-out">Pivô clássico: suportes e resistências do dia.</div>
+    </div>
+
+    <div class="card"><h3>Retração de Fibonacci</h3>
+      <div class="row">
+        <div><label>Topo</label><input id="fb-h" type="number" value="1.1000" step="0.0001"></div>
+        <div><label>Fundo</label><input id="fb-l" type="number" value="1.0700" step="0.0001"></div>
+      </div>
+      <label>Tendência</label><select id="fb-t"><option value="up">Alta (retração para baixo)</option><option value="down">Baixa (retração para cima)</option></select>
+      <button class="btn" onclick="fibo()">Calcular</button>
+      <div class="result" id="fb-out">Níveis 23,6% a 78,6%.</div>
+    </div>
+
+    <div class="card"><h3>Conversor de moedas</h3>
+      <label>Valor</label><input id="cv-amt" type="number" value="100">
+      <div class="row">
+        <div><label>De</label><select id="cv-from" class="acc"></select></div>
+        <div><label>Para</label><select id="cv-to" class="acc"></select></div>
+      </div>
+      <button class="btn" onclick="convert()">Converter</button>
+      <div class="result" id="cv-out">Taxa de referência do BCE.</div>
+    </div>
+  </div>
+</div></main>
+<script src="assets/common.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraderGlobalNews · Notícias de Forex, Mercados e Geopolítica</title>
+  <meta name="description" content="Notícias de forex, mercado financeiro, geopolítica e guerras para traders. Calendário econômico, cotações ao vivo e calculadoras gratuitas.">
+  <meta property="og:title" content="TraderGlobalNews">
+  <meta property="og:description" content="Notícias e ferramentas para o trader de forex.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f5b301'/><path d='M6 22l6-7 5 4 9-11' stroke='%230b0f17' stroke-width='3' fill='none'/></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main><div class="wrap grid">
+  <section>
+    <div class="filters">
+      <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <input id="q" class="search" type="search" placeholder="Buscar: Fed, EUR/USD, petróleo…">
+      <label class="toggle" style="margin:0"><input id="pt" type="checkbox" style="width:auto"> Só em português</label>
+    </div>
+    <div class="note" id="updated" style="margin:-6px 0 12px"></div>
+    <div class="hero" id="hero"></div>
+    <div class="card"><h2>Últimas notícias</h2>
+      <div class="news-list" id="list"></div>
+      <button class="more" id="more" hidden>Ver mais notícias</button>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card"><h3>Calendário de hoje</h3>
+      <div id="tv-cal" style="height:420px"></div>
+      <a class="note" href="calendario.html">Ver calendário completo →</a>
+    </div>
+    <div class="card"><h3>Principais pares</h3>
+      <div id="tv-quotes" style="height:420px"></div>
+    </div>
+    <div class="card"><h3>Manchetes TradingView</h3>
+      <div id="tv-news" style="height:420px"></div>
+    </div>
+  </aside>
+</div></main>
+
+<script src="data/news.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/news.js"></script>
+<script>
+  tvWidget("tv-cal", "events", { width: "100%", height: "100%", importanceFilter: "0,1", countryFilter: "us,eu,gb,jp,cn,br,ca,au,ch" });
+  tvWidget("tv-quotes", "market-quotes", {
+    width: "100%", height: "100%", showSymbolLogo: true,
+    symbolsGroups: [
+      { name: "Forex", symbols: TGN_SYMBOLS.slice(0, 7).map(s => ({ name: s.proName, displayName: s.title })) },
+      { name: "Outros", symbols: TGN_SYMBOLS.slice(7).map(s => ({ name: s.proName, displayName: s.title })) }
+    ]
+  });
+  tvWidget("tv-news", "timeline", { feedMode: "market", market: "forex", displayMode: "compact", width: "100%", height: "100%" });
+</script>
+</body>
+</html>
