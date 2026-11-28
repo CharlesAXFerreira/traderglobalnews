@@ -5,6 +5,7 @@
     ["index.html", "Início"],
     ["painel.html", "Painel"],
     ["noticias.html", "Notícias"],
+    ["tv.html", "TV Trader"],
     ["cotacoes.html", "Cotações"],
     ["graficos.html", "Gráficos"],
     ["calendario.html", "Calendário"],

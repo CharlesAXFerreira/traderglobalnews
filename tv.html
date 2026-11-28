@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Trader: canais de notícias ao vivo | TraderGlobalNews</title>
+  <meta name="description" content="Assista ao vivo Bloomberg, Yahoo Finance, CNN Brasil, Times Brasil CNBC, Sky News, Al Jazeera e outros canais de notícias, tudo em uma tela.">
+  <meta property="og:title" content="TV Trader: canais de notícias ao vivo | TraderGlobalNews">
+  <meta property="og:description" content="Assista ao vivo Bloomberg, Yahoo Finance, CNN Brasil, Times Brasil CNBC, Sky News, Al Jazeera e outros canais de notícias, tudo em uma tela.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261128g">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head"><h1 class="hl live-title">TV Trader</h1><p>Canais de notícias ao vivo em uma tela só. Escolha um canal ou abra o mosaico para acompanhar quatro ao mesmo tempo.</p></div>
+  <div class="tv-bar">
+    <div class="tabs" role="tablist" aria-label="Grupo de canais" id="tv-groups">
+      <button role="tab" aria-selected="true" data-g="all">Todos</button>
+      <button role="tab" aria-selected="false" data-g="br">Brasil</button>
+      <button role="tab" aria-selected="false" data-g="int">Internacional</button>
+    </div>
+    <div class="tv-modes">
+      <button class="chip" aria-pressed="true" data-m="1">Um canal</button>
+      <button class="chip" aria-pressed="false" data-m="4">Mosaico 2x2</button>
+    </div>
+  </div>
+  <div class="tv-layout">
+    <section class="tv-stage" aria-label="Player">
+      <div class="tv-screens" id="tv-screens"></div>
+      <div class="tv-now" id="tv-now"></div>
+    </section>
+    <aside class="tv-list panel" aria-label="Canais"><ul id="tv-list"></ul></aside>
+  </div>
+  <p class="src-note">As transmissões são das contas oficiais de cada emissora no YouTube e aparecem aqui pelo player oficial do YouTube. Alguns canais só ficam ao vivo nos horários dos programas. Quando um canal estiver fora do ar ou não permitir exibição fora do YouTube, use o link "Abrir no YouTube".</p>
+</div></main>
+<script src="assets/common.js?v=20261128g"></script>
+<script src="assets/tv.js?v=20261128g"></script>
+</body>
+</html>
