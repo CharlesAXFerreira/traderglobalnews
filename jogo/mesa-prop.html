@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>/* Segue o tema claro/escuro escolhido no site TraderGlobalNews */
+function tgnT(){try{var t=localStorage.getItem("tgnTheme");if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}}tgnT();addEventListener("storage",tgnT);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa Prop: simulador de trader forex | TraderGlobalNews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de operações à noite — séria, precisa, com a tensão de uma avaliação
+   IDEA: o terminal de uma mesa proprietária (plataforma + calendário + painel de risco)
+   PICTURE: o gráfico de velas vivo, com entrada, stop, alvo e marcas de notícia
+   COLOUR and TYPE: grafite, verde de compra, vermelho de venda, azul de foco; IBM Plex Sans / Condensed
+   LAYOUT: pares e força das moedas | gráfico + posições | conta, boleta, agenda e notícias */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9ecef,#0f1114);--pan:light-dark(#ffffff,#181b1f);--pan2:light-dark(#f3f5f7,#20242a);
+--line:light-dark(#d5dae0,#2b3037);--ink:light-dark(#14171b,#e7e5e0);--mut:light-dark(#5b6570,#949ea9);
+--buy:light-dark(#0c8458,#3cc48f);--sell:light-dark(#cf3a31,#f0645a);--acc:light-dark(#2a56cf,#82a6ff);--warn:light-dark(#9a5b00,#e6a84a);
+--grid:light-dark(#edf0f3,#1f2328)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--pan2);border-radius:6px;min-height:36px;padding:0 12px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input,select{background:var(--pan2);border:1px solid var(--line);border-radius:6px;min-height:38px;padding:0 8px;font-size:16px;width:100%}
+.mut{color:var(--mut)}.buy{color:var(--buy)}.sell{color:var(--sell)}.warn{color:var(--warn)}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px max(2vw,12px);background:var(--pan);border-bottom:1px solid var(--line)}
+.brand{font:700 21px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.01em}
+.brand small{display:block;font:500 12px "IBM Plex Sans";color:var(--mut);letter-spacing:0;margin-top:3px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px;white-space:nowrap}
+.pill.f{border-color:var(--acc);color:var(--acc)}
+.clock{font:600 20px/1 "IBM Plex Sans Condensed";white-space:nowrap}.clock span{font:400 12px "IBM Plex Sans";color:var(--mut);margin-left:6px}
+.sess{display:flex;gap:6px;flex-wrap:wrap}.sess i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:4px;background:var(--pan2);color:var(--mut)}
+.sess i.on{background:var(--acc);color:var(--pan)}
+.speed{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}.speed button{min-width:44px;padding:0 8px}
+.speed button.on{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.tabs{display:flex;gap:2px;padding:0 max(2vw,12px);background:var(--pan);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;min-height:42px;font-weight:600;color:var(--mut)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.desk{display:grid;grid-template-columns:230px minmax(0,1fr) 340px;gap:10px;padding:10px max(2vw,12px)}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h3{font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.col{display:flex;flex-direction:column;gap:10px}
+.wl .row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.wl .row.on{border-color:var(--acc);background:var(--pan2)}
+.wl b{font-family:"IBM Plex Sans Condensed";font-size:16px}.wl .px{text-align:right;font-weight:600}
+.wl small{font-size:12px;color:var(--mut)}.wl .ch{text-align:right;font-size:12px}
+.str .r{display:grid;grid-template-columns:38px 1fr 52px;align-items:center;gap:6px;font-size:13px;margin:4px 0}
+.str .t{height:8px;background:var(--pan2);border-radius:4px;position:relative}
+.str .t i{position:absolute;top:0;bottom:0;border-radius:4px}
+.str .t::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mut)}
+.chhead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.chhead .sym{font:700 24px/1 "IBM Plex Sans Condensed"}
+.chhead .q{font-weight:600;white-space:nowrap}
+.tf{display:flex;gap:4px;margin-left:auto}.tf button{min-width:44px;min-height:32px}.tf button.on{background:var(--acc);color:var(--pan);border-color:var(--acc)}
+.fig{position:relative;height:440px}.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.subtabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}.subtabs button{min-height:32px;font-size:14px}.subtabs button.on{background:var(--ink);color:var(--pan)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font-weight:500;color:var(--mut);text-align:left;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--grid);white-space:nowrap}
+td.n,th.n{text-align:right}
+td button{min-height:30px;padding:0 8px;font-size:13px}
+.scroll{overflow-x:auto}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:14px}.kv b{text-align:right}
+.meter{margin-top:9px;font-size:12.5px}.meter .bar{height:8px;background:var(--pan2);border-radius:4px;overflow:hidden;margin-top:3px}
+.meter .bar i{display:block;height:100%;border-radius:4px}
+.seg{display:flex;gap:4px}.seg button{flex:1;min-height:34px;font-size:14px}.seg button.on{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label{font-size:12.5px;color:var(--mut);display:block}label input,label select{margin-top:3px;color:var(--ink)}
+.calc{font-size:13px;background:var(--pan2);border-radius:8px;padding:8px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.calc b{text-align:right}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go button{min-height:56px;border:0;color:#fff;font-weight:600;line-height:1.15;border-radius:8px}
+.go button span{display:block;font-size:17px;font-family:"IBM Plex Sans Condensed"}
+.bS{background:var(--sell)}.bB{background:var(--buy)}
+:root:not([data-theme=light]) .go button{color:light-dark(#fff,#0f1114)}
+.feed{max-height:330px;overflow:auto;font-size:13.5px}
+.feed .it{padding:7px 2px;border-bottom:1px solid var(--grid);display:grid;grid-template-columns:44px 1fr;gap:6px}
+.feed .it time{color:var(--mut);font-size:12px}
+.imp{letter-spacing:1px;font-size:11px}.imp.h{color:var(--sell)}.imp.m{color:var(--warn)}
+.ag td{white-space:normal}.ag tr.done td{color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(5,7,10,.62);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow:auto}
+.modal.on{display:flex}
+.box{background:var(--pan);border:1px solid var(--line);border-radius:14px;max-width:920px;width:100%;padding:clamp(16px,3vw,30px)}
+.box h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}.box h3{font-size:18px;margin:20px 0 8px}
+.box p{max-width:70ch}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+.q .ops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.q .ops button.ok{background:var(--buy);color:var(--pan);border-color:var(--buy)}
+.q .ops button.no{background:var(--sell);color:var(--pan);border-color:var(--sell)}
+.q .ex{margin-top:8px;font-size:14px;display:none}.q.ans .ex{display:block}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.chk{display:flex;flex-wrap:wrap;gap:6px}.chk label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:6px;padding:0 10px;min-height:38px;color:var(--ink);font-size:14px;cursor:pointer}
+.chk input{width:auto;min-height:0}
+.cta{margin-top:20px;min-height:50px;background:var(--acc);color:var(--pan);border:0;font-weight:600;font-size:17px;padding:0 26px;border-radius:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.kpis div{background:var(--pan2);border-radius:10px;padding:10px 12px}.kpis small{color:var(--mut);display:block;font-size:12.5px}
+.kpis b{font:600 24px/1.2 "IBM Plex Sans Condensed"}
+ul.v{padding-left:18px;margin:6px 0}ul.v li{margin:3px 0}
+.view{display:none;padding:10px max(2vw,12px) 30px}.view.on{display:block}
+.desk.view.on{display:grid}
+.acad{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.acad .card p,.acad .card li{font-size:14.5px}.acad .card ul{padding-left:18px;margin:6px 0}
+.acad h3{font-size:18px}
+.toasts{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:30;max-width:min(380px,calc(100vw - 24px))}
+.toast{background:var(--ink);color:var(--pan);padding:10px 14px;border-radius:8px;font-size:14px;border-left:5px solid var(--acc);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast.buy{border-left-color:var(--buy)}.toast.sell{border-left-color:var(--sell)}.toast.warn{border-left-color:var(--warn)}
+.foot{padding:4px max(2vw,12px) 24px;font-size:12.5px;color:var(--mut)}
+svg.eq{width:100%;height:160px;display:block}
+@media(max-width:1150px){.desk{grid-template-columns:200px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}}
+@media(max-width:720px){.desk{grid-template-columns:minmax(0,1fr)}.left{order:2}.fig{height:340px}.speed{margin-left:0}.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:no-preference){.toast{animation:in .25s ease-out}@keyframes in{from{transform:translateY(8px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Mesa Prop<small>Simulador de trader Forex</small></div>
+  <span class="pill f" id="phase">Fase 1</span>
+  <span class="pill" id="date">—</span>
+  <div class="clock" id="clk">00:00</div>
+  <div class="sess" id="sess"></div>
+  <div class="speed" id="speed" aria-label="Velocidade do tempo">
+    <button data-v="0" title="Pausar (barra de espaço)">Pausa</button>
+    <button data-v="1" title="1 minuto de mercado por segundo">1×</button>
+    <button data-v="4" title="4 minutos por segundo">4×</button>
+    <button data-v="15" title="15 minutos por segundo">15×</button>
+    <button data-v="60" title="60 minutos por segundo">60×</button>
+    <button id="ffLon" title="Pular até a abertura de Londres">Ir p/ Londres</button>
+    <button id="ffEnd" title="Simula o resto do dia até o rollover">Fim do dia</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="mesa" class="on">Mesa de operações</button>
+  <button data-t="diario">Diário de trades</button>
+  <button data-t="acad">Academia</button>
+</nav>
+
+<main class="desk view on" id="v-mesa">
+  <aside class="col left">
+    <div class="card"><h3>Pares <span class="mut" style="font-size:12px;font-weight:400">bid · spread</span></h3><div class="wl" id="wl"></div></div>
+    <div class="card str"><h3>Força das moedas <span class="mut" style="font-size:12px;font-weight:400">hoje</span></h3><div id="str"></div>
+      <p class="mut" style="font-size:12px;margin:8px 0 0">Compre a mais forte contra a mais fraca: é assim que as mesas escolhem o par.</p></div>
+  </aside>
+  <section class="col">
+    <div class="card">
+      <div class="chhead">
+        <span class="sym" id="cSym">EURUSD</span>
+        <span class="q sell" id="cBid">—</span><span class="q buy" id="cAsk">—</span>
+        <span class="mut" id="cInfo"></span>
+        <div class="tf" id="tf"><button data-tf="1">M1</button><button data-tf="5" class="on">M5</button><button data-tf="15">M15</button></div>
+      </div>
+      <div class="fig"><canvas id="cv"></canvas></div>
+      <div class="mut" style="font-size:12px;margin-top:6px">Médias 20 (azul) e 50 (laranja) · IFR 14 abaixo · linhas tracejadas da máxima/mínima de ontem · triângulo = notícia</div>
+    </div>
+    <div class="card">
+      <div class="subtabs" id="ptabs"><button data-p="pos" class="on">Posições</button><button data-p="pend">Ordens pendentes</button><button data-p="hoje">Encerradas hoje</button></div>
+      <div class="scroll" id="ptab"></div>
+    </div>
+  </section>
+  <aside class="col right">
+    <div class="card" id="acct"></div>
+    <div class="card">
+      <h3>Boleta <span id="tkPair" class="mut" style="font-weight:500">EURUSD</span></h3>
+      <div class="seg" id="tkType"><button data-k="mkt" class="on">A mercado</button><button data-k="lim">Limite</button><button data-k="stp">Stop</button></div>
+      <label id="tkPxL" style="display:none;margin-top:8px">Preço da ordem pendente<input id="tkPx" inputmode="decimal"></label>
+      <div class="g3" style="margin-top:8px">
+        <label>Lotes<input id="tkLots" type="number" min="0.01" step="0.01" value="1.00"></label>
+        <label>Stop (pips)<input id="tkSL" type="number" min="0" step="1" value="20"></label>
+        <label>Alvo (pips)<input id="tkTP" type="number" min="0" step="1" value="40"></label>
+      </div>
+      <button id="tkSize" style="width:100%;margin-top:8px">Calcular lote pelo risco do plano</button>
+      <div class="calc" id="tkCalc" style="margin-top:8px"></div>
+      <div class="g3" style="grid-template-columns:1fr 1fr;margin-top:8px">
+        <label>Motivo da entrada<select id="tkMot"></select></label>
+        <label>Como você se sente<select id="tkEmo"></select></label>
+      </div>
+      <div class="go" style="margin-top:10px">
+        <button class="bS" id="bSell">Vender<span id="bSellPx">—</span></button>
+        <button class="bB" id="bBuy">Comprar<span id="bBuyPx">—</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="subtabs" id="ntabs"><button data-n="ag" class="on">Agenda do dia</button><button data-n="nw">Notícias</button></div>
+      <div id="ntab" class="feed"></div>
+      <label style="display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--ink);font-size:13px"><input type="checkbox" id="autoP" checked style="width:auto;min-height:0"> Pausar 2 min antes de notícia de alto impacto</label>
+      <label style="display:flex;gap:6px;align-items:center;margin-top:4px;color:var(--ink);font-size:13px"><input type="checkbox" id="mentorC" checked style="width:auto;min-height:0"> Mostrar a análise do mentor a cada trade encerrado</label>
+    </div>
+  </aside>
+</main>
+
+<section class="view" id="v-diario"></section>
+<section class="view" id="v-acad"><div class="acad" id="acad"></div></section>
+<p class="foot">Simulação educativa: preços, dados econômicos e manchetes são gerados pelo jogo a partir de comportamentos reais do mercado — não são cotações nem notícias reais. O progresso é salvo neste navegador ao fim de cada dia.</p>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+{
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const rnd=Math.random;
+const N=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=(n,d=2)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=n=>(n<0?'−':'')+'$'+fmt(Math.abs(n));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0');
+const hmBR=m=>hm(m-180);
+const toast=(t,k='')=>{const d=document.createElement('div');d.className='toast '+k;d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),5200)};
+
+/* ---------- mercado ---------- */
+const INIT=100000,DAYMIN=1320,COMM=7;
+const PHASES=[{n:'Fase 1 · Desafio',t:.08},{n:'Fase 2 · Verificação',t:.05},{n:'Conta financiada',t:null}];
+const CURS=['USD','EUR','GBP','JPY','AUD','XAU'];
+const VOL={USD:.78e-4,EUR:.68e-4,GBP:.85e-4,JPY:.85e-4,AUD:.92e-4,XAU:3.2e-4};
+const LOAD={USD:-.15,EUR:0,GBP:.15,JPY:-.8,AUD:.7,XAU:-.9};
+const PAIRS=[
+ {s:'EURUSD',b:'EUR',q:'USD',p0:1.1600,pip:.0001,dig:5,spr:.3,lev:100,cs:1e5,sw:[-8,2.5]},
+ {s:'GBPUSD',b:'GBP',q:'USD',p0:1.3150,pip:.0001,dig:5,spr:.6,lev:100,cs:1e5,sw:[-5,-1]},
+ {s:'USDJPY',b:'USD',q:'JPY',p0:155.20,pip:.01,dig:3,spr:.5,lev:100,cs:1e5,sw:[12,-25]},
+ {s:'AUDUSD',b:'AUD',q:'USD',p0:.6520,pip:.0001,dig:5,spr:.5,lev:100,cs:1e5,sw:[-3,-2]},
+ {s:'XAUUSD',b:'XAU',q:'USD',p0:4150,pip:.1,dig:2,spr:2.5,lev:30,cs:100,sw:[-45,20]}];
+const P={};PAIRS.forEach(p=>P[p.s]=p);
+const LEVELS=[[0,'Estagiário'],[150,'Trader júnior'],[400,'Trader pleno'],[800,'Trader sênior'],[1400,'Gestor de risco'],[2200,'Head da mesa']];
+const MOTIVES=['Tendência — pullback na média','Rompimento de suporte/resistência','Reversão em nível-chave','Notícia / fundamento','Força relativa das moedas','Sem plano (impulso)'];
+const EMOS=['Calmo','Confiante','Ansioso','Com medo','Eufórico','Frustrado','Entediado'];
+const WD=['Seg','Ter','Qua','Qui','Sex'];
+
+const EV={
+ NFP:{cur:'USD',name:'Payroll — criação de vagas (NFP)',t:810,imp:3,u:'K',fc:[90,210],sd:65,dec:0,dir:1,eff:{USD:1},big:1.3,fake:1},
+ UNEMP:{cur:'USD',name:'Taxa de desemprego EUA',t:810,imp:3,u:'%',fc:[4.1,4.5],sd:.1,dec:1,dir:-1,eff:{USD:.7}},
+ AHE:{cur:'USD',name:'Ganho médio por hora EUA (m/m)',t:810,imp:2,u:'%',fc:[.2,.4],sd:.1,dec:1,dir:1,eff:{USD:.8}},
+ USCPI:{cur:'USD',name:'Inflação ao consumidor — CPI EUA (m/m)',t:810,imp:3,u:'%',fc:[.1,.4],sd:.1,dec:1,dir:1,eff:{USD:1},big:1.2},
+ USRET:{cur:'USD',name:'Vendas no varejo EUA (m/m)',t:810,imp:3,u:'%',fc:[-.2,.6],sd:.35,dec:1,dir:1,eff:{USD:.8}},
+ ISM:{cur:'USD',name:'PMI de serviços ISM',t:900,imp:2,u:'',fc:[48,56],sd:1.5,dec:1,dir:1,eff:{USD:1}},
+ CLAIMS:{cur:'USD',name:'Pedidos iniciais de seguro-desemprego',t:810,imp:2,u:'K',fc:[205,245],sd:12,dec:0,dir:-1,eff:{USD:.8}},
+ USGDP:{cur:'USD',name:'PIB EUA (t/t anualizado)',t:810,imp:2,u:'%',fc:[.8,3.2],sd:.6,dec:1,dir:1,eff:{USD:1}},
+ JOLTS:{cur:'USD',name:'Vagas em aberto JOLTS',t:900,imp:2,u:'M',fc:[6.8,7.8],sd:.3,dec:2,dir:1,eff:{USD:.9}},
+ EZCPI:{cur:'EUR',name:'Inflação Zona do Euro (a/a, prévia)',t:600,imp:3,u:'%',fc:[1.8,2.6],sd:.15,dec:1,dir:1,eff:{EUR:1}},
+ DEPMI:{cur:'EUR',name:'PMI industrial Alemanha',t:510,imp:2,u:'',fc:[45,51],sd:1.2,dec:1,dir:1,eff:{EUR:1}},
+ ZEW:{cur:'EUR',name:'Sentimento econômico ZEW',t:600,imp:2,u:'',fc:[-5,25],sd:6,dec:1,dir:1,eff:{EUR:.8}},
+ IFO:{cur:'EUR',name:'Clima de negócios Ifo',t:540,imp:2,u:'',fc:[85,92],sd:1,dec:1,dir:1,eff:{EUR:.8}},
+ UKCPI:{cur:'GBP',name:'Inflação Reino Unido — CPI (a/a)',t:420,imp:3,u:'%',fc:[2.8,3.8],sd:.15,dec:1,dir:1,eff:{GBP:1},big:1.1},
+ UKGDP:{cur:'GBP',name:'PIB Reino Unido (m/m)',t:420,imp:2,u:'%',fc:[-.2,.4],sd:.2,dec:1,dir:1,eff:{GBP:1}},
+ UKUN:{cur:'GBP',name:'Taxa de desemprego Reino Unido',t:420,imp:2,u:'%',fc:[4.6,5.1],sd:.1,dec:1,dir:-1,eff:{GBP:1}},
+ UKPMI:{cur:'GBP',name:'PMI de serviços Reino Unido',t:570,imp:2,u:'',fc:[49,54],sd:1,dec:1,dir:1,eff:{GBP:1}},
+ JPCPI:{cur:'JPY',name:'Inflação de Tóquio (a/a)',t:30,imp:2,u:'%',fc:[1.8,2.8],sd:.15,dec:1,dir:1,eff:{JPY:1}},
+ TANKAN:{cur:'JPY',name:'Índice Tankan — grandes indústrias',t:50,imp:2,u:'',fc:[10,16],sd:2,dec:0,dir:1,eff:{JPY:.8}},
+ AUEMP:{cur:'AUD',name:'Variação do emprego Austrália',t:30,imp:3,u:'K',fc:[10,40],sd:18,dec:1,dir:1,eff:{AUD:1}},
+ AUCPI:{cur:'AUD',name:'Inflação Austrália (a/a)',t:30,imp:3,u:'%',fc:[2.4,3.4],sd:.2,dec:1,dir:1,eff:{AUD:1}},
+ CNPMI:{cur:'CNY',name:'PMI industrial China (afeta AUD e apetite a risco)',t:90,imp:2,u:'',fc:[49,51.5],sd:.6,dec:1,dir:1,eff:{AUD:.7,risk:.5}}};
+const CB={
+ FOMC:{cur:'USD',name:'Decisão de juros do Fed (FOMC)',t:1140,rate:3.75,pc:'Coletiva do presidente do Fed'},
+ ECB:{cur:'EUR',name:'Decisão de juros do BCE',t:795,rate:2.00,pc:'Coletiva da presidência do BCE'},
+ BOE:{cur:'GBP',name:'Decisão de juros do Banco da Inglaterra',t:720,rate:3.75,pc:'Coletiva do presidente do BoE'},
+ BOJ:{cur:'JPY',name:'Decisão de juros do Banco do Japão',t:180,rate:.75,pc:'Coletiva do presidente do BoJ'},
+ RBA:{cur:'AUD',name:'Decisão de juros do RBA (Austrália)',t:210,rate:3.60,pc:'Coletiva do RBA'}};
+const SPEECH={USD:'Discurso de dirigente do Fed',EUR:'Discurso de membro do BCE',GBP:'Discurso de membro do BoE'};
+const HL={
+ USD:['Dólar recua com apostas crescentes de corte de juros pelo Fed','Rendimentos dos Treasuries sobem; mercado reduz apostas de corte do Fed'],
+ EUR:['Atividade fraca na Alemanha pesa sobre o euro','Dirigentes do BCE sinalizam pausa prolongada; euro firme'],
+ GBP:['Incerteza fiscal no Reino Unido pressiona a libra','Inflação de serviços persistente reduz chance de corte do BoE'],
+ JPY:['BoJ cauteloso; diferencial de juros segue favorecendo o carry trade contra o iene','Rumores de intervenção do Ministério das Finanças fortalecem o iene'],
+ AUD:['Dados fracos da China derrubam o dólar australiano','Minério de ferro sobe com estímulos na China; dólar australiano firme'],
+ XAU:['Realização de lucros no ouro após máximas recentes','Bancos centrais seguem comprando ouro; demanda por proteção aumenta']};
+const UN=[
+ {t:'URGENTE: escalada de tensões geopolíticas no Oriente Médio',e:{risk:-1.6}},
+ {t:'Fontes: acordo comercial EUA–China avança',e:{risk:1.2}},
+ {t:'Ministro japonês: “acompanhamos o câmbio com senso de urgência”',e:{JPY:1.1}},
+ {t:'Fontes: BCE discute ritmo mais lento de cortes de juros',e:{EUR:.9}},
+ {t:'Reportagem: dirigentes do Fed preocupados com o mercado de trabalho',e:{USD:-.9}},
+ {t:'Agência rebaixa a nota de crédito soberana do Reino Unido',e:{GBP:-1.1}},
+ {t:'Banco central chinês amplia compras de ouro',e:{XAU:1}},
+ {t:'Bolsas americanas renovam máximas; apetite por risco sobe',e:{risk:.9}},
+ {t:'Petróleo dispara 4% após ataque a refinaria',e:{risk:-.7,USD:.3}},
+ {t:'Governo dos EUA ameaça novas tarifas de importação',e:{risk:-1,USD:.4}}];
+const BANK=[
+ {q:'Um banco central adota tom “hawkish”. O que isso significa?',o:['Inclinação a juros mais altos ou por mais tempo — tende a valorizar a moeda','Intenção de cortar juros rapidamente','Que o banco vai intervir vendendo a própria moeda'],ex:'Hawkish = falcão: prioriza combater a inflação com juros altos. Dovish = pomba: abre espaço para cortes. O tom do comunicado e da coletiva costuma mover mais que a própria decisão.'},
+ {q:'Qual período costuma ter a maior liquidez e volatilidade no EUR/USD?',o:['Sobreposição Londres–Nova York','Sessão de Tóquio','Logo após o rollover (fim do dia)'],ex:'Entre a abertura de Nova York e o fechamento de Londres as duas maiores praças operam juntas: spreads menores e movimentos maiores.'},
+ {q:'Você perdeu 3 trades seguidos e sente vontade de dobrar o lote para recuperar. O que um profissional faz?',o:['Para, registra no diário e só volta se o plano permitir','Dobra o lote no próximo setup','Abre vários trades pequenos para recuperar rápido'],ex:'Isso é revenge trading — principal causa de reprovação em mesas. Muitos profissionais têm regra de pausa após 2–3 perdas seguidas.'},
+ {q:'O que mais move o preço numa divulgação econômica?',o:['A diferença entre o número real e a previsão','O número absoluto divulgado','O valor do mês anterior'],ex:'O mercado já precifica a previsão. Só a surpresa (real − previsão) obriga os participantes a se reposicionarem.'},
+ {q:'Em um cenário de aversão a risco (risk-off), tendem a se valorizar:',o:['Iene e ouro','Dólar australiano e libra','Todas as moedas contra o ouro'],ex:'Em pânico, o capital busca proteção: iene (credor global) e ouro. Moedas ligadas a commodities e crescimento, como o AUD, sofrem.'},
+ {q:'Swap triplo normalmente é cobrado em qual noite?',o:['Quarta para quinta','Sexta para segunda','Segunda para terça'],ex:'A liquidação no Forex é D+2; a posição mantida na quarta liquida no fim de semana, por isso o swap de 3 dias é cobrado na quarta.'},
+ {q:'Estratégia com risco:retorno de 1:2 e 40% de acerto. Qual a expectativa por trade?',o:['+0,2R','−0,2R','0R'],ex:'Expectativa = 0,40 × 2R − 0,60 × 1R = +0,2R. Com R:R maior você pode errar mais e ainda lucrar.'},
+ {q:'Uma regra de perda diária de 5% sobre $100.000 com saldo de $101.000 no início do dia. Qual o piso de equity de hoje?',o:['$96.000','$95.000','$95.950'],ex:'O limite é fixo em 5% do saldo inicial ($5.000), contado a partir do saldo do início do dia: 101.000 − 5.000 = 96.000. Inclui perdas flutuantes, swap e comissão.'},
+ {q:'Desemprego veio ABAIXO da previsão. Para a moeda do país isso é:',o:['Positivo','Negativo','Irrelevante'],ex:'Em indicadores “quanto menor, melhor” (desemprego, pedidos de seguro-desemprego) a leitura é invertida: abaixo da previsão é bom para a moeda.'},
+ {q:'Margin level de 100% significa que:',o:['Sua equity é igual à margem em uso — não dá para abrir mais nada','Você usa 100% de lucro','Não há posições abertas'],ex:'Margin level = equity ÷ margem × 100. Neste simulador, abaixo de 50% ocorre stop out: a pior posição é fechada à força.'},
+ {q:'Por que o spread alarga perto do rollover (22:00 GMT) e nas notícias?',o:['Os provedores de liquidez retiram ofertas e o risco aumenta','A corretora cobra taxa extra fixa','O preço deixa de existir'],ex:'Menos liquidez = spread maior e slippage. Profissionais evitam entrar a mercado nesses momentos.'}];
+
+/* ---------- estado ---------- */
+let S;const R={bars:{},shocks:[],spike:{},nspr:{},nflag:{},drift:{},cal:[],feed:[],speed:0,acc:0,min:0,running:false,sel:'EURUSD',tf:5,
+ anQ:[],closed:false,mentor:true,resume:0,ptab:'pos',ntab:'ag',tk:'mkt',autoPause:true,plan:{risk:.5,max:4,stop:2,news:'evitar',focus:['EURUSD','XAUUSD']},day:null,f0:{},dayOpen:{}};
+CURS.forEach(c=>R.spike[c]=1);PAIRS.forEach(p=>{R.nspr[p.s]=1;R.bars[p.s]=[]});
+const newCareer=()=>({day:0,phase:0,bal:INIT,dayStartBal:INIT,traded:0,xp:0,fails:0,passes:0,payouts:0,payDays:0,f:Object.fromEntries(CURS.map(c=>[c,0])),pos:[],pend:[],journal:[],hist:[INIT],id:1,plan:null});
+const dateOf=d=>{const x=new Date(2026,10,30+Math.floor(d/5)*7+d%5);return WD[d%5]+', '+String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear()};
+const mid=p=>p.p0*Math.exp(S.f[p.b]-S.f[p.q]);
+const sessMult=m=>{const h=m/60;return h<7?.55:h<8?1.1:h<12?1.15:h<16?1.5:h<19?1:.6};
+const sprMult=m=>{const h=m/60;return (m>=DAYMIN-15||m<20)?4:h<7?1.6:h>=19?1.4:1};
+const spread=p=>p.spr*sprMult(R.min)*R.nspr[p.s];
+const quote=p=>{const v=mid(p),sp=spread(p);return{bid:v-sp*p.pip/2,ask:v+sp*p.pip/2,sp}};
+const pipVal=p=>p.q==='USD'?p.pip*p.cs:p.pip*p.cs/mid(p);
+const plUsd=(pos,x)=>{const p=P[pos.s],d=(x-pos.e)*pos.d*p.cs*pos.l;return p.q==='USD'?d:d/x};
+const exitPx=pos=>{const q=quote(P[pos.s]);return pos.d>0?q.bid:q.ask};
+const floatPl=pos=>plUsd(pos,exitPx(pos))+pos.sw;
+const equity=()=>S.bal+S.pos.reduce((a,p)=>a+floatPl(p),0);
+const notional=(p,l)=>p.b==='USD'?l*p.cs:l*p.cs*mid(p);
+const margin=()=>S.pos.reduce((a,x)=>a+notional(P[x.s],x.l)/P[x.s].lev,0);
+const pairsOfEff=e=>{const cs=Object.keys(e.eff||{}).filter(c=>c!=='risk');return PAIRS.filter(p=>cs.includes(p.b)||cs.includes(p.q))};
+const fv=(e,v)=>fmt(v,e.dec)+e.u;
+const level=()=>{let n=LEVELS[0][1];for(const [x,t] of LEVELS)if(S.xp>=x)n=t;return n};
+
+function pushShock(c,amt,delay=0){if(c==='risk'){for(const k of CURS)if(LOAD[k])R.shocks.push({c:k,rem:amt*LOAD[k],delay,first:1});return}R.shocks.push({c,rem:amt,delay,first:1})}
+function applyShocks(){for(const s of R.shocks){if(s.delay>0){s.delay-=.25;continue}const part=s.rem*(s.first?.5:.22);s.first=0;S.f[s.c]+=part;s.rem-=part}R.shocks=R.shocks.filter(s=>Math.abs(s.rem)>1e-7)}
+
+function simMinute(m,d,live){
+ const sm=sessMult(m);
+ for(const p of PAIRS){const v=mid(p),a=R.bars[p.s];a.push({m,d,o:v,h:v,l:v,c:v,n:live?(R.nflag[p.s]||0):0});if(a.length>3200)a.splice(0,a.length-3000)}
+ if(live)R.nflag={};
+ for(let k=0;k<4;k++){
+  const rs=N()*.55e-4*sm*.5;
+  for(const c of CURS)S.f[c]+=(R.drift[c]||0)/4+VOL[c]*sm*R.spike[c]*N()*.5+LOAD[c]*rs;
+  applyShocks();
+  for(const p of PAIRS){const a=R.bars[p.s],b=a[a.length-1],v=mid(p);if(v>b.h)b.h=v;if(v<b.l)b.l=v;b.c=v}
+  if(live){checkOrders();if(checkRules())return true}
+ }
+ for(const c of CURS)R.spike[c]=1+(R.spike[c]-1)*.85;
+ for(const p of PAIRS)R.nspr[p.s]=1+(R.nspr[p.s]-1)*.6;
+ return false;
+}
+function warm(){const d=S.day-1;for(const c of CURS)R.drift[c]=N()*.002/DAYMIN;for(let m=0;m<DAYMIN;m++)simMinute(m,d,false)}
+
+/* ---------- calendário e notícias ---------- */
+function genCal(d){
+ const dow=d%5,wk=Math.floor(d/5)%4,L=[];
+ const add=k=>{const e=EV[k];const fc=+(e.fc[0]+rnd()*(e.fc[1]-e.fc[0])).toFixed(e.dec);L.push({...e,type:'data',key:k,fc,prev:+(fc+N()*e.sd*.8).toFixed(e.dec)})};
+ const addCB=k=>{const c=CB[k];L.push({type:'rate',key:k,cur:c.cur,name:c.name,t:c.t,imp:3,fc:c.rate,prev:c.rate,u:'%',dec:2,eff:{[c.cur]:1}});L.push({type:'pc',key:k,cur:c.cur,name:c.pc,t:c.t+30,imp:3,eff:{[c.cur]:1}})};
+ if(dow===4&&wk===0){add('NFP');add('UNEMP');add('AHE')}
+ if(dow===2&&wk===2)addCB('FOMC');if(dow===3&&wk===1)addCB('ECB');if(dow===3&&wk===3)addCB('BOE');if(dow===1&&wk===0)addCB('RBA');if(dow===1&&wk===2)addCB('BOJ');
+ if(dow===3)add('CLAIMS');
+ let need=L.some(e=>e.imp===3)?2:3;
+ for(const k of shuffle(Object.keys(EV).filter(k=>!['NFP','UNEMP','AHE','CLAIMS'].includes(k)))){
+  if(need<=0)break;const e=EV[k];
+  if(L.some(x=>x.t===e.t&&x.cur===e.cur))continue;
+  if(!L.some(x=>x.imp===3)&&e.imp<3)continue;
+  add(k);need--}
+ if(rnd()<.55){const c=pick(['USD','EUR','GBP']);L.push({type:'speech',cur:c,name:SPEECH[c],t:960+Math.floor(rnd()*8)*15,imp:2,eff:{[c]:1}})}
+ return L.sort((a,b)=>a.t-b.t);
+}
+const toneTxt=t=>t>0?'hawkish (juros altos por mais tempo)':t<0?'dovish (abre espaço para cortes)':'neutro';
+function release(e){
+ e.done=1;let z=0,txt='';
+ if(e.type==='data'){
+  const a=+(e.fc+N()*e.sd*(rnd()<.25?1.7:1)).toFixed(e.dec);e.act=a;
+  z=clamp((a-e.fc)/e.sd*e.dir,-3,3);
+  const g=z>.3,b=z<-.3;e.res=g?'pos':b?'neg':'neu';
+  txt=`${e.name}: ${fv(e,a)} vs previsão ${fv(e,e.fc)} → ${g?'melhor que o esperado, positivo para o '+e.cur:b?'pior que o esperado, negativo para o '+e.cur:'em linha — já estava no preço'}${e.dir<0&&(g||b)?' (aqui, quanto menor, melhor)':''}.`;
+  if(!g&&!b)z*=.3;
+ }else if(e.type==='rate'){
+  const a=rnd()<.85?e.fc:e.fc+(rnd()<.5?.25:-.25);e.act=a;
+  const t=pick([-1,0,0,1,-1,1,0]);e.tone=t;
+  z=(a-e.fc)/.25*2.2+t*1.1;e.res=z>.3?'pos':z<-.3?'neg':'neu';
+  txt=`${e.name}: ${fmt(a,2)}% (esperado ${fmt(e.fc,2)}%)${a!==e.fc?' — SURPRESA!':''}. Comunicado com tom ${toneTxt(t)}.`;
+ }else if(e.type==='pc'){
+  const par=R.cal.find(x=>x.type==='rate'&&x.key===e.key);const t=par?par.tone:0;
+  const conf=rnd()<.65;z=(t?t*.9*(conf?1:-1):0)+N()*.5;e.res=z>.3?'pos':z<-.3?'neg':'neu';
+  txt=`${e.name}: ${z>.3?'discurso mais duro que o esperado — fala em inflação persistente':z<-.3?'tom mais brando — sinaliza flexibilidade nos juros':'sem novidades relevantes'}${t&&!conf?' (contradiz o comunicado: segunda perna do movimento)':''}.`;
+ }else{
+  const t=pick([-1,0,1]);z=t*.7+N()*.2;e.res=z>.3?'pos':z<-.3?'neg':'neu';
+  txt=`${e.name}: tom ${toneTxt(t)}.`;
+ }
+ const K=(e.imp===3?.0021:.0009)*(e.big||1)*(.6+rnd()*.6);
+ const fake=e.fake&&rnd()<.4;
+ for(const [c,w] of Object.entries(e.eff)){
+  if(fake){pushShock(c,-z*K*w*.5);pushShock(c,z*K*w*1.2,2)}else pushShock(c,z*K*w);
+  if(c!=='risk')R.spike[c]=Math.max(R.spike[c],1+2.4*Math.abs(z)*(e.imp===3?1:.5));
+ }
+ for(const p of pairsOfEff(e)){R.nspr[p.s]=Math.max(R.nspr[p.s],e.imp===3?7:3);R.nflag[p.s]=1}
+ R.feed.unshift({m:R.min,k:'rel',txt,res:e.res,cur:e.cur,imp:e.imp});
+ toast(txt,e.res==='pos'?'buy':e.res==='neg'?'sell':'');
+}
+function headline(){
+ const h=pick(UN);for(const [c,w] of Object.entries(h.e)){pushShock(c,w*.0012);if(c!=='risk')R.spike[c]=Math.max(R.spike[c],1.8)}
+ R.feed.unshift({m:R.min,k:'hl',txt:h.t});toast(h.t,'warn');
+}
+
+
+/* ---------- mentor: análise de cada trade ---------- */
+function analyze(pos,px,why,net,r,part){
+ const p=P[pos.s],c=pos.ctx||{},G=[],B=[],N=[],side=pos.d>0?'compra':'venda',vc=pos.vc||[];
+ const R1=pos.slp||0,mfeR=R1?pos.mfe/R1:0,res=(px-pos.e)*pos.d/p.pip;
+ if(R1)G.push(`Stop definido antes da entrada: o risco era conhecido (${usd(pos.risk)}, ${fmt(pos.rp)}% do saldo).`);
+ else B.push('Operou sem stop. Uma notícia ou um gap pode levar a perda muito além do planejado e encerrar a conta.');
+ if(R1&&!vc.includes('risk'))G.push(`Tamanho de posição dentro do plano (${fmt(pos.rp)}% ≤ ${fmt(R.plan.risk)}%).`);
+ if(vc.includes('risk'))B.push(`Risco de ${fmt(pos.rp)}% acima do plano. Calcule: lote = risco $ ÷ (stop × valor do pip).`);
+ if(R1&&pos.tpp){const rr=pos.tpp/R1;if(rr>=2)G.push(`Alvo de ${fmt(rr,1)}R: com essa relação basta acertar ${fmt(100/(1+rr),0)}% dos trades para empatar.`);
+  else if(rr<1)B.push(`Alvo (${pos.tpp} pips) menor que o stop (${R1} pips): exige acertar mais de ${fmt(100/(1+rr),0)}% só para empatar.`);
+  else N.push(`Relação risco:retorno de 1:${fmt(rr,1)}. Busque 1:2 ou mais nos próximos setups.`)}
+ else if(R1)B.push('Sem alvo definido: sem um plano de saída, a decisão vira emocional.');
+ if(R1&&c.atr){const k=R1/c.atr;if(k<.8)B.push(`Stop curto demais: ${R1} pips = ${fmt(k,1)}× o ATR do M15 (${fmt(c.atr,1)} pips). Fica dentro do ruído normal do preço.`);
+  else if(k>4)N.push(`Stop largo (${fmt(k,1)}× ATR): correto se for técnico, mas reduz muito o lote.`);
+  else G.push(`Stop proporcional à volatilidade (${fmt(k,1)}× o ATR do M15).`)}
+ if(c.trend){if(c.trend===pos.d)G.push(`Operou a favor da tendência do M15 (média 20 ${pos.d>0?'acima':'abaixo'} da 50 e preço do mesmo lado).`);
+  else if(pos.mot===MOTIVES[2])N.push('Reversão contra a tendência do M15: exige nível-chave claro e confirmação; tem menor taxa de acerto.');
+  else B.push(`Entrou contra a tendência do M15 (médias apontavam ${c.trend>0?'alta':'baixa'}).`)}
+ else N.push('M15 sem tendência definida (médias cruzando): mercado lateral, prefira operar extremos da faixa.');
+ if(pos.d>0&&c.rsi>72)B.push(`Comprou com IFR em ${fmt(c.rsi,0)}: preço esticado, risco de comprar no topo (FOMO).`);
+ if(pos.d<0&&c.rsi<28)B.push(`Vendeu com IFR em ${fmt(c.rsi,0)}: preço esticado, risco de vender no fundo.`);
+ const sv=c.str*100;if(Math.abs(sv)>.08){if(Math.sign(sv)===pos.d)G.push(`Força das moedas a favor: ${p.b} ${pos.d>0?'mais forte':'mais fraco'} que ${p.q} no dia.`);else B.push(`Força das moedas contra: fez ${side} com ${p.b} ${sv>0?'mais forte':'mais fraco'} que ${p.q} no dia.`)}
+ if(c.h<7||c.h>=19)B.push(`Entrada às ${hm(pos.om)} GMT, fora do horário de liquidez (spread de ${fmt(c.sp,1)} pips na entrada).`);
+ else if(c.h>=12&&c.h<16)G.push('Entrada na sobreposição Londres–Nova York, o horário de maior liquidez.');
+ if(vc.includes('news'))B.push('Entrada na janela de notícia de alto impacto: spread largo e slippage. Espere 15–30 min após a divulgação.');
+ if(vc.includes('revenge'))B.push('Revenge trade: lote maior logo após uma perda. Pausa obrigatória após um stop.');
+ if(vc.includes('over'))B.push('Trade acima do limite diário do plano (overtrading).');
+ if(vc.includes('noplan'))B.push('Sem setup definido (impulso). Se não dá para nomear o setup, não há trade.');
+ if(vc.includes('focus'))N.push('Par fora da lista de foco do plano.');
+ if(vc.includes('dstop'))B.push('Trade aberto depois de atingir o stop diário pessoal.');
+ if(['Eufórico','Frustrado','Ansioso','Com medo','Entediado'].includes(pos.emo))B.push(`Entrou se sentindo “${pos.emo}”. Emoção alterada é o principal gatilho de erro: registre e espere voltar ao neutro.`);
+ else G.push(`Estado emocional registrado como “${pos.emo}”.`);
+ if(part)G.push('Realização parcial: garante lucro e reduz o risco do restante.');
+ else if(why==='Alvo')G.push('Alvo atingido: o plano foi executado até o fim, sem interferência.');
+ else if(why==='Stop'){
+  if(pos.be&&Math.abs(res)<3)G.push('Stop no zero a zero protegeu o capital: o trade saiu sem perda relevante.');
+  else G.push('Stop respeitado: perda limitada ao valor planejado. Isso é o custo do negócio.');
+  const slip=pos.sl?Math.abs((px-pos.sl)/p.pip):0;if(slip>.6)N.push(`Slippage de ${fmt(slip,1)} pips no stop: em mercado rápido o stop executa a mercado, ao próximo preço disponível.`);
+  if(mfeR>=1&&!pos.be)B.push(`O trade chegou a +${fmt(mfeR,1)}R antes de virar perda. Regra comum: mover o stop para a entrada (BE) a partir de +1R.`)}
+ else if(why.startsWith('Stop out'))B.push('Stop out de margem: alavancagem excessiva para o tamanho da conta.');
+ else if(why==='Manual'){
+  if(net>0&&pos.tpp&&res<pos.tpp*.6)B.push(`Saiu cedo: realizou ${fmt(res,1)} pips de ${pos.tpp} planejados. Fechar antes do alvo sem motivo técnico corta a sua expectativa.`);
+  else if(net<0&&R1&&res>-R1)N.push('Cortou a perda antes do stop: válido só se o setup foi invalidado. Se foi medo, o stop técnico deveria decidir.');
+  else if(net>0)G.push('Saída manual com lucro.')}
+ if(R1&&pos.mae<-R1*.9&&net>0)N.push(`O trade chegou a ${fmt(pos.mae/R1,1)}R contra antes de dar certo — esteve perto do stop.`);
+ const bad=B.length,score=clamp(100-bad*14-N.length*3,0,100);
+ const grade=score>=85?'A':score>=70?'B':score>=50?'C':'D',good=score>=70;
+ const verdict=good&&net>=0?'Trade bem executado e lucrativo. Esse é o processo a repetir.'
+  :good?'Perda com processo correto. Faz parte da estatística: mantenha o método e o tamanho.'
+  :net>=0?'Lucro com processo ruim é sorte. Não reforce esse hábito: o mercado cobra depois.'
+  :'Perda evitável: o processo falhou antes do resultado. Revise os erros abaixo.';
+ return{g:grade,sc:score,good:G,bad:B,note:N,v:verdict,mfe:pos.mfe,mae:pos.mae,R1};
+}
+const gradeCol=g=>g==='A'||g==='B'?'buy':g==='C'?'warn':'sell';
+function showAnalysis(j,fromQ){
+ const x=S.journal[j];if(!x||!x.an)return;const a=x.an,p=P[x.s];
+ if(R.speed){R.resume=R.speed;setSpeed(0)}
+ const li=(arr,cls)=>arr.map(t=>`<li class="${cls}">${esc(t)}</li>`).join('');
+ modal(`<p class="mut" style="margin:0 0 4px">${esc(x.date)} · ${hm(x.om)}–${hm(x.cm)} GMT · análise do mentor</p>
+ <h2>${esc(x.s)} ${x.d>0?'compra':'venda'} · <span class="${x.pl>=0?'buy':'sell'}">${usd(x.pl)}</span> ${x.r!=null?`<span class="mut" style="font-size:.6em">(${fmt(x.r)}R)</span>`:''}</h2>
+ <div class="kpis"><div><small>Nota do processo</small><b class="${gradeCol(a.g)}">${a.g} · ${a.sc}/100</b></div><div><small>Saída</small><b>${esc(x.why)}</b></div>
+ <div><small>Entrada → saída</small><b style="font-size:17px">${x.e.toFixed(p.dig)} → ${x.x.toFixed(p.dig)}</b></div>
+ <div><small>Máx. a favor / contra</small><b style="font-size:17px"><span class="buy">+${fmt(a.mfe,1)}</span> / <span class="sell">${fmt(a.mae,1)}</span> pips</b></div></div>
+ <p style="font-weight:600">${esc(a.v)}</p>
+ ${a.good.length?`<h3 class="buy">O que foi feito certo</h3><ul class="v">${li(a.good,'')}</ul>`:''}
+ ${a.bad.length?`<h3 class="sell">O que foi feito errado</h3><ul class="v">${li(a.bad,'')}</ul>`:''}
+ ${a.note.length?`<h3 class="warn">Pontos de atenção</h3><ul class="v">${li(a.note,'')}</ul>`:''}
+ <p class="mut" style="font-size:13px">A nota avalia o processo, não o resultado. Um trader profissional pode perder com nota A e ganhar com nota D — no longo prazo, só o processo A paga as contas.</p>
+ <button class="cta" id="mAn">${fromQ&&R.anQ.length?'Próxima análise':'Continuar'}</button>`,()=>$('#mAn').onclick=()=>{closeModal();if(fromQ&&R.anQ.length)return flushAn();if(R.resume&&R.running){setSpeed(R.resume);R.resume=0}render()});
+}
+function flushAn(){if(!R.anQ.length||$('#modal').classList.contains('on'))return;if(!R.mentor){R.anQ=[];return}showAnalysis(R.anQ.shift(),true)}
+
+/* ---------- ordens e regras ---------- */
+function violations(p,l,slp,risk,mot){
+ const V=[],pl=R.plan,rp=risk/S.bal*100;
+ if(!slp)V.push(['nosl','Sem stop loss',10]);else if(rp>pl.risk*1.15)V.push(['risk',`Risco de ${fmt(rp)}% acima do plano (${fmt(pl.risk)}%)`,8]);
+ if(R.day.trades>=pl.max)V.push(['over',`Acima do limite de ${pl.max} trades do plano`,5]);
+ if(R.lastLoss&&R.min-R.lastLoss.m<=10&&l>R.lastLoss.l)V.push(['revenge','Revenge trade: lote maior logo após uma perda',6]);
+ if(mot===MOTIVES[5])V.push(['noplan','Entrada sem setup (impulso)',4]);
+ if(!pl.focus.includes(p.s))V.push(['focus','Par fora da lista do plano',2]);
+ if(equity()-S.dayStartBal<=-pl.stop/100*INIT)V.push(['dstop','Operou depois de atingir o stop diário do plano',10]);
+ const near=R.cal.find(e=>e.imp===3&&pairsOfEff(e).includes(p)&&((!e.done&&e.t-R.min<=5&&e.t>=R.min)||(e.done&&R.min-e.t<=1)));
+ if(near){if(pl.news==='evitar')V.push(['news',`Entrada na janela de notícia de alto impacto (${near.name})`,4]);else if(pl.news==='reduzir'&&rp>pl.risk/2*1.15)V.push(['news','Risco cheio na janela de notícia (plano: reduzir)',4])}
+ return V;
+}
+function strength(c){const fx=['USD','EUR','GBP','JPY','AUD'];const avg=fx.reduce((a,k)=>a+S.f[k]-R.f0[k],0)/fx.length;return (S.f[c]-R.f0[c])-(c==='XAU'?0:avg)}
+function entryCtx(p,d){
+ const c=agg(R.bars[p.s],15,80),cl=c.map(x=>x.c),e20=ema(cl,20),e50=ema(cl,50),r=rsi(cl),n=cl.length-1;
+ const trend=n>20?(e20[n]>e50[n]&&cl[n]>e50[n]?1:e20[n]<e50[n]&&cl[n]<e50[n]?-1:0):0;
+ return{trend,rsi:r[n]||50,atr:atrOf(c)/p.pip,h:R.min/60,sp:spread(p),str:strength(p.b)-strength(p.q)};
+}
+function openPos(o,px){
+ const p=P[o.s];const sl=o.slp?px-o.d*o.slp*p.pip:0,tp=o.tpp?px+o.d*o.tpp*p.pip:0;
+ const pos={id:S.id++,s:o.s,d:o.d,l:o.l,e:px,sl,tp,risk:o.risk,cm:COMM*o.l,sw:0,mot:o.mot,emo:o.emo,viol:o.viol,vc:o.vc||[],om:R.min,
+  slp:o.slp,tpp:o.tpp,rp:o.risk/S.bal*100,mfe:0,mae:0,be:false,ctx:entryCtx(p,o.d)};
+ S.bal-=pos.cm;S.pos.push(pos);return pos;
+}
+function place(d){
+ if(!R.running)return toast('O mercado está fechado. Conclua o briefing para abrir o dia.','warn');
+ const p=P[R.sel],l=Math.round(+$('#tkLots').value*100)/100,slp=Math.max(0,Math.round(+$('#tkSL').value)),tpp=Math.max(0,Math.round(+$('#tkTP').value));
+ const mot=$('#tkMot').value,emo=$('#tkEmo').value,k=R.tk;
+ if(!(l>=.01&&l<=50))return toast('Lote inválido (0,01 a 50).','warn');
+ if(!mot||!emo)return toast('Registre o motivo e a emoção antes de enviar — é o seu diário de trades.','warn');
+ const q=quote(p);let px;
+ if(k==='mkt'){px=d>0?q.ask:q.bid;const slip=Math.max(0,R.spike[p.b]+R.spike[p.q]-2.6)*rnd()*.7;px+=d*slip*p.pip;if(slip>.3)toast(`Slippage de ${fmt(slip,1)} pips na execução (mercado volátil).`,'warn')}
+ else{px=parseFloat(String($('#tkPx').value).replace(',','.'));if(!(px>0))return toast('Informe o preço da ordem pendente.','warn');
+  const ref=d>0?q.ask:q.bid;
+  if(k==='lim'&&(d>0?px>=ref:px<=ref))return toast(d>0?'Compra limite deve ficar ABAIXO do preço atual.':'Venda limite deve ficar ACIMA do preço atual.','warn');
+  if(k==='stp'&&(d>0?px<=ref:px>=ref))return toast(d>0?'Compra stop deve ficar ACIMA do preço atual.':'Venda stop deve ficar ABAIXO do preço atual.','warn')}
+ const need=notional(p,l)/p.lev;if(equity()-margin()<need)return toast(`Margem livre insuficiente: precisa de ${usd(need)}.`,'warn');
+ const risk=slp*pipVal(p)*l;const V=violations(p,l,slp,risk,mot);
+ for(const v of V){R.day.disc-=v[2];R.day.viol.push(v)}
+ if(slp&&tpp/slp>=2)R.day.disc=Math.min(100,R.day.disc+2);
+ R.day.trades++;R.day.traded=true;
+ const o={id:S.id++,s:p.s,d,l,slp,tpp,risk,mot,emo,viol:V.map(v=>v[1]),vc:V.map(v=>v[0]),k,px};
+ if(k==='mkt'){openPos(o,px);toast(`${d>0?'Compra':'Venda'} ${fmt(l)} lote(s) ${p.s} a ${px.toFixed(p.dig)}`,d>0?'buy':'sell')}
+ else{S.pend.push(o);toast(`Ordem ${k==='lim'?'limite':'stop'} enviada: ${p.s} ${px.toFixed(p.dig)}`)}
+ for(const v of V)toast('Disciplina: '+v[1]+` (−${v[2]})`,'warn');
+ render();
+}
+function closePos(pos,px,why,part){
+ const frac=part?part/pos.l:1,l=pos.l*frac;
+ const gross=plUsd({...pos,l},px),sw=pos.sw*frac,cm=pos.cm*frac,risk=pos.risk*frac;
+ S.bal+=gross+sw;const net=gross+sw-cm;
+ const jr={id:pos.id,day:S.day,date:dateOf(S.day),s:pos.s,d:pos.d,l:+l.toFixed(2),e:pos.e,x:px,r:risk>0?net/risk:null,pl:net,mot:pos.mot,emo:pos.emo,why,viol:pos.viol,om:pos.om,cm:R.min,ph:S.phase};
+ jr.an=analyze(pos,px,why,net,jr.r,!!part);S.journal.push(jr);
+ if(why!=='Encerrada pela mesa'){R.anQ.push(S.journal.length-1);R.closed=true}
+ if(net<0)R.lastLoss={m:R.min,l};
+ S.hist.push(+S.bal.toFixed(2));
+ if(part){pos.l=+(pos.l-l).toFixed(2);pos.sw-=sw;pos.cm-=cm;pos.risk-=risk}else S.pos.splice(S.pos.indexOf(pos),1);
+ toast(`${pos.s} ${pos.d>0?'compra':'venda'} encerrada (${why}): ${usd(net)}`,net>=0?'buy':'sell');
+}
+function checkOrders(){
+ for(const o of [...S.pend]){const q=quote(P[o.s]);let f=null;
+  if(o.d>0){if(o.k==='lim'&&q.ask<=o.px)f=Math.min(q.ask,o.px);if(o.k==='stp'&&q.ask>=o.px)f=q.ask}
+  else{if(o.k==='lim'&&q.bid>=o.px)f=Math.max(q.bid,o.px);if(o.k==='stp'&&q.bid<=o.px)f=q.bid}
+  if(f!==null){S.pend.splice(S.pend.indexOf(o),1);openPos(o,f);toast(`Ordem pendente executada: ${o.s} a ${f.toFixed(P[o.s].dig)}`,o.d>0?'buy':'sell')}}
+ for(const pos of [...S.pos]){const q=quote(P[pos.s]),ex=((pos.d>0?q.bid:q.ask)-pos.e)*pos.d/P[pos.s].pip;
+  if(!(pos.mfe>=0))pos.mfe=0;if(!(pos.mae<=0))pos.mae=0;
+  if(ex>pos.mfe)pos.mfe=ex;if(ex<pos.mae)pos.mae=ex;
+  if(pos.d>0){if(pos.sl&&q.bid<=pos.sl){closePos(pos,q.bid,'Stop');continue}if(pos.tp&&q.bid>=pos.tp)closePos(pos,pos.tp,'Alvo')}
+  else{if(pos.sl&&q.ask>=pos.sl){closePos(pos,q.ask,'Stop');continue}if(pos.tp&&q.ask<=pos.tp)closePos(pos,pos.tp,'Alvo')}}
+ const mg=margin();
+ if(mg>0&&equity()/mg<.5&&S.pos.length){const w=S.pos.reduce((a,b)=>floatPl(a)<floatPl(b)?a:b);closePos(w,exitPx(w),'Stop out de margem');toast('STOP OUT: margin level abaixo de 50%.','sell')}
+}
+function checkRules(){
+ const eq=equity();
+ if(eq<=S.dayStartBal-.05*INIT){breach('Perda diária máxima de 5% atingida');return true}
+ if(eq<=INIT*.9){breach('Perda máxima de 10% atingida');return true}
+ return false;
+}
+
+/* ---------- ciclo do dia ---------- */
+function setSpeed(v){R.speed=v;R.acc=0;document.querySelectorAll('#speed [data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))}
+function stepMinute(){
+ if(R.min>=DAYMIN){endDay();return 'end'}
+ const m=R.min;
+ for(const e of R.cal){if(!e.done&&e.t===m)release(e);else if(!e.done&&e.imp===3&&e.t===m+1)for(const p of pairsOfEff(e))R.nspr[p.s]=Math.max(R.nspr[p.s],2.5)}
+ if(m>=360&&m<=1200&&rnd()<2/840)headline();
+ if(simMinute(m,S.day,true))return 'breach';
+ R.min++;
+ if(R.closed){R.closed=false;if(R.mentor&&R.anQ.length)return 'closed'}
+ if(R.min>=DAYMIN){endDay();return 'end'}
+ if(R.autoPause)for(const e of R.cal)if(!e.done&&e.imp===3&&e.t===R.min+2&&!e.warned){e.warned=1;setSpeed(0);toast(`Em 2 minutos: ${e.name}. Revise stops e exposição.`,'warn');return 'alert'}
+ return '';
+}
+function ff(target){if(!R.running)return;setSpeed(0);while(R.running&&R.min<target){if(stepMinute())break}if(R.running&&R.min>=DAYMIN)endDay();render();flushAn()}
+function startDay(){
+ R.anQ=[];R.closed=false;R.min=0;R.running=false;R.shocks=[];R.lastLoss=null;R.day={disc:100,viol:[],trades:0,quiz:0,traded:false,swap:0};
+ S.dayStartBal=S.bal;R.feed=[];
+ if(S.plan)R.plan=S.plan;
+ if(S.day>0&&S.day%5===0){for(const c of CURS)S.f[c]+=N()*(c==='XAU'?.004:.0016);R.feed.push({m:0,k:'hl',txt:'Abertura semanal: o mercado abre com gaps após o fim de semana. Stops podem ser executados longe do preço definido.'})}
+ for(const c of CURS)R.drift[c]=N()*(c==="XAU"?.005:.0018)/DAYMIN;
+ R.cal=genCal(S.day);
+ const top=[...CURS].sort((a,b)=>Math.abs(R.drift[b])-Math.abs(R.drift[a])).slice(0,3);
+ R.hls=top.map(c=>{const up=(R.drift[c]>0)===(rnd()<.78);return HL[c][up?1:0]});
+ R.hls.forEach(t=>R.feed.push({m:0,k:'hl',txt:'Madrugada: '+t}));
+ R.f0={...S.f};PAIRS.forEach(p=>R.dayOpen[p.s]=mid(p));
+ setSpeed(0);render();showBriefing();
+}
+function endDay(){
+ R.running=false;setSpeed(0);
+ const triple=S.day%5===2;
+ for(const pos of S.pos){const sw=P[pos.s].sw[pos.d>0?0:1]*pos.l*(triple?3:1);pos.sw+=sw;R.day.swap+=sw}
+ if(S.day%5===4&&S.pos.length){R.day.viol.push(['wknd','Posição mantida no fim de semana (risco de gap)',3]);R.day.disc-=3}
+ if(checkRules())return;
+ const eq=equity(),dayPl=eq-S.dayStartBal,today=S.journal.filter(j=>j.day===S.day);
+ const disc=Math.max(0,R.day.disc);
+ let xp=Math.round(disc/4)+R.day.quiz*10+(today.length&&dayPl>0?15:0)+(!R.day.traded&&disc===100?5:0);
+ if(R.day.traded)S.traded++;
+ const msgs=[];
+ if(S.phase<2){const tgt=INIT*(1+PHASES[S.phase].t);
+  if(S.bal>=tgt&&eq>=tgt){
+   if(S.traded<4)msgs.push(`Meta da fase atingida, mas faltam ${4-S.traded} dia(s) operado(s) — a mesa exige no mínimo 4.`);
+   else if(S.pos.length||S.pend.length)msgs.push('Meta atingida. Encerre posições e ordens para a fase ser validada no fechamento.');
+   else{msgs.push(`APROVADO na ${PHASES[S.phase].n}! ${S.phase===0?'Agora a Verificação: meta de +5% com as mesmas regras.':'Você recebeu a conta financiada: 80% do lucro é seu, com saque a cada 10 dias operados.'}`);S.phase++;S.passes++;xp+=100;S.bal=INIT;S.traded=0;S.hist.push(INIT)}}}
+ else{if(R.day.traded)S.payDays++;
+  if(S.payDays>=10){if(S.bal>INIT&&!S.pos.length){const pay=(S.bal-INIT)*.8;S.payouts+=pay;msgs.push(`SAQUE: ${usd(pay)} (80% de ${usd(S.bal-INIT)}). A conta volta para $100.000.`);S.bal=INIT;S.hist.push(INIT);xp+=60}else msgs.push('Ciclo de 10 dias concluído sem lucro sacável.');S.payDays=0}}
+ S.xp+=xp;
+ const rep={day:S.day,date:dateOf(S.day),dayPl,eq,today,disc,viol:R.day.viol.slice(),xp,msgs,swap:R.day.swap,trades:R.day.trades};
+ S.day++;save();showReport(rep);
+}
+function breach(why){
+ R.running=false;setSpeed(0);
+ for(const pos of [...S.pos])closePos(pos,exitPx(pos),'Encerrada pela mesa');S.pend=[];R.anQ=[];R.closed=false;
+ const was=PHASES[S.phase].n;
+ S.fails++;S.phase=0;S.bal=INIT;S.traded=0;S.payDays=0;S.hist.push(INIT);S.day++;save();
+ modal(`<h2 class="sell">Conta encerrada: ${esc(why)}</h2>
+ <p>Na ${esc(was)}, a equity (saldo + flutuante + swap) tocou o limite. Em uma mesa real a conta é encerrada na hora, mesmo que o preço voltasse depois.</p>
+ <h3>O que revisar</h3><ul class="v"><li>O limite diário vale também para perdas <b>abertas</b>. Some o risco de todas as posições antes de abrir outra.</li>
+ <li>Use um stop diário pessoal menor que o da mesa (2–3%), para nunca chegar perto dos 5%.</li>
+ <li>Notícias de alto impacto e gaps de abertura executam stops com slippage — reduza o tamanho nesses momentos.</li></ul>
+ <p class="mut">Desafios reprovados: ${S.fails}. Seu XP e o diário foram mantidos.</p>
+ <button class="cta" id="mOk">Comprar novo desafio</button>`,()=>$('#mOk').onclick=()=>{closeModal();startDay()});
+}
+
+/* ---------- briefing, quiz e relatório ---------- */
+function modal(h,bind){$('#mbox').innerHTML=h;$('#modal').classList.add('on');$('#modal').scrollTop=0;bind&&bind()}
+function closeModal(){$('#modal').classList.remove('on')}
+const impDots=i=>`<span class="imp ${i===3?'h':'m'}" title="${i===3?'Alto':'Médio'} impacto">${i===3?'●●●':'●●○'}</span>`;
+function mkQ(q,o,ok,ex){const a=o.map((t,i)=>({t,ok:i===ok}));return{q,o:shuffle(a),ex}}
+function genQuiz(){
+ const Q=[],hi=R.cal.find(e=>e.type==='data'&&e.imp===3)||R.cal.find(e=>e.type==='data');
+ if(hi){const cur=hi.cur==='CNY'?'AUD':hi.cur;const pr={USD:'EURUSD',EUR:'EURUSD',GBP:'GBPUSD',JPY:'USDJPY',AUD:'AUDUSD'}[cur];const p=P[pr];
+  const up=(p.b===cur)===(hi.dir>0);
+  Q.push(mkQ(`Hoje sai “${hi.name}” às ${hm(hi.t)} GMT (${hmBR(hi.t)} em Brasília), previsão ${fv(hi,hi.fc)}. Se o número vier bem ACIMA da previsão, o ${pr} tende a:`,['Subir','Cair','Ficar parado — surpresas não importam'],up?0:1,
+  `${hi.dir>0?'Acima da previsão é positivo':'Neste indicador, acima da previsão é negativo'} para o ${cur}. O ${cur} é a moeda ${p.b===cur?'base (a da esquerda)':'cotada (a da direita)'} do ${pr}, então o par tende a ${up?'subir':'cair'}.`))}
+ const r=pick([.25,.5,1]),s=pick([10,15,20,25,40,50]),lots=INIT*r/100/(s*10);
+ const opts=[lots,lots*10,lots/10,lots*2].map(x=>fmt(x,2)+' lote(s)');
+ Q.push(mkQ(`Conta de $100.000, risco de ${fmt(r)}% por trade e stop de ${s} pips no EUR/USD (1 pip = $10 por lote). Qual o lote correto?`,opts,0,`Risco em $ = 100.000 × ${fmt(r)}% = ${usd(INIT*r/100)}. Lote = risco ÷ (pips × valor do pip) = ${usd(INIT*r/100)} ÷ (${s} × $10) = ${fmt(lots)}.`));
+ const b=pick(BANK);Q.push(mkQ(b.q,b.o,0,b.ex));
+ return Q;
+}
+function showBriefing(){
+ const Q=genQuiz();R.quiz=Q;const pl=R.plan,ph=PHASES[S.phase];
+ const tgt=ph.t?`Meta ${usd(INIT*(1+ph.t))} · faltam ${usd(Math.max(0,INIT*(1+ph.t)-S.bal))}`:`Saque em ${10-S.payDays} dia(s) operado(s)`;
+ modal(`<p class="mut" style="margin:0 0 4px">${esc(dateOf(S.day))} · ${esc(ph.n)} · ${esc(level())}</p>
+ <h2>Briefing pré-mercado</h2>
+ <p>Antes de abrir a plataforma, o profissional segue uma rotina: calendário, manchetes da madrugada, checagem de conhecimento e plano de risco. Saldo ${usd(S.bal)} · piso de hoje ${usd(S.bal-.05*INIT)} · ${tgt} · dias operados ${S.phase<2?S.traded+'/4':S.payDays+'/10'}.</p>
+ <h3>1. Calendário econômico de hoje</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>GMT</th><th>Brasília</th><th>Moeda</th><th>Impacto</th><th>Evento</th><th class="n">Anterior</th><th class="n">Previsão</th></tr></thead><tbody>
+ ${R.cal.map(e=>`<tr><td>${hm(e.t)}</td><td>${hmBR(e.t)}</td><td><b>${e.cur}</b></td><td>${impDots(e.imp)}</td><td style="white-space:normal">${esc(e.name)}</td><td class="n">${e.prev!=null?fv(e,e.prev):'—'}</td><td class="n">${e.fc!=null?fv(e,e.fc):'—'}</td></tr>`).join('')}</tbody></table></div>
+ <p class="mut" style="font-size:13px">Pergunta-chave para cada evento: o que acontece se vier acima, em linha ou abaixo da previsão? Decisões de juros movem duas vezes — no comunicado e na coletiva 30 min depois.</p>
+ <h3>2. Manchetes da madrugada</h3><ul class="v">${R.hls.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <p class="mut" style="font-size:13px">As manchetes indicam o viés do dia, mas nem sempre acertam — confirme no gráfico e na força das moedas.</p>
+ <h3>3. Teste rápido <span class="mut" style="font-size:14px;font-weight:400">+10 XP por acerto</span></h3>
+ ${Q.map((q,i)=>`<div class="q" id="q${i}"><div>${esc(q.q)}</div><div class="ops">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${esc(o.t)}</button>`).join('')}</div><div class="ex">${esc(q.ex)}</div></div>`).join('')}
+ <h3>4. Plano de risco do dia</h3>
+ <div class="plan">
+  <label>Risco por trade<select id="pRisk">${[.25,.5,1,2].map(v=>`<option value="${v}" ${v===pl.risk?'selected':''}>${fmt(v)}% (${usd(INIT*v/100)})</option>`).join('')}</select></label>
+  <label>Máximo de trades<input id="pMax" type="number" min="1" max="20" value="${pl.max}"></label>
+  <label>Stop diário pessoal<select id="pStop">${[1,2,3,4].map(v=>`<option value="${v}" ${v===pl.stop?'selected':''}>−${v}% (${usd(INIT*v/100)})</option>`).join('')}</select></label>
+  <label>Em notícias de alto impacto<select id="pNews"><option value="evitar" ${pl.news==='evitar'?'selected':''}>Ficar de fora (5 min antes)</option><option value="reduzir" ${pl.news==='reduzir'?'selected':''}>Operar com metade do risco</option><option value="operar" ${pl.news==='operar'?'selected':''}>Operar a notícia</option></select></label>
+ </div>
+ <label style="margin-top:10px">Pares em foco hoje</label><div class="chk">${PAIRS.map(p=>`<label><input type="checkbox" class="pF" value="${p.s}" ${pl.focus.includes(p.s)?'checked':''}>${p.s}</label>`).join('')}</div>
+ <button class="cta" id="mGo">Abrir o mercado</button>`,()=>{
+  document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,q=Q[qi],box=$('#q'+qi);if(box.classList.contains('ans'))return;box.classList.add('ans');
+   const o=q.o[+b.dataset.o];b.classList.add(o.ok?'ok':'no');if(o.ok)R.day.quiz++;else box.querySelectorAll('button').forEach((x,j)=>{if(q.o[j].ok)x.classList.add('ok')})});
+  $('#mGo').onclick=()=>{
+   const f=[...document.querySelectorAll('.pF:checked')].map(x=>x.value);
+   R.plan={risk:+$('#pRisk').value,max:clamp(Math.round(+$('#pMax').value)||4,1,20),stop:+$('#pStop').value,news:$('#pNews').value,focus:f.length?f:['EURUSD']};
+   S.plan=R.plan;closeModal();R.running=true;setSpeed(4);toast('Mercado aberto. Sessão asiática: liquidez baixa — use "Ir p/ Londres" se não opera Ásia.');render()}});
+}
+function lessons(rep){
+ const L=[],has=c=>rep.viol.some(v=>v[0]===c),t=rep.today;
+ if(has('nosl'))L.push('Todo trade precisa de stop definido antes da entrada. Sem stop, um único spike de notícia pode estourar a perda diária da mesa.');
+ if(has('risk'))L.push('Seu risco passou do plano. Use “Calcular lote pelo risco”: lote = risco em $ ÷ (stop em pips × valor do pip).');
+ if(has('revenge'))L.push('Revenge trade: depois de uma perda, faça uma pausa de 15–30 minutos e releia o diário antes da próxima entrada.');
+ if(has('over'))L.push('Overtrading: passou do número de trades planejado. Mais trades não significa mais lucro — significa mais custos e mais decisões emocionais.');
+ if(has('news'))L.push('Entrada em janela de notícia: o spread chega a 5–7× o normal e há slippage. Ou fique de fora, ou entre com tamanho reduzido e stop mais largo.');
+ if(has('dstop'))L.push('Você continuou operando depois do seu stop diário. Esse é o padrão que mais reprova contas: perdas pequenas viram uma perda grande.');
+ if(has('noplan'))L.push('Entradas por impulso: se não consegue nomear o setup, não há trade.');
+ if(has('wknd'))L.push('Posições no fim de semana ficam sujeitas a gap na abertura de domingo. Várias mesas proíbem isso nas contas padrão.');
+ if(t.length){const w=t.filter(x=>x.pl>0).length,rs=t.filter(x=>x.r!=null),ar=rs.length?rs.reduce((a,x)=>a+x.r,0)/rs.length:0;
+  if(t.length>=3&&w/t.length<.4&&ar<0)L.push('Taxa de acerto baixa e R médio negativo: revise se os stops estão em pontos técnicos (além da última máxima/mínima, ou 1,5× ATR).');
+  const em=t.filter(x=>['Eufórico','Frustrado','Ansioso','Com medo'].includes(x.emo)&&x.pl<0);
+  if(em.length)L.push(`${em.length} perda(s) com emoção alterada (${[...new Set(em.map(x=>x.emo))].join(', ')}). Compare no Diário: o resultado por emoção costuma revelar o padrão.`)}
+ else if(rep.disc>=100)L.push('Nenhuma operação. Se não houve setup dentro do plano, ficar de fora foi a decisão profissional.');
+ if(!L.length)L.push('Dia limpo: plano respeitado. Repita o processo — consistência vale mais que um dia grande (muitas mesas limitam o lucro concentrado em um único dia).');
+ return L;
+}
+function showReport(rep){
+ const t=rep.today,w=t.filter(x=>x.pl>0).length,gp=t.filter(x=>x.pl>0).reduce((a,x)=>a+x.pl,0),gl=-t.filter(x=>x.pl<0).reduce((a,x)=>a+x.pl,0);
+ let week='';
+ if(rep.day%5===4){const wk=S.journal.filter(j=>j.day>rep.day-5&&j.day<=rep.day);const ww=wk.filter(x=>x.pl>0).length;
+  week=`<h3>Revisão semanal</h3><p>${wk.length} trades na semana · acerto ${wk.length?fmt(ww/wk.length*100,0):0}% · resultado ${usd(wk.reduce((a,x)=>a+x.pl,0))}. Profissionais revisam a semana no fim de semana: quais setups funcionaram, quais regras foram quebradas e o que muda na próxima.</p>`}
+ modal(`<p class="mut" style="margin:0 0 4px">${esc(rep.date)} · rollover 22:00 GMT</p>
+ <h2>Relatório do dia: <span class="${rep.dayPl>=0?'buy':'sell'}">${usd(rep.dayPl)}</span></h2>
+ ${rep.msgs.map(m=>`<p style="font-weight:600;color:var(--acc)">${esc(m)}</p>`).join('')}
+ <div class="kpis"><div><small>Trades</small><b>${rep.trades}</b></div><div><small>Acerto</small><b>${t.length?fmt(w/t.length*100,0)+'%':'—'}</b></div>
+ <div><small>Fator de lucro</small><b>${gl>0?fmt(gp/gl):gp>0?'∞':'—'}</b></div><div><small>Disciplina</small><b class="${rep.disc>=80?'buy':rep.disc>=50?'warn':'sell'}">${rep.disc}/100</b></div>
+ <div><small>Nota média do processo</small><b>${(()=>{const g=t.filter(x=>x.an);if(!g.length)return '—';const m=g.reduce((a,x)=>a+x.an.sc,0)/g.length;return m>=85?'A':m>=70?'B':m>=50?'C':'D'})()}</b></div><div><small>Swap do rollover</small><b>${usd(rep.swap)}</b></div><div><small>XP ganho</small><b>+${rep.xp}</b></div></div>
+ ${rep.viol.length?`<h3>Quebras de regra</h3><ul class="v">${rep.viol.map(v=>`<li>${esc(v[1])} <span class="mut">(−${v[2]})</span></li>`).join('')}</ul>`:''}
+ <h3>Lições do mentor</h3><ul class="v">${lessons(rep).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${t.length?`<h3>Trades encerrados</h3><div class="scroll">${tradeTable(t,false)}</div>`:''}
+ ${week}
+ <p class="mut">Saldo ${usd(S.bal)} · equity ${usd(equity())} · ${S.pos.length} posição(ões) aberta(s) para amanhã · nível ${esc(level())} (${S.xp} XP).</p>
+ <button class="cta" id="mOk">Ir para o próximo dia</button>`,()=>$('#mOk').onclick=()=>{closeModal();startDay()});
+}
+const tradeTable=(t,lk=true)=>`<table class="stack"><thead><tr><th>Dia</th><th>Par</th><th>Lado</th><th class="n">Lotes</th><th class="n">Entrada</th><th class="n">Saída</th><th>Saída por</th><th>Setup</th><th>Emoção</th><th class="n">R</th><th class="n">Resultado</th><th>Nota</th></tr></thead><tbody>
+ ${t.map(x=>`<tr><td>${esc(x.date.slice(0,10))}</td><td><b>${esc(x.s)}</b></td><td class="${x.d>0?'buy':'sell'}">${x.d>0?'Compra':'Venda'}</td><td class="n">${fmt(x.l)}</td><td class="n">${x.e.toFixed(P[x.s].dig)}</td><td class="n">${x.x.toFixed(P[x.s].dig)}</td><td>${esc(x.why)}</td><td>${esc(x.mot)}</td><td>${esc(x.emo)}</td><td class="n">${x.r==null?'—':fmt(x.r)+'R'}</td><td class="n ${x.pl>=0?'buy':'sell'}">${usd(x.pl)}</td><td>${x.an?(lk?`<button data-j="${S.journal.indexOf(x)}" class="${gradeCol(x.an.g)}" title="Ver análise do mentor">${x.an.g} · ver</button>`:`<b class="${gradeCol(x.an.g)}">${x.an.g}</b>`):'—'}</td></tr>`).join('')}</tbody></table>`;
+
+/* ---------- interface ---------- */
+function renderTop(){
+ $('#phase').textContent=PHASES[S.phase].n+' · '+level();
+ $('#date').textContent=dateOf(S.day);
+ $('#clk').innerHTML=`${hm(R.min)} GMT<span>${hmBR(R.min)} Brasília</span>`;
+ const h=R.min/60;$('#sess').innerHTML=[['Tóquio',h<9],['Londres',h>=7&&h<16],['Nova York',h>=12&&h<21]].map(([n,o])=>`<i class="${o?'on':''}">${n}</i>`).join('');
+}
+function renderWatch(){
+ $('#wl').innerHTML=PAIRS.map(p=>{const q=quote(p),ch=(mid(p)/R.dayOpen[p.s]-1)*100;
+  return `<div class="row ${p.s===R.sel?'on':''}" data-s="${p.s}"><b>${p.s}</b><span class="px">${q.bid.toFixed(p.dig)}</span><small>spread ${fmt(q.sp,1)}</small><span class="ch ${ch>=0?'buy':'sell'}">${ch>=0?'+':''}${fmt(ch,2)}%</span></div>`}).join('');
+ const fx=['USD','EUR','GBP','JPY','AUD'],dv=fx.map(c=>S.f[c]-R.f0[c]),avg=dv.reduce((a,b)=>a+b,0)/fx.length;
+ const sc=dv.map(v=>(v-avg)*100),mx=Math.max(.15,...sc.map(Math.abs));
+ $('#str').innerHTML=fx.map((c,i)=>{const v=sc[i],w=Math.abs(v)/mx*50;return `<div class="r"><b>${c}</b><div class="t"><i style="${v>=0?'left:50%':'right:50%'};width:${w}%;background:var(--${v>=0?'buy':'sell'})"></i></div><span class="${v>=0?'buy':'sell'}" style="text-align:right">${v>=0?'+':''}${fmt(v,2)}%</span></div>`}).join('');
+}
+function renderAcct(){
+ const eq=equity(),mg=margin(),fl=eq-S.bal,ph=PHASES[S.phase];
+ const dFloor=S.dayStartBal-.05*INIT,dUsed=clamp((S.dayStartBal-eq)/(.05*INIT),0,1),mUsed=clamp((INIT-eq)/(.1*INIT),0,1);
+ const tg=ph.t?clamp((S.bal-INIT)/(ph.t*INIT),0,1):clamp(S.payDays/10,0,1);
+ const mb=(lab,val,pc,col)=>`<div class="meter"><div style="display:flex;justify-content:space-between;gap:8px"><span>${lab}</span><b>${val}</b></div><div class="bar"><i style="width:${(pc*100).toFixed(1)}%;background:var(--${col})"></i></div></div>`;
+ const dp=eq-S.dayStartBal;
+ $('#acct').innerHTML=`<h3>Conta da mesa <span class="mut" style="font-weight:400;font-size:12px">$100.000 · 1:100</span></h3>
+ <div class="kv"><span>Saldo</span><b>${usd(S.bal)}</b><span>Equity</span><b>${usd(eq)}</b><span>Flutuante</span><b class="${fl>=0?'buy':'sell'}">${usd(fl)}</b>
+ <span>Resultado do dia</span><b class="${dp>=0?'buy':'sell'}">${usd(dp)}</b><span>Margem livre</span><b>${usd(eq-mg)}</b><span>Margin level</span><b>${mg?fmt(eq/mg*100,0)+'%':'—'}</b>
+ <span>Disciplina hoje</span><b class="${R.day&&R.day.disc>=80?'buy':'warn'}">${R.day?Math.max(0,R.day.disc):100}/100</b><span>Trades hoje</span><b>${R.day?R.day.trades:0}/${R.plan.max}</b></div>
+ ${mb('Perda diária usada (piso '+usd(dFloor)+')',fmt(dUsed*100,0)+'%',dUsed,dUsed>.6?'sell':'warn')}
+ ${mb('Perda máxima usada (piso $90.000)',fmt(mUsed*100,0)+'%',mUsed,mUsed>.6?'sell':'warn')}
+ ${mb(ph.t?`Meta da fase (+${ph.t*100}%) · dias ${S.traded}/4`:`Ciclo de saque · saques ${usd(S.payouts)}`,fmt(tg*100,0)+'%',tg,'buy')}`;
+}
+function atrOf(c){if(c.length<15)return 0;let s=0;for(let i=c.length-14;i<c.length;i++)s+=Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c));return s/14}
+function renderTicket(){
+ const p=P[R.sel],q=quote(p),l=+$('#tkLots').value||0,sl=+$('#tkSL').value||0,tp=+$('#tkTP').value||0,pv=pipVal(p);
+ const risk=sl*pv*l+COMM*l,rp=risk/S.bal*100;
+ $('#tkPair').textContent=p.s;$('#bSellPx').textContent=q.bid.toFixed(p.dig);$('#bBuyPx').textContent=q.ask.toFixed(p.dig);
+ const atr=R.atr||0;
+ $('#tkCalc').innerHTML=`<span>Risco se o stop for atingido</span><b class="${rp>R.plan.risk*1.15?'sell':''}">${sl?usd(risk)+' ('+fmt(rp)+'%)':'SEM STOP'}</b>
+ <span>Risco : retorno</span><b>${sl&&tp?'1 : '+fmt(tp/sl,1):'—'}</b><span>Valor do pip (${fmt(l)} lote)</span><b>${usd(pv*l)}</b>
+ <span>Margem exigida</span><b>${usd(notional(p,l)/p.lev)}</b><span>Comissão (ida e volta)</span><b>${usd(COMM*l)}</b>
+ <span>Stop técnico sugerido (1,5× ATR)</span><b>${atr?fmt(atr*1.5/p.pip,0)+' pips':'—'}</b>`;
+}
+function renderPtab(){
+ const el=$('#ptab');
+ if(R.ptab==='pos'){
+  if(!S.pos.length){el.innerHTML='<p class="mut">Nenhuma posição aberta.</p>';return}
+  el.innerHTML=`<table class="stack"><thead><tr><th>Par</th><th>Lado</th><th class="n">Lotes</th><th class="n">Entrada</th><th class="n">Stop</th><th class="n">Alvo</th><th class="n">Atual</th><th class="n">Swap</th><th class="n">R</th><th class="n">Resultado</th><th></th></tr></thead><tbody>
+  ${S.pos.map(x=>{const p=P[x.s],f=floatPl(x)-x.cm,r=x.risk>0?f/x.risk:null;return `<tr><td><b>${x.s}</b></td><td class="${x.d>0?'buy':'sell'}">${x.d>0?'Compra':'Venda'}</td><td class="n">${fmt(x.l)}</td><td class="n">${x.e.toFixed(p.dig)}</td><td class="n">${x.sl?x.sl.toFixed(p.dig):'—'}</td><td class="n">${x.tp?x.tp.toFixed(p.dig):'—'}</td><td class="n">${exitPx(x).toFixed(p.dig)}</td><td class="n">${usd(x.sw)}</td><td class="n">${r==null?'—':fmt(r)+'R'}</td><td class="n ${f>=0?'buy':'sell'}"><b>${usd(f)}</b></td>
+  <td><button data-a="be" data-i="${x.id}" title="Mover stop para o preço de entrada">BE</button> <button data-a="half" data-i="${x.id}" title="Realizar metade">50%</button> <button data-a="close" data-i="${x.id}">Fechar</button></td></tr>`}).join('')}</tbody></table>`;
+ }else if(R.ptab==='pend'){
+  el.innerHTML=S.pend.length?`<table class="stack"><thead><tr><th>Par</th><th>Tipo</th><th class="n">Lotes</th><th class="n">Preço</th><th class="n">Stop</th><th class="n">Alvo</th><th></th></tr></thead><tbody>${S.pend.map(o=>`<tr><td><b>${o.s}</b></td><td class="${o.d>0?'buy':'sell'}">${o.d>0?'Compra':'Venda'} ${o.k==='lim'?'limite':'stop'}</td><td class="n">${fmt(o.l)}</td><td class="n">${o.px.toFixed(P[o.s].dig)}</td><td class="n">${o.slp||'—'} pips</td><td class="n">${o.tpp||'—'} pips</td><td><button data-a="cancel" data-i="${o.id}">Cancelar</button></td></tr>`).join('')}</tbody></table>`:'<p class="mut">Nenhuma ordem pendente.</p>';
+ }else{const t=S.journal.filter(j=>j.day===S.day).reverse();el.innerHTML=t.length?tradeTable(t):'<p class="mut">Nada encerrado hoje.</p>'}
+}
+function renderNtab(){
+ const el=$('#ntab');
+ if(R.ntab==='ag'){el.innerHTML=`<table class="ag"><tbody>${R.cal.map(e=>{const dt=e.t-R.min;return `<tr class="${e.done?'done':''}"><td style="white-space:nowrap">${hm(e.t)}<br><small class="mut">${hmBR(e.t)} BR</small></td><td><b>${e.cur}</b> ${impDots(e.imp)}<br>${esc(e.name)}<br><small>${e.done?(e.act!=null?`Real <b class="${e.res==='pos'?'buy':e.res==='neg'?'sell':''}">${e.type==='rate'?fmt(e.act,2)+'%':fv(e,e.act)}</b> · prev. ${e.type==='rate'?fmt(e.fc,2)+'%':fv(e,e.fc)}`:'Divulgado'):(e.fc!=null?`Prev. ${e.type==='rate'?fmt(e.fc,2)+'%':fv(e,e.fc)} · ant. ${e.type==='rate'?fmt(e.prev,2)+'%':fv(e,e.prev)}`:'')}${!e.done&&dt>=0&&dt<=60?` · <b class="warn">em ${dt} min</b>`:''}</small></td></tr>`}).join('')}</tbody></table>`}
+ else el.innerHTML=R.feed.length?R.feed.map(f=>`<div class="it"><time>${hm(f.m)}</time><div class="${f.res==='pos'?'buy':f.res==='neg'?'sell':''}">${f.k==='hl'?'<b>Manchete</b> · ':''}${esc(f.txt)}</div></div>`).join(''):'<p class="mut">Sem notícias ainda.</p>';
+}
+
+/* ---------- gráfico ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+function agg(arr,tf,n){const out=[];let cur=null,key=null;
+ for(let i=arr.length-1;i>=0&&out.length<n;i--){const b=arr[i],k=b.d*10000+Math.floor(b.m/tf);
+  if(k!==key){if(cur)out.push(cur);key=k;cur={m:Math.floor(b.m/tf)*tf,d:b.d,o:b.o,h:b.h,l:b.l,c:b.c,n:b.n}}
+  else{cur.o=b.o;if(b.h>cur.h)cur.h=b.h;if(b.l<cur.l)cur.l=b.l;cur.n=cur.n||b.n}}
+ if(cur&&out.length<n)out.push(cur);return out.reverse()}
+function ema(v,n){const k=2/(n+1);let e=v[0];return v.map(x=>e=x*k+e*(1-k))}
+function rsi(v,n=14){const o=[];let g=0,l=0;for(let i=0;i<v.length;i++){if(i===0){o.push(50);continue}const d=v[i]-v[i-1];
+ if(i<=n){g+=Math.max(d,0);l+=Math.max(-d,0);o.push(50);if(i===n){g/=n;l/=n}continue}
+ g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;o.push(l===0?100:100-100/(1+g/l))}return o}
+function draw(){
+ const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const dpr=window.devicePixelRatio||1;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const th=document.documentElement.dataset.theme,dk=th?th==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+ const PAL=dk?{buy:'#26c281',sell:'#f0453a',acc:'#4f8dff',mut:'#f2b84b',grid:'#262b31',line:'#3a4048',ink:'#e7e5e0',pan:'#181b1f',axis:'#9aa3ad',ema50:'#f2b84b'}
+  :{buy:'#0f9d63',sell:'#e0342b',acc:'#2a62e0',mut:'#d08a00',grid:'#e6e9ed',line:'#c9cfd6',ink:'#14171b',pan:'#ffffff',axis:'#5b6570',ema50:'#d08a00'};
+ const col=n=>PAL[n]||'#888';
+ const p=P[R.sel],ax=W<520?54:70,rsH=H>300?70:0,pb=18,plotW=W-ax,plotH=H-rsH-pb-(rsH?8:0);
+ const vis=Math.max(20,Math.floor(plotW/(W<520?6:8)));
+ const all=agg(R.bars[p.s],R.tf,vis+80);if(all.length<2)return;
+ const closes=all.map(c=>c.c),e20=ema(closes,20),e50=ema(closes,50),rs=rsi(closes);
+ R.atr=atrOf(all);
+ const off=Math.max(0,all.length-vis),C=all.slice(off);
+ let hi=-Infinity,lo=Infinity;for(const c of C){if(c.h>hi)hi=c.h;if(c.l<lo)lo=c.l}
+ const q=quote(p);hi=Math.max(hi,q.ask);lo=Math.min(lo,q.bid);const pad=(hi-lo)*.08||p.pip*10;hi+=pad;lo-=pad;
+ const y=v=>8+(hi-v)/(hi-lo)*(plotH-8),cw=plotW/vis,x=i=>i*cw+cw/2;
+ ctx.font='12px "IBM Plex Sans",sans-serif';ctx.textBaseline='middle';
+ for(let k=0;k<=5;k++){const v=lo+(hi-lo)*k/5,yy=y(v);ctx.strokeStyle=col('grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotW,yy);ctx.stroke();ctx.fillStyle=col('axis');ctx.fillText(v.toFixed(p.dig),plotW+6,yy)}
+ const prev=R.bars[p.s].filter(b=>b.d===S.day-1);
+ if(prev.length){const ph=Math.max(...prev.map(b=>b.h)),pl=Math.min(...prev.map(b=>b.l));ctx.setLineDash([2,4]);ctx.strokeStyle=col('axis');
+  for(const v of [ph,pl])if(v<hi&&v>lo){ctx.beginPath();ctx.moveTo(0,y(v));ctx.lineTo(plotW,y(v));ctx.stroke()}ctx.setLineDash([])}
+ const bw=Math.max(1,cw*.62);
+ C.forEach((c,i)=>{const up=c.c>=c.o;ctx.strokeStyle=ctx.fillStyle=col(up?'buy':'sell');ctx.beginPath();ctx.moveTo(x(i),y(c.h));ctx.lineTo(x(i),y(c.l));ctx.stroke();
+  const t=y(Math.max(c.o,c.c)),b=y(Math.min(c.o,c.c));ctx.fillRect(x(i)-bw/2,t,bw,Math.max(1,b-t));
+  if(c.n){ctx.fillStyle=col('acc');ctx.beginPath();ctx.moveTo(x(i),y(c.h)-6);ctx.lineTo(x(i)-4,y(c.h)-13);ctx.lineTo(x(i)+4,y(c.h)-13);ctx.fill()}});
+ const line=(arr,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();arr.slice(off).forEach((v,i)=>{i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v))});ctx.stroke();ctx.lineWidth=1};
+ line(e20,col('acc'),1.6);line(e50,col('ema50'),1.4);
+ const tag=(v,txt,c,dash)=>{if(v>hi||v<lo)return;const yy=y(v);ctx.strokeStyle=c;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotW,yy);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=c;ctx.fillRect(plotW,yy-9,ax,18);ctx.fillStyle=col('pan');ctx.fillText(txt,plotW+4,yy)};
+ for(const o of S.pend.filter(o=>o.s===p.s))tag(o.px,'pend.',col('axis'),[6,4]);
+ for(const s of S.pos.filter(s=>s.s===p.s)){tag(s.e,(s.d>0?'C ':'V ')+fmt(s.l),col('acc'),[6,3]);if(s.sl)tag(s.sl,'stop',col('sell'),[3,3]);if(s.tp)tag(s.tp,'alvo',col('buy'),[3,3])}
+ tag(q.bid,q.bid.toFixed(p.dig),col('ink'));
+ ctx.fillStyle=col('axis');ctx.textBaseline='top';const every=Math.max(1,Math.round((W<520?70:95)/cw));
+ C.forEach((c,i)=>{if(i%every===0)ctx.fillText(hm(c.m),x(i)-14,plotH+4)});
+ if(rsH){const top=plotH+pb+8,yr=v=>top+(100-v)/100*rsH;ctx.strokeStyle=col('grid');for(const v of [30,70]){ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(0,yr(v));ctx.lineTo(plotW,yr(v));ctx.stroke()}ctx.setLineDash([]);
+  ctx.strokeStyle=col('line');ctx.strokeRect(0,top,plotW,rsH);ctx.strokeStyle=col('acc');ctx.beginPath();rs.slice(off).forEach((v,i)=>{i?ctx.lineTo(x(i),yr(v)):ctx.moveTo(x(i),yr(v))});ctx.stroke();
+  ctx.fillStyle=col('axis');ctx.textBaseline='middle';ctx.fillText('IFR '+fmt(rs[rs.length-1],0),plotW+6,top+rsH/2)}
+ const sp=q.sp;$('#cSym').textContent=p.s;$('#cBid').textContent=q.bid.toFixed(p.dig);$('#cAsk').textContent=q.ask.toFixed(p.dig);
+ $('#cInfo').textContent=`spread ${fmt(sp,1)} · ATR ${fmt(R.atr/p.pip,1)} pips · pip ${usd(pipVal(p))}/lote`;
+}
+
+/* ---------- diário e academia ---------- */
+function renderJournal(){
+ const J=S.journal,w=J.filter(x=>x.pl>0),gp=w.reduce((a,x)=>a+x.pl,0),gl=-J.filter(x=>x.pl<0).reduce((a,x)=>a+x.pl,0),rs=J.filter(x=>x.r!=null);
+ let st=0,mx=0;for(const x of J){st=x.pl<0?st+1:0;mx=Math.max(mx,st)}
+ let peak=-Infinity,dd=0;for(const v of S.hist){peak=Math.max(peak,v);dd=Math.max(dd,peak-v)}
+ const grp=k=>{const m={};for(const x of J){(m[x[k]]=m[x[k]]||[]).push(x)}return Object.entries(m).map(([n,a])=>({n,c:a.length,w:a.filter(x=>x.pl>0).length/a.length*100,pl:a.reduce((s,x)=>s+x.pl,0),r:a.filter(x=>x.r!=null).reduce((s,x)=>s+x.r,0)/(a.filter(x=>x.r!=null).length||1)})).sort((a,b)=>b.pl-a.pl)};
+ const gt=(t,a)=>`<div class="card"><h3>${t}</h3><div class="scroll"><table class="stack"><thead><tr><th>${t.split(' ').pop()}</th><th class="n">Trades</th><th class="n">Acerto</th><th class="n">R médio</th><th class="n">Resultado</th></tr></thead><tbody>${a.map(g=>`<tr><td>${esc(g.n)}</td><td class="n">${g.c}</td><td class="n">${fmt(g.w,0)}%</td><td class="n">${fmt(g.r)}R</td><td class="n ${g.pl>=0?'buy':'sell'}">${usd(g.pl)}</td></tr>`).join('')}</tbody></table></div></div>`;
+ const h=S.hist.slice(-300),hmx=Math.max(...h),hmn=Math.min(...h),rg=(hmx-hmn)||1;
+ const pts=h.map((v,i)=>`${(i/(Math.max(1,h.length-1))*1000).toFixed(1)},${(150-(v-hmn)/rg*140).toFixed(1)}`).join(' ');
+ $('#v-diario').innerHTML=`<h2 style="font-size:clamp(28px,3vw,40px);margin:6px 0">Diário de trades</h2>
+ <p class="mut" style="max-width:70ch">O diário é a ferramenta nº 1 do profissional: cada entrada registra setup e emoção, e os números abaixo mostram onde está a sua vantagem — e onde ela vaza.</p>
+ <div class="kpis"><div><small>Trades</small><b>${J.length}</b></div><div><small>Taxa de acerto</small><b>${J.length?fmt(w.length/J.length*100,0)+'%':'—'}</b></div>
+ <div><small>Fator de lucro</small><b>${gl>0?fmt(gp/gl):'—'}</b></div><div><small>Expectativa</small><b>${rs.length?fmt(rs.reduce((a,x)=>a+x.r,0)/rs.length)+'R':'—'}</b></div>
+ <div><small>Resultado líquido</small><b class="${gp-gl>=0?'buy':'sell'}">${usd(gp-gl)}</b></div><div><small>Maior drawdown</small><b>${usd(dd)}</b></div>
+ <div><small>Pior sequência</small><b>${mx} perdas</b></div><div><small>Fases aprovadas · reprovadas</small><b>${S.passes} · ${S.fails}</b></div><div><small>Saques recebidos</small><b>${usd(S.payouts)}</b></div></div>
+ <div class="card"><h3>Curva de saldo <span class="mut" style="font-weight:400;font-size:12px">${usd(hmn)} – ${usd(hmx)}</span></h3><svg class="eq" viewBox="0 0 1000 155" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:10px">${gt('Resultado por setup',grp('mot'))}${gt('Resultado por emoção',grp('emo'))}</div>
+ <div class="card" style="margin-top:10px"><h3>Todos os trades</h3><div class="scroll">${J.length?tradeTable(J.slice(-200).reverse()):'<p class="mut">Ainda não há trades encerrados.</p>'}</div></div>
+ <div style="margin-top:14px"><button id="rst">Recomeçar carreira do zero</button> <span id="rstC"></span></div>`;
+ $('#rst').onclick=()=>{$('#rstC').innerHTML='Apagar tudo? <button id="rstY">Sim, recomeçar</button>';$('#rstY').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=newCareer();PAIRS.forEach(p=>R.bars[p.s]=[]);warm();showTab('mesa');intro()}};
+}
+const ACAD=[
+ ['Pips, lotes e valor do pip',`<p>Pip é a 4ª casa decimal na maioria dos pares (0,0001) e a 2ª nos pares com iene (0,01). No ouro, este jogo usa 0,1 como pip.</p><ul><li>1 lote padrão = 100.000 unidades da moeda base; 0,10 = minilote; 0,01 = microlote.</li><li>EUR/USD, GBP/USD, AUD/USD: 1 pip = $10 por lote.</li><li>USD/JPY: 1 pip = 1.000 ÷ cotação (≈ $6,45 a 155,00).</li><li>XAU/USD: 1 lote = 100 onças; 0,1 de movimento = $10 por lote.</li></ul>`],
+ ['Gestão de risco: a fórmula que mantém você vivo',`<p><b>Lote = risco em $ ÷ (stop em pips × valor do pip).</b> O stop vem do gráfico (onde a ideia fica errada); o lote vem da conta. Nunca o contrário.</p><ul><li>Profissionais arriscam 0,25%–1% por trade; em avaliações de mesa, 0,5% é o padrão seguro.</li><li>Com 10 perdas seguidas a 1%, você perde ≈ 9,6%; a 3%, perde 26%.</li><li>Pense em R: 1R é o que você arrisca. Um alvo de 2R paga o dobro do risco.</li><li>Expectativa = acerto × ganho médio − erro × perda média.</li></ul>`],
+ ['Regras de mesa proprietária',`<p>As avaliações seguem três “interruptores”: meta de lucro, perda diária e perda máxima. Este jogo usa o formato mais comum de duas fases.</p><ul><li>Fase 1: +8% · Fase 2: +5% · mínimo de 4 dias operados por fase.</li><li>Perda diária: 5% do saldo inicial, contada a partir do saldo do início do dia e incluindo flutuante, swap e comissão.</li><li>Perda máxima: equity nunca abaixo de $90.000 (estática).</li><li>Conta financiada: 80% do lucro para você. Na prática, opere com um stop pessoal de 2–3% ao dia.</li></ul>`],
+ ['Alavancagem, margem e stop out',`<p>Alavancagem 1:100 significa que cada $1 de margem controla $100 de posição. Ela não muda o risco do trade — quem define o risco é o lote e o stop.</p><ul><li>Margem = valor nocional ÷ alavancagem (1 lote de EUR/USD a 1,16 ≈ $1.160).</li><li>Margin level = equity ÷ margem × 100. Abaixo de 50%, a corretora fecha sua pior posição (stop out).</li><li>Metais usam alavancagem menor (1:30): margem maior por lote.</li></ul>`],
+ ['Custos reais: spread, comissão, swap e slippage',`<ul><li><b>Spread</b>: diferença entre compra (ask) e venda (bid). Alarga na Ásia, no rollover das 22:00 GMT e em notícias (5–7×).</li><li><b>Comissão</b>: $7 por lote, ida e volta, cobrada na abertura.</li><li><b>Swap</b>: juros cobrados ou pagos por manter a posição após o rollover; triplo na quarta.</li><li><b>Slippage</b>: em mercado rápido, sua ordem a mercado ou seu stop é executado a um preço pior. Ordens limite não sofrem slippage negativo.</li></ul>`],
+ ['Sessões de negociação',`<p>O Forex funciona 24 horas em dias úteis, mas a liquidez muda muito ao longo do dia (horários GMT; Brasília = GMT−3).</p><ul><li>Tóquio 00:00–09:00: movimentos curtos; bom para pares com iene e AUD.</li><li>Londres 07:00–16:00: maior volume do dia; costuma definir a direção.</li><li>Nova York 12:00–21:00: dados dos EUA às 13:30; a sobreposição 12:00–16:00 é o horário nobre.</li><li>Depois das 19:00 o mercado esvazia; às 22:00 há rollover e spreads largos.</li></ul>`],
+ ['Como ler o calendário econômico',`<p>Cada evento tem <b>anterior</b>, <b>previsão</b> (consenso) e <b>real</b>. O preço reage à <b>surpresa</b>: real − previsão.</p><ul><li>Acima da previsão em crescimento, emprego e inflação → moeda tende a subir (juros mais altos à frente).</li><li>Desemprego e pedidos de seguro-desemprego são invertidos: abaixo é bom.</li><li>Em linha = pouco movimento: já estava no preço.</li><li>Os três grandes dos EUA: CPI (primeiro movimento mais limpo), Payroll (muitos falsos rompimentos) e FOMC (dois movimentos: comunicado e coletiva).</li></ul>`],
+ ['Bancos centrais: hawkish e dovish',`<p>Juros são o motor de longo prazo das moedas. Mais juros esperados atraem capital e valorizam a moeda.</p><ul><li>Hawkish: preocupado com inflação, juros altos por mais tempo → moeda sobe.</li><li>Dovish: preocupado com crescimento, abre espaço para cortes → moeda cai.</li><li>A decisão quase sempre é a esperada; o que move é o tom do comunicado e da coletiva.</li><li>Quando a coletiva contradiz o comunicado, surge a “segunda perna”, que pega muita gente de stop.</li></ul>`],
+ ['Correlações e apetite a risco',`<ul><li>Risk-on (otimismo): AUD e libra sobem; iene e ouro caem.</li><li>Risk-off (medo, guerra, crise): iene e ouro sobem; AUD cai.</li><li>EUR/USD e GBP/USD andam juntos boa parte do tempo: comprar os dois é dobrar o mesmo risco no dólar.</li><li>O ouro costuma andar contra o dólar. Use o painel “Força das moedas”: compre a mais forte contra a mais fraca.</li></ul>`],
+ ['Análise técnica essencial',`<ul><li>Estrutura: topos e fundos ascendentes = alta; descendentes = baixa. Opere a favor da estrutura do tempo gráfico maior.</li><li>Níveis-chave: máxima e mínima de ontem (linhas tracejadas), números redondos, regiões testadas várias vezes.</li><li>Médias de 20 e 50: em tendência, o preço volta à média 20 e retoma (pullback).</li><li>IFR acima de 70 / abaixo de 30 mostra esticamento — não é sinal de reversão sozinho.</li><li>ATR mede o movimento típico: stop de 1,5× ATR fica fora do ruído.</li></ul>`],
+ ['Psicologia e disciplina',`<p>A maioria das contas não quebra por análise errada, e sim por quebra de regra.</p><ul><li>Revenge trade: aumentar a mão para recuperar uma perda.</li><li>Overtrading: operar por tédio ou ansiedade.</li><li>FOMO: entrar atrasado num movimento que já andou.</li><li>Mover o stop para longe: transforma uma perda pequena em grande.</li><li>Antídoto: plano escrito, limite de trades, stop diário e diário com emoção registrada.</li></ul>`],
+ ['A rotina do trader profissional',`<ul><li><b>Pré-mercado</b>: calendário do dia, manchetes da noite, níveis no gráfico diário e no H1, viés por moeda, plano de risco.</li><li><b>Execução</b>: só setups do plano, stop e alvo definidos antes de clicar, tamanho pela fórmula, nada perto de notícia sem plano específico.</li><li><b>Gestão</b>: stop no zero a zero (BE) depois de +1R, realizar parcial no alvo intermediário.</li><li><b>Pós-mercado</b>: diário completo, nota de disciplina, uma lição por dia.</li><li><b>Semanal</b>: revisar estatísticas por setup e por emoção; cortar o que não funciona.</li></ul>`]];
+function renderAcad(){$('#acad').innerHTML=ACAD.map(([t,h])=>`<div class="card"><h3>${esc(t)}</h3>${h}</div>`).join('')}
+
+/* ---------- eventos ---------- */
+function render(){if(!S)return;renderTop();renderWatch();renderAcct();renderTicket();renderPtab();renderNtab();draw()}
+function showTab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));if(t==='diario')renderJournal();if(t==='mesa')render()}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)};
+$('#speed').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(!R.running)return toast('Conclua o briefing para abrir o mercado.','warn');setSpeed(+b.dataset.v)};
+$('#ffLon').onclick=()=>{if(R.min>=420)return toast('Londres já abriu.');ff(420)};
+$('#ffEnd').onclick=()=>{if(!R.running)return;if(S.pos.length||S.pend.length)toast('Suas posições e ordens continuam ativas durante a simulação.','warn');ff(DAYMIN)};
+$('#wl').onclick=e=>{const r=e.target.closest('[data-s]');if(r){R.sel=r.dataset.s;render()}};
+$('#tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.tf=+b.dataset.tf;document.querySelectorAll('#tf button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('#ptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.ptab=b.dataset.p;document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));renderPtab()};
+$('#ntabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.ntab=b.dataset.n;document.querySelectorAll('#ntabs button').forEach(x=>x.classList.toggle('on',x===b));renderNtab()};
+$('#tkType').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.tk=b.dataset.k;document.querySelectorAll('#tkType button').forEach(x=>x.classList.toggle('on',x===b));$('#tkPxL').style.display=R.tk==='mkt'?'none':'block';if(R.tk!=='mkt'){const p=P[R.sel];$('#tkPx').value=mid(p).toFixed(p.dig)}};
+$('#tkSize').onclick=()=>{const p=P[R.sel],sl=+$('#tkSL').value;if(!(sl>0))return toast('Defina primeiro o stop em pips — o lote sai dele.','warn');
+ const l=Math.floor((S.bal*R.plan.risk/100)/(sl*pipVal(p)+COMM)*100)/100;$('#tkLots').value=Math.max(.01,l).toFixed(2);renderTicket();toast(`Lote calculado: ${fmt(l)} para arriscar ${fmt(R.plan.risk)}% com stop de ${sl} pips.`)};
+['tkLots','tkSL','tkTP'].forEach(id=>$('#'+id).addEventListener('input',renderTicket));
+$('#tkMot').innerHTML='<option value="">Escolha…</option>'+MOTIVES.map(m=>`<option>${m}</option>`).join('');
+$('#tkEmo').innerHTML='<option value="">Escolha…</option>'+EMOS.map(m=>`<option>${m}</option>`).join('');
+$('#bBuy').onclick=()=>place(1);$('#bSell').onclick=()=>place(-1);
+$('#autoP').onchange=e=>R.autoPause=e.target.checked;
+$('#mentorC').onchange=e=>R.mentor=e.target.checked;
+$('#v-diario').addEventListener('click',e=>{const jb=e.target.closest('[data-j]');if(jb)showAnalysis(+jb.dataset.j)});
+$('#ptab').onclick=e=>{const jb=e.target.closest('[data-j]');if(jb)return showAnalysis(+jb.dataset.j);const b=e.target.closest('[data-a]');if(!b)return;const id=+b.dataset.i,a=b.dataset.a;
+ if(a==='cancel'){S.pend=S.pend.filter(o=>o.id!==id);renderPtab();return}
+ const pos=S.pos.find(x=>x.id===id);if(!pos)return;if(!R.running)return toast('Mercado fechado.','warn');
+ if(a==='close')closePos(pos,exitPx(pos),'Manual');
+ if(a==='half'){const h=Math.floor(pos.l/2*100)/100;if(h<.01)return toast('Lote pequeno demais para parcial.','warn');closePos(pos,exitPx(pos),'Parcial',h)}
+ if(a==='be'){const px=exitPx(pos);if((px-pos.e)*pos.d<=0)return toast('Só dá para mover o stop ao zero a zero com o trade no lucro.','warn');pos.sl=pos.e;pos.be=true;toast(`${pos.s}: stop movido para o preço de entrada.`)}
+ R.closed=false;render();flushAn()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&R.running){e.preventDefault();setSpeed(R.speed?0:(R.lastSp||4))}if(R.speed)R.lastSp=R.speed});
+new ResizeObserver(()=>draw()).observe(cv);
+new MutationObserver(()=>draw()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- salvar / iniciar ---------- */
+const KEY='mesaprop-v1';
+function save(){try{const bars={};PAIRS.forEach(p=>bars[p.s]=R.bars[p.s].slice(-1500));localStorage.setItem(KEY,JSON.stringify({S,bars}))}catch(e){}}
+function intro(){
+ modal(`<h2>Bem-vindo à Mesa Prop</h2>
+ <p>Você é um trader iniciante que acabou de comprar uma avaliação de uma mesa proprietária: uma conta simulada de <b>$100.000</b>. Para receber capital de verdade, precisa provar que lucra <b>sem quebrar as regras</b>.</p>
+ <div class="kpis"><div><small>Fase 1 · Desafio</small><b>+8%</b></div><div><small>Fase 2 · Verificação</small><b>+5%</b></div><div><small>Perda diária máxima</small><b class="sell">5%</b></div><div><small>Perda máxima total</small><b class="sell">10%</b></div><div><small>Conta financiada</small><b class="buy">80% do lucro</b></div></div>
+ <h3>Como funciona cada dia</h3><ul class="v">
+ <li><b>Briefing</b>: leia o calendário, as manchetes, responda o teste e monte o plano de risco.</li>
+ <li><b>Mercado</b>: o relógio corre de 00:00 a 22:00 GMT. Notícias saem no horário com previsão × real, o spread alarga, há slippage, gaps de segunda e swap noturno.</li>
+ <li><b>Operar</b>: escolha o par, defina stop e alvo em pips, calcule o lote pelo risco, registre motivo e emoção e envie a ordem.</li>
+ <li><b>Relatório</b>: resultado, nota de disciplina, lições do mentor e XP. As fases só avançam com 4 dias operados.</li></ul>
+ <p class="mut">Dica: comece lendo a aba Academia. Atalho: barra de espaço pausa e retoma o tempo.</p>
+ <button class="cta" id="mOk">Começar o desafio</button>`,()=>$('#mOk').onclick=()=>{closeModal();startDay()});
+}
+renderAcad();
+let loaded=false;
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.S&&o.bars){S=Object.assign(newCareer(),o.S);PAIRS.forEach(p=>R.bars[p.s]=Array.isArray(o.bars[p.s])?o.bars[p.s]:[]);loaded=PAIRS.every(p=>R.bars[p.s].length>50)}}}catch(e){loaded=false}
+if(!loaded){S=newCareer();PAIRS.forEach(p=>R.bars[p.s]=[]);warm()}
+R.f0={...S.f};PAIRS.forEach(p=>R.dayOpen[p.s]=mid(p));R.day={disc:100,viol:[],trades:0,quiz:0,traded:false,swap:0};
+render();
+if(loaded)startDay();else intro();
+setInterval(()=>{if(R.speed>0&&R.running){R.acc+=R.speed/10;while(R.acc>=1&&R.speed>0&&R.running){R.acc--;if(stepMinute()){R.acc=0;break}}}
+ flushAn();
+ if(document.querySelector('#v-mesa.on'))render()},100);
+}
+</script>
+</body>
+</html>
