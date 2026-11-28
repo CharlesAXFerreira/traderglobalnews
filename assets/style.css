@@ -361,6 +361,6 @@ table.heat td.now { outline: 2px solid var(--brass); outline-offset: 1px; }
 .tv-list button.off { opacity: .62; }
 .tv-on { color: var(--down); font-weight: 700; }
 .tv-now .pill.off { background: var(--rule); color: var(--ink-2); border-color: var(--rule); }
-.tv-now .btn { flex: 0 0 auto; }
+.tv-now .btn { flex: 0 0 auto; width: auto; margin-top: 0; padding: 9px 16px; }
 @media (max-width: 1180px) { nav.main a { padding: 8px 6px; font-size: 13.5px; } }
 nav.main { min-width: 0; overflow-x: auto; scrollbar-width: none; }
