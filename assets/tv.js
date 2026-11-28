@@ -98,7 +98,7 @@
   function renderNow() {
     const c = byId[slots[active]];
     $now.innerHTML = '<div>' + '<span class="pill">AO VIVO</span>' + ' <strong>' + TGN.esc(c.n) + '</strong> <span class="muted">' + TGN.esc(c.d) + '</span>' +
-      (mode === "4" ? ' <span class="muted small">· clique numa tela e depois num canal para trocar</span>' : "") +
+      (mode === "4" ? ' <span class="muted small">· o som sai só da tela marcada 🔊. Clique no nome de outra tela para ouvir ela, ou num canal da lista para trocar o canal dela</span>' : "") +
       '</div><a class="btn" href="' + watch(c) + '" target="_blank" rel="noopener">Abrir no YouTube</a>';
   }
   function renderList() {
