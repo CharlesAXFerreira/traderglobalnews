@@ -1,35 +1,110 @@
 [
-  {"name": "Google Notícias: Forex e câmbio", "category": "forex", "lang": "pt", "google": true,
-   "url": "https://news.google.com/rss/search?q=forex+OR+%22d%C3%B3lar+hoje%22+OR+c%C3%A2mbio+OR+EUR%2FUSD+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"},
-  {"name": "FXStreet", "category": "forex", "lang": "en",
-   "url": "https://www.fxstreet.com/rss/news"},
-  {"name": "Investing.com Brasil", "category": "forex", "lang": "pt",
-   "url": "https://br.investing.com/rss/news_1.rss"},
-
-  {"name": "InfoMoney", "category": "mercados", "lang": "pt",
-   "url": "https://www.infomoney.com.br/feed/"},
-  {"name": "Money Times", "category": "mercados", "lang": "pt",
-   "url": "https://www.moneytimes.com.br/feed/"},
-  {"name": "g1 Economia", "category": "mercados", "lang": "pt",
-   "url": "https://g1.globo.com/rss/g1/economia/"},
-  {"name": "Google Notícias: Bolsas e commodities", "category": "mercados", "lang": "pt", "google": true,
-   "url": "https://news.google.com/rss/search?q=Ibovespa+OR+%22Wall+Street%22+OR+petr%C3%B3leo+OR+ouro+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"},
-
-  {"name": "Google Notícias: Geopolítica e guerras", "category": "geopolitica", "lang": "pt", "google": true,
-   "url": "https://news.google.com/rss/search?q=guerra+OR+geopol%C3%ADtica+OR+san%C3%A7%C3%B5es+OR+conflito+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"},
-  {"name": "BBC News Brasil", "category": "geopolitica", "lang": "pt",
-   "url": "https://feeds.bbci.co.uk/portuguese/rss.xml"},
-  {"name": "g1 Mundo", "category": "geopolitica", "lang": "pt",
-   "url": "https://g1.globo.com/rss/g1/mundo/"},
-  {"name": "BBC World", "category": "geopolitica", "lang": "en",
-   "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
-  {"name": "Al Jazeera", "category": "geopolitica", "lang": "en",
-   "url": "https://www.aljazeera.com/xml/rss/all.xml"},
-
-  {"name": "Federal Reserve (EUA)", "category": "bancos", "lang": "en",
-   "url": "https://www.federalreserve.gov/feeds/press_all.xml"},
-  {"name": "Banco Central Europeu", "category": "bancos", "lang": "en",
-   "url": "https://www.ecb.europa.eu/rss/press.html"},
-  {"name": "Google Notícias: Copom, Fed e BCE", "category": "bancos", "lang": "pt", "google": true,
-   "url": "https://news.google.com/rss/search?q=Copom+OR+%22Federal+Reserve%22+OR+%22juros+nos+EUA%22+OR+BCE+OR+Selic+when:3d&hl=pt-BR&gl=BR&ceid=BR:pt-419"}
+ {
+  "name": "Google Notícias: Forex e câmbio",
+  "category": "forex",
+  "lang": "pt",
+  "google": true,
+  "url": "https://news.google.com/rss/search?q=forex+OR+%22d%C3%B3lar+hoje%22+OR+c%C3%A2mbio+OR+EUR%2FUSD+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+ },
+ {
+  "name": "Google News: Forex (EN)",
+  "category": "forex",
+  "lang": "en",
+  "google": true,
+  "url": "https://news.google.com/rss/search?q=forex+OR+%22EUR%2FUSD%22+OR+%22USD%2FJPY%22+OR+%22GBP%2FUSD%22+when:1d&hl=en-US&gl=US&ceid=US:en"
+ },
+ {
+  "name": "Google Notícias: Pares de moedas",
+  "category": "forex",
+  "lang": "pt",
+  "google": true,
+  "url": "https://news.google.com/rss/search?q=%22euro+d%C3%B3lar%22+OR+iene+OR+%22libra+esterlina%22+OR+%22d%C3%B3lar+%C3%A0+vista%22+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+ },
+ {
+  "name": "InvestingLive (ex-ForexLive)",
+  "category": "forex",
+  "lang": "en",
+  "url": "https://investinglive.com/feed/news"
+ },
+ {
+  "name": "Investing.com Brasil",
+  "category": "forex",
+  "lang": "pt",
+  "url": "https://br.investing.com/rss/news_1.rss"
+ },
+ {
+  "name": "InfoMoney",
+  "category": "mercados",
+  "lang": "pt",
+  "url": "https://www.infomoney.com.br/feed/"
+ },
+ {
+  "name": "Money Times",
+  "category": "mercados",
+  "lang": "pt",
+  "url": "https://www.moneytimes.com.br/feed/"
+ },
+ {
+  "name": "g1 Economia",
+  "category": "mercados",
+  "lang": "pt",
+  "url": "https://g1.globo.com/rss/g1/economia/"
+ },
+ {
+  "name": "Google Notícias: Bolsas e commodities",
+  "category": "mercados",
+  "lang": "pt",
+  "google": true,
+  "url": "https://news.google.com/rss/search?q=Ibovespa+OR+%22Wall+Street%22+OR+%22pre%C3%A7o+do+petr%C3%B3leo%22+OR+%22pre%C3%A7o+do+ouro%22+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+ },
+ {
+  "name": "Google Notícias: Geopolítica e guerras",
+  "category": "geopolitica",
+  "lang": "pt",
+  "google": true,
+  "url": "https://news.google.com/rss/search?q=guerra+OR+geopol%C3%ADtica+OR+san%C3%A7%C3%B5es+OR+conflito+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+ },
+ {
+  "name": "BBC News Brasil",
+  "category": "geopolitica",
+  "lang": "pt",
+  "url": "https://feeds.bbci.co.uk/portuguese/rss.xml"
+ },
+ {
+  "name": "g1 Mundo",
+  "category": "geopolitica",
+  "lang": "pt",
+  "url": "https://g1.globo.com/rss/g1/mundo/"
+ },
+ {
+  "name": "BBC World",
+  "category": "geopolitica",
+  "lang": "en",
+  "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+ },
+ {
+  "name": "Al Jazeera",
+  "category": "geopolitica",
+  "lang": "en",
+  "url": "https://www.aljazeera.com/xml/rss/all.xml"
+ },
+ {
+  "name": "Federal Reserve (EUA)",
+  "category": "bancos",
+  "lang": "en",
+  "url": "https://www.federalreserve.gov/feeds/press_all.xml"
+ },
+ {
+  "name": "Banco Central Europeu",
+  "category": "bancos",
+  "lang": "en",
+  "url": "https://www.ecb.europa.eu/rss/press.html"
+ },
+ {
+  "name": "Google Notícias: Copom, Fed e BCE",
+  "category": "bancos",
+  "lang": "pt",
+  "google": true,
+  "url": "https://news.google.com/rss/search?q=Copom+OR+%22Federal+Reserve%22+OR+%22juros+nos+EUA%22+OR+BCE+OR+Selic+when:3d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+ }
 ]

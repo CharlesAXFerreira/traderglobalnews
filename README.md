@@ -18,11 +18,11 @@ Site de notícias e ferramentas para traders de forex. Custo: **R$ 0** (só o do
 |---|---|---|
 | **Widgets TradingView** (cotações, calendário, gráficos, heatmap, manchetes) | Grátis | Não pode remover o link/logo "by TradingView". Uso comercial com anúncios é permitido nos widgets gratuitos. |
 | **Frankfurter API** (câmbio do BCE) | Grátis, sem chave | Taxa de referência 1x por dia útil, não é tempo real. Sem BRL em tempo real. |
-| **RSS de portais** (InfoMoney, Money Times, g1, BBC, Al Jazeera, FXStreet, Investing.com) | Grátis | Pode mostrar título + resumo curto + link para a matéria. **Não pode copiar o texto completo.** É o que o site faz. |
+| **RSS de portais** (InfoMoney, Money Times, g1, BBC, Al Jazeera, Investing.com; FXStreet bloqueia robôs e foi retirado) | Grátis | Pode mostrar título + resumo curto + link para a matéria. **Não pode copiar o texto completo.** É o que o site faz. |
 | **Google Notícias RSS** (buscas por "guerra", "dólar", "Copom"...) | Grátis | Os termos falam em uso pessoal. Funciona bem, mas se o site crescer e tiver anúncios, é a primeira fonte a trocar. |
 | **Fed e BCE** (comunicados oficiais) | Grátis | Domínio público / livre uso com citação. |
 
-**Ainda não testado:** não consegui acessar os feeds daqui (a rede do meu ambiente bloqueia esses sites). O atualizador ignora um feed que falhar e continua com os outros, e mostra no log qual falhou. Na primeira execução no GitHub a gente vê quais funcionam.
+**Testado em 28/11/2026:** 14 de 15 feeds funcionaram no GitHub; o FXStreet bloqueou (403) e foi trocado. O atualizador ignora um feed que falhar e continua com os outros.
 
 ### Opções pagas baratas para o futuro (se quiser)
 - **Finnhub** ou **Alpha Vantage**: notícias e cotações por API, plano grátis com limite diário de chamadas.
@@ -33,7 +33,6 @@ Site de notícias e ferramentas para traders de forex. Custo: **R$ 0** (só o do
 
 O script `scripts/fetch_news.py` (Python puro, sem instalar nada) lê os feeds e grava `data/news.js`.
 O GitHub Actions roda esse script **a cada 30 minutos de graça** (`.github/workflows/atualizar-noticias.yml`) e publica o arquivo novo.
-Hoje `data/news.js` tem só notícias **[EXEMPLO]** para ver o layout.
 
 Para adicionar ou tirar uma fonte, edite `scripts/feeds.json` (nome, categoria `forex|mercados|geopolitica|bancos`, idioma, url).
 
