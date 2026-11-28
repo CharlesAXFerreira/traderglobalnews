@@ -276,6 +276,12 @@
   mb.addEventListener("click", () => { const s = document.getElementById("more-sheet"); const o = s.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
   renderRail();
   setInterval(renderRail, 30000);
-  TGN.tv("ticker", "ticker-tape", { symbols: TGN.SYMBOLS, showSymbolLogo: false, displayMode: "compact" });
+  const tickCfg = { symbols: TGN.SYMBOLS, showSymbolLogo: false, displayMode: "compact" };
+  // Com "reduzir animações" ligado no sistema, o TradingView deixa a faixa parada.
+  // Nesse caso a gente mesmo faz a faixa rolar, com duas cópias lado a lado.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.getElementById("ticker").innerHTML = '<div class="ticker-track"><div class="tt"></div><div class="tt"></div></div>';
+    document.querySelectorAll("#ticker .tt").forEach((el) => TGN.tv(el, "ticker-tape", tickCfg));
+  } else TGN.tv("ticker", "ticker-tape", tickCfg);
   window.tvWidget = TGN.tv;
 })();
