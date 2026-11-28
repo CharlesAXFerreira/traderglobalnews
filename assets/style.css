@@ -326,3 +326,8 @@ table.heat td.now { outline: 2px solid var(--brass); outline-offset: 1px; }
 .heat-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .heat-legend i { width: 120px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, var(--paper), var(--cedula)); border: 1px solid var(--rule); }
 @media (max-width: 980px) { .dash, .dash.two { grid-template-columns: minmax(0, 1fr); } .count { font-size: 44px; } }
+
+.live-title { display: flex; align-items: center; gap: 8px; }
+.live-title::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--down); animation: pulse 1.6s ease-in-out infinite; }
+.fj { min-height: 200px; }
+.fj iframe { max-width: 100%; }

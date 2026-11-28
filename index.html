@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261128e">
+  <link rel="stylesheet" href="assets/style.css?v=20261128f">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -32,6 +32,8 @@
     </section>
   </div>
   <aside class="rail-col">
+    <section class="block"><h2 class="block-title hl live-title">Breaking news ao vivo</h2><div class="tv fj" id="fj-news"></div>
+      <p class="small muted">Manchetes urgentes em inglês, em tempo real, do FinancialJuice.</p></section>
     <section class="block"><h2 class="block-title hl">Indicadores do Brasil</h2><div class="panel" id="ind"></div></section>
     <section class="block"><h2 class="block-title hl">Dólar e euro hoje</h2><div class="tv" id="tv-usdbrl" style="height:380px"></div></section>
     <section class="block"><h2 class="block-title hl">Agenda de hoje</h2><div class="tv" id="tv-cal" style="height:440px"></div>
@@ -42,8 +44,9 @@
 </div></main>
 <script src="data/news.js"></script>
 <script src="data/market.js"></script>
-<script src="assets/common.js?v=20261128e"></script>
-<script src="assets/market.js?v=20261128e"></script>
-<script src="assets/home.js?v=20261128e"></script>
+<script src="assets/common.js?v=20261128f"></script>
+<script src="assets/market.js?v=20261128f"></script>
+<script>TGN.fj("fj-news", 560);</script>
+<script src="assets/home.js?v=20261128f"></script>
 </body>
 </html>

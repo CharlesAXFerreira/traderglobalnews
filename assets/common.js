@@ -169,6 +169,22 @@
     s.innerHTML = JSON.stringify(Object.assign({ locale: "br", colorTheme: TGN.theme(), isTransparent: true }, config));
     c.appendChild(s); box.appendChild(c);
   };
+  /* Widget oficial e gratuito do FinancialJuice (manchetes urgentes em tempo real). */
+  TGN.fj = function (id, height) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const dark = TGN.theme() === "dark";
+    const make = () => new window.FJWidgets.createWidget({
+      container: id, mode: dark ? "Dark" : "Light", width: Math.max(280, el.clientWidth) + "px", height: (height || 520) + "px",
+      backColor: dark ? "12201c" : "f7f9f6", fontColor: dark ? "e4ece7" : "13201c", widgetType: "NEWS",
+    });
+    if (window.FJWidgets) return make();
+    const s = document.createElement("script");
+    s.id = "FJ-Widgets"; s.src = "https://feed.financialjuice.com/widgets/widgets.js?r=" + Math.floor(Math.random() * 1e4);
+    s.onload = make;
+    document.head.appendChild(s);
+  };
+
   TGN.SYMBOLS = [
     { proName: "FX:EURUSD", title: "EUR/USD" }, { proName: "FX:GBPUSD", title: "GBP/USD" }, { proName: "FX:USDJPY", title: "USD/JPY" },
     { proName: "FX_IDC:USDBRL", title: "USD/BRL" }, { proName: "FX:AUDUSD", title: "AUD/USD" }, { proName: "FX:USDCHF", title: "USD/CHF" },
@@ -282,7 +298,7 @@
     <div><h4>Seções</h4><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
     <div><h4>Fontes</h4>
       <p>As notícias pertencem aos veículos citados. Mostramos título, resumo curto e link para a matéria original.</p>
-      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Faixa de cotações: AwesomeAPI. Câmbio das calculadoras: Frankfurter (BCE).</p>
+      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Faixa de cotações: AwesomeAPI. Câmbio das calculadoras: Frankfurter (BCE). Breaking news: <a href=\"https://www.financialjuice.com\" target=\"_blank\" rel=\"noopener\">FinancialJuice</a>.</p>
     </div>
   </div></footer>`;
 
