@@ -183,8 +183,9 @@ void Enviar()
    StringToCharArray(corpo, envio, 0, WHOLE_ARRAY, CP_UTF8);
    ArrayResize(envio, ArraySize(envio) - 1);   // tira o zero do final
    string cab = "Content-Type: application/json\r\n"
-                + "apikey: " + CHAVE_ANON + "\r\n"
-                + "Authorization: Bearer " + CHAVE_ANON + "\r\n";
+                + "apikey: " + CHAVE_ANON + "\r\n";
+   if(StringFind(CHAVE_ANON, "eyJ") == 0)      // chave antiga (JWT) também vai no Authorization
+      cab += "Authorization: Bearer " + CHAVE_ANON + "\r\n";
    string cab_resp;
    ResetLastError();
    int st = WebRequest("POST", URL_BANCO + "/rest/v1/rpc/enviar_resultado", cab, 10000, envio, resposta, cab_resp);

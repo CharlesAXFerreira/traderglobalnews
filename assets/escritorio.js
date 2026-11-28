@@ -501,7 +501,9 @@
     if (!CONFIG.url || !CONFIG.anon) return;
     try {
       const r = await fetch(CONFIG.url.replace(/\/$/, "") + "/rest/v1/rpc/escritorio", {
-        method: "POST", headers: { apikey: CONFIG.anon, Authorization: "Bearer " + CONFIG.anon, "Content-Type": "application/json" }, body: "{}",
+        method: "POST", body: "{}",
+        // chave nova (sb_publishable_...) vai só no apikey; a antiga (eyJ...) também no Authorization
+        headers: Object.assign({ apikey: CONFIG.anon, "Content-Type": "application/json" }, CONFIG.anon.startsWith("eyJ") ? { Authorization: "Bearer " + CONFIG.anon } : {}),
       });
       if (!r.ok) throw new Error(r.status);
       const contas = await r.json();
