@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261128i">
+  <link rel="stylesheet" href="assets/style.css?v=20261128j">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -25,6 +25,7 @@
       <button role="tab" aria-selected="false" data-g="int">Internacional</button>
     </div>
     <div class="tv-modes">
+      <button class="chip" id="tv-cc" aria-pressed="true" title="Liga as legendas do YouTube, em português quando o canal ou a tradução automática oferecem">Legendas PT</button>
       <button class="chip" aria-pressed="true" data-m="1">Um canal</button>
       <button class="chip" aria-pressed="false" data-m="4">Mosaico 2x2</button>
     </div>
@@ -36,9 +37,9 @@
     </section>
     <aside class="tv-list panel" aria-label="Canais"><ul id="tv-list"></ul></aside>
   </div>
-  <p class="src-note">As transmissões são das contas oficiais de cada emissora no YouTube e aparecem aqui pelo player oficial do YouTube. Os canais 24 horas entram direto na transmissão atual. Nos outros, o player abre a lista de transmissões do canal: se aparecer um programa agendado ou já encerrado, use o botão de lista do player para pular para a que está ao vivo, ou o link "Abrir no YouTube". Alguns canais só ficam ao vivo nos horários dos programas.</p>
+  <p class="src-note">As transmissões são das contas oficiais de cada emissora no YouTube e aparecem aqui pelo player oficial do YouTube. Os canais 24 horas entram direto na transmissão atual. Nos outros, o player abre a lista de transmissões do canal: se aparecer um programa agendado ou já encerrado, use o botão de lista do player para pular para a que está ao vivo, ou o link "Abrir no YouTube". Alguns canais só ficam ao vivo nos horários dos programas. O botão "Legendas PT" liga as legendas do YouTube e pede português; quando o canal só tem legenda em inglês, abra a engrenagem do player, vá em Legendas, depois Traduzir automaticamente e escolha Português (aparece só quando o YouTube oferece para aquela transmissão).</p>
 </div></main>
-<script src="assets/common.js?v=20261128i"></script>
-<script src="assets/tv.js?v=20261128i"></script>
+<script src="assets/common.js?v=20261128j"></script>
+<script src="assets/tv.js?v=20261128j"></script>
 </body>
 </html>

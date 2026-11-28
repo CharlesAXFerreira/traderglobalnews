@@ -22,6 +22,7 @@
   const st = (k, v) => v === undefined ? TGN.store.get(k) : TGN.store.set(k, v);
   let group = st("tgnTvGroup") || "all";
   let mode = st("tgnTvMode") || "1";
+  let cc = st("tgnTvCc") !== false; // legendas ligadas por padrão
   let slots = st("tgnTvSlots");
   if (!Array.isArray(slots) || slots.length !== 4 || !slots.every(s => byId[s]))
     slots = null;
@@ -31,7 +32,7 @@
   const watch = c => "https://www.youtube.com/channel/" + c.id + "/live";
   // ch: canal 24h, o YouTube acha a live atual sozinho. Sem ch: toca a lista de lives do canal (a mais recente primeiro).
   const src = (c, muted) => (c.ch ? "https://www.youtube.com/embed/live_stream?channel=" + c.id + "&" : "https://www.youtube.com/embed/videoseries?list=UULV" + c.id.slice(2) + "&") +
-    "autoplay=1&playsinline=1&rel=0" + (muted ? "&mute=1" : "");
+    "autoplay=1&playsinline=1&rel=0&hl=pt-BR" + (cc ? "&cc_load_policy=1&cc_lang_pref=pt" : "") + (muted ? "&mute=1" : "");
   const save = () => { st("tgnTvGroup", group); st("tgnTvMode", mode); st("tgnTvSlots", slots); st("tgnTvActive", active); };
 
   function screen(i) {
@@ -81,12 +82,15 @@
     b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
     renderList();
   });
-  document.querySelectorAll(".tv-modes .chip").forEach(b => b.addEventListener("click", () => {
+  const $cc = document.getElementById("tv-cc");
+  $cc.setAttribute("aria-pressed", cc);
+  $cc.addEventListener("click", () => { cc = !cc; st("tgnTvCc", cc); $cc.setAttribute("aria-pressed", cc); renderScreens(); });
+  document.querySelectorAll(".tv-modes .chip[data-m]").forEach(b => b.addEventListener("click", () => {
     mode = b.dataset.m; save();
-    document.querySelectorAll(".tv-modes .chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".tv-modes .chip[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b));
     renderScreens(); renderList();
   }));
   document.querySelectorAll("#tv-groups button").forEach(x => x.setAttribute("aria-selected", x.dataset.g === group));
-  document.querySelectorAll(".tv-modes .chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === mode));
+  document.querySelectorAll(".tv-modes .chip[data-m]").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === mode));
   renderScreens(); renderList();
 })();
