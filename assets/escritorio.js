@@ -87,7 +87,7 @@
       o.curva.forEach(([, v]) => { pico = Math.max(pico, v); if (pico > 0) dd = Math.max(dd, (pico - v) / pico * 100); });
       if (o.curva.length > 1) o.drawdown_max_pct = +dd.toFixed(2);
     }
-    if (Array.isArray(c.meses)) o.meses = c.meses.map((m) => { const dm = +m[4] / pt.mult; return [m[0], est(+m[1]), est(+m[2]), +(est(+m[2]) - est(+m[1]) - dm).toFixed(2), dm, +(+m[5] * pt.parte).toFixed(2), m[6], m[7]]; });
+    if (Array.isArray(c.meses)) o.meses = c.meses.map((m) => { const dm = +m[4] / pt.mult; return [m[0], est(+m[1]), est(+m[2]), +(est(+m[2]) - est(+m[2] - +m[3])).toFixed(2), dm, +(+m[5] * pt.parte).toFixed(2), m[6], m[7]]; });
     return o;
   }
 
