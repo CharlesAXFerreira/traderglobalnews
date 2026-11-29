@@ -1,0 +1,96 @@
+/* Calendário econômico: lista por dia, filtros, contagem regressiva e ficha do indicador. */
+.cal-wrap { max-width: 980px; margin: 0 auto; }
+.cal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.cal-upd { font-size: 13px; color: var(--ink-2); }
+.cal-filters { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 16px; }
+.cal-row-f { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cal-check { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule); border-radius: 8px; padding: 6px 11px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; user-select: none; background: var(--surface); }
+.cal-check input { accent-color: var(--brass); margin: 0; width: 15px; height: 15px; }
+.cal-check:has(input:checked) { color: var(--ink); border-color: var(--brass); }
+.cal-cur { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rule); border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--ink-2); background: var(--surface); cursor: pointer; }
+.cal-cur[aria-pressed="true"] { color: var(--ink); border-color: var(--brass); background: color-mix(in srgb, var(--brass) 14%, var(--surface)); }
+.cal-cur img, .cal-flag { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent); }
+.cal-flag.globe { box-shadow: none; color: var(--ink-2); }
+
+/* Barras de importância */
+.imp { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; flex: none; }
+.imp i { width: 3px; background: var(--rule); border-radius: 1px; }
+.imp i:nth-child(1) { height: 5px; } .imp i:nth-child(2) { height: 9px; } .imp i:nth-child(3) { height: 13px; }
+.imp.l1 i:nth-child(-n+1), .imp.l2 i:nth-child(-n+2) { background: var(--brass); }
+.imp.l3 i { background: var(--down); }
+.imp.l0 i { background: var(--ink-2); opacity: .5; }
+
+.cal-list { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.cal-day { padding: 16px 16px 6px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); border-top: 1px solid var(--rule); }
+.cal-day:first-child { border-top: 0; }
+.cal-day .today { background: var(--brass); color: var(--paper); border-radius: 4px; padding: 1px 6px; margin-right: 6px; letter-spacing: .04em; }
+.cal-ev { display: grid; grid-template-columns: 50px 62px 20px minmax(0, 1fr) 74px 74px 96px; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); cursor: pointer; border-left: 3px solid transparent; width: 100%; text-align: left; background: none; color: inherit; font: inherit; border-right: 0; border-bottom: 0; }
+.cal-ev:hover { background: color-mix(in srgb, var(--cedula) 6%, transparent); }
+.cal-ev.past { color: var(--ink-2); }
+.cal-ev.past .cal-title b { font-weight: 550; }
+.cal-ev.next { border-left-color: var(--brass); background: color-mix(in srgb, var(--brass) 9%, transparent); }
+.cal-time { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; color: var(--ink-2); }
+.cal-c { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; }
+.cal-title { min-width: 0; }
+.cal-title b { font-weight: 650; font-size: 15px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-title small { display: block; font-size: 11.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-v { text-align: right; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.25; }
+.cal-v span { display: block; font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.cal-v.act { font-weight: 700; }
+.cal-v .cd { color: var(--brass); font-weight: 700; }
+.better { color: var(--up) !important; } .worse { color: var(--down) !important; } .inline { color: var(--brass) !important; }
+.cal-empty { padding: 36px 16px; text-align: center; color: var(--ink-2); }
+
+/* Próxima notícia, fixa embaixo */
+.cal-next { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--rule); box-shadow: 0 -4px 18px rgba(0,0,0,.08); }
+.cal-next .wrap { display: flex; align-items: center; gap: 10px; padding-top: 9px; padding-bottom: 9px; font-size: 14px; }
+.cal-next .lbl { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); white-space: nowrap; }
+.cal-next .tt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; flex: 1; cursor: pointer; }
+.cal-next .cd { font-family: ui-monospace, Menlo, Consolas, monospace; background: color-mix(in srgb, var(--brass) 18%, transparent); color: var(--ink); padding: 2px 8px; border-radius: 5px; font-weight: 700; white-space: nowrap; }
+body.has-cal-next { padding-bottom: 56px; }
+@media (max-width: 980px) { .cal-next { bottom: 60px; } body.has-cal-next { padding-bottom: 120px; } }
+@media (max-width: 720px) { .cal-next .lbl, .cal-next .when { display: none; } .cal-next .wrap { gap: 7px; font-size: 13px; } }
+
+/* Ficha do indicador */
+.cal-modal { border: 1px solid var(--rule); border-radius: 12px; padding: 0; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 32px); background: var(--surface); color: var(--ink); }
+.cal-modal::backdrop { background: rgba(5, 12, 10, .62); }
+.cal-modal .in { padding: 18px 20px 20px; }
+.cal-modal .top { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.cal-modal .x { margin-left: auto; }
+.cal-modal h2 { font-size: 24px; margin: 10px 0 2px; }
+.cal-modal .when { color: var(--ink-2); font-size: 13.5px; }
+.cal-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.cal-boxes div { border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px; background: var(--paper); }
+.cal-boxes span { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--brass); }
+.cal-boxes b { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 19px; }
+.cal-info { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; background: var(--paper); font-size: 14px; }
+.cal-info h4, .cal-sec { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); margin: 0 0 6px; }
+.cal-info p { margin: 2px 0 10px; } .cal-info p:last-child { margin-bottom: 0; }
+.cal-info strong { display: block; font-size: 13.5px; }
+.cal-sec { margin-top: 18px; }
+.cal-score { display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.cal-score b { font-size: 18px; margin-right: 3px; }
+.cal-chart svg { width: 100%; height: auto; display: block; }
+.cal-chart text { fill: var(--ink-2); font-size: 10px; font-family: var(--font); }
+.cal-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-2); margin: 4px 0 8px; }
+.cal-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.cal-hist { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cal-hist th { text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); padding: 4px 6px 4px 0; }
+.cal-hist td { padding: 4px 6px 4px 0; border-top: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); }
+.cal-hist td.m { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.cal-note { font-size: 12px; color: var(--ink-2); margin-top: 14px; }
+
+@media (max-width: 720px) {
+  .cal-ev .cal-v { font-size: 12px; }
+  .cal-ev { grid-template-columns: 40px 54px minmax(0, 1fr) 90px; grid-template-areas: "t c x a" "t i x a"; row-gap: 2px; padding: 10px 12px; gap: 8px; }
+  .cal-ev .cal-time { grid-area: t; align-self: start; padding-top: 2px; }
+  .cal-ev .cal-c { grid-area: c; }
+  .cal-ev .imp { grid-area: i; }
+  .cal-ev .cal-title { grid-area: x; }
+  .cal-ev .cal-title b { white-space: normal; font-size: 14.5px; }
+  .cal-ev .v-prev, .cal-ev .v-fc { display: none; }
+  .cal-ev .act { grid-area: a; }
+  .cal-ev .cal-title .mini { display: block; }
+  .cal-boxes b { font-size: 16px; }
+}
+.cal-title .mini { display: none; font-size: 11.5px; color: var(--ink-2); font-family: ui-monospace, Menlo, Consolas, monospace; }

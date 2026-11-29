@@ -4,45 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calendário econômico | TraderGlobalNews</title>
-  <meta name="description" content="Calendário econômico ao vivo com payroll, inflação, decisões de juros do Fed, BCE e Copom, e horários das sessões do forex em Brasília.">
+  <meta name="description" content="Calendário econômico com projeção, anterior, resultado e contagem regressiva: payroll, inflação, PIB e decisões de juros do Fed, BCE e Copom.">
   <meta property="og:title" content="Calendário econômico | TraderGlobalNews">
-  <meta property="og:description" content="Calendário econômico ao vivo com payroll, inflação, decisões de juros do Fed, BCE e Copom, e horários das sessões do forex em Brasília.">
+  <meta property="og:description" content="Calendário econômico com projeção, anterior, resultado e contagem regressiva: payroll, inflação, PIB e decisões de juros do Fed, BCE e Copom.">
   <meta name="theme-color" content="#0f4d3f">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261129b">
+  <link rel="stylesheet" href="assets/calendario.css?v=20261129c">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
-<main><div class="wrap">
-  <div class="page-head"><h1 class="hl">Calendário econômico</h1><p>Os eventos que mexem com as moedas, no seu fuso horário. Filtre por importância e país dentro do calendário.</p></div>
-  <div class="layout">
-    <div class="tv" id="tv-cal" style="height:min(120vh,1000px)"></div>
-    <aside class="rail-col">
-      <section class="block"><h2 class="block-title hl">Sessões no seu horário</h2>
-        <div class="panel"><table class="data" id="sess"></table></div>
-        <p class="small muted">O forex abre domingo às 17h e fecha sexta às 17h de Nova York. Os horários mudam com o horário de verão dos EUA, da Europa e da Austrália.</p></section>
-      <section class="block"><h2 class="block-title hl">O que mais mexe com o câmbio</h2>
-        <div class="sec-list">
-          <article><h3>Payroll (NFP)</h3><p class="muted small" style="margin:2px 0 0">Emprego nos EUA, primeira sexta do mês, 10h30 de Brasília.</p></article>
-          <article><h3>Inflação ao consumidor (CPI)</h3><p class="muted small" style="margin:2px 0 0">Define a expectativa de juros. EUA, zona do euro e Brasil (IPCA).</p></article>
-          <article><h3>Decisões de juros</h3><p class="muted small" style="margin:2px 0 0">Fed (FOMC), BCE, Banco da Inglaterra, Banco do Japão e Copom.</p></article>
-          <article><h3>PIB, PMI e vendas no varejo</h3><p class="muted small" style="margin:2px 0 0">Mostram se a economia acelera ou desacelera.</p></article>
-          <article><h3>Discursos de presidentes de bancos centrais</h3><p class="muted small" style="margin:2px 0 0">Powell, Lagarde, Ueda e Galípolo podem virar o mercado em minutos.</p></article>
-        </div></section>
-    </aside>
+<main><div class="wrap cal-wrap">
+  <div class="page-head cal-head">
+    <div><h1 class="hl">Calendário econômico</h1>
+    <p>Indicadores e decisões que mexem com as moedas: importância, projeção, valor anterior, resultado divulgado e contagem regressiva. Toque num evento para entender o indicador e ver as divulgações anteriores.</p></div>
   </div>
+  <div class="cal-filters">
+    <div class="cal-row-f" id="f-imp" aria-label="Importância"></div>
+    <div class="cal-row-f" id="f-cur" aria-label="Moedas"></div>
+    <div class="cal-upd" id="cal-upd"></div>
+  </div>
+  <div class="cal-list" id="cal-list"><p class="cal-empty">Carregando o calendário…</p></div>
 </div></main>
-<script src="assets/common.js?v=20261129b"></script>
-<script>
-  TGN.tv("tv-cal", "events", { width: "100%", height: "100%", importanceFilter: "-1,0,1", countryFilter: "us,eu,gb,jp,cn,br,ca,au,nz,ch,de,fr,mx" });
-  function sess() {
-    document.getElementById("sess").innerHTML = "<thead><tr><th>Sessão</th><th>Horário</th><th class='r'>Agora</th></tr></thead><tbody>" +
-      TGN.sessions().map(s => `<tr><td><b>${s.name}</b></td><td>${TGN.brtTime(s.openAt)} às ${TGN.brtTime(s.closeAt)}</td><td class="r ${s.isOpen ? "up" : "muted"}">${s.isOpen ? "Aberta" : "Fechada"}</td></tr>`).join("") + "</tbody>";
-  }
-  sess(); setInterval(sess, 60000);
-</script>
+<div class="cal-next" id="cal-next" hidden></div>
+<dialog class="cal-modal" id="cal-modal" aria-label="Detalhes do indicador"></dialog>
+<script src="assets/common.js?v=20261129c"></script>
+<script src="assets/calendario.js?v=20261129c"></script>
 </body>
 </html>
