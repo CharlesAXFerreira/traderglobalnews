@@ -329,7 +329,7 @@
   let brkTimer = null;
   function brkBar() {
     const bar = document.getElementById("brk-bar"); if (!bar) return;
-    const fresh = BRK.items.filter((it) => it.date && Date.now() - new Date(it.date) < 6 * 3600e3).slice(0, 6);
+    const fresh = BRK.items.filter((it) => it.date && Date.now() - new Date(it.date) < 24 * 3600e3).slice(0, 6);
     if (!fresh.length) { bar.hidden = true; return; }
     bar.hidden = false;
     let i = 0;
