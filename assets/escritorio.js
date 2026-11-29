@@ -58,6 +58,32 @@
 
   let DADOS = { modo: "exemplo", contas: exemplo() };
 
+  /* contas com patrocínio da corretora (ex.: 30X): a corretora multiplica o depósito
+     (30 vezes) e o lucro é dividido meio a meio. O site mostra só a parte do trader:
+     capital próprio = depósito ÷ multiplicador; lucros, perdas e saques = metade do bruto.
+     Os valores brutos da conta ficam em c.bruto. */
+  const PATROCINIO = { "30x": { mult: 30, parte: 0.5 } };
+  const patrocinioDe = (c) => PATROCINIO[String(c.apelido || "").trim().toLowerCase()] || null;
+  function proprio(c) {
+    const pt = patrocinioDe(c);
+    if (!pt || c.bruto) return c;
+    const depB = +c.depositos || 0, depP = depB / pt.mult;
+    const fluxo = (v) => (v == null ? v : +(v * pt.parte).toFixed(2));
+    const estoque = (v) => (v == null ? v : +(depP + (v - depB) * pt.parte).toFixed(2));
+    const o = Object.assign({}, c, { bruto: c, patroc: pt });
+    o.depositos = c.depositos == null ? null : +depP.toFixed(2);
+    ["saldo", "patrimonio"].forEach((k) => (o[k] = estoque(c[k])));
+    ["lucro_hoje", "lucro_semana", "lucro_mes", "lucro_total", "lucro_aberto", "saques"].forEach((k) => (o[k] = fluxo(c[k])));
+    if (Array.isArray(c.curva)) {
+      o.curva = c.curva.map(([d, v]) => [d, estoque(+v)]);
+      let pico = -Infinity, dd = 0;
+      o.curva.forEach(([, v]) => { pico = Math.max(pico, v); if (pico > 0) dd = Math.max(dd, (pico - v) / pico * 100); });
+      if (o.curva.length > 1) o.drawdown_max_pct = +dd.toFixed(2);
+    }
+    if (Array.isArray(c.meses)) o.meses = c.meses.map((m) => [m[0], estoque(+m[1]), estoque(+m[2]), fluxo(+m[3]), +m[4] / pt.mult, fluxo(+m[5]), m[6], m[7]]);
+    return o;
+  }
+
   /* ---------- cálculos ---------- */
   function estado(c) {
     if (!c.atualizado_em || Date.now() - new Date(c.atualizado_em) > OFFLINE_MIN * 60e3) return "offline";
@@ -81,18 +107,14 @@
 
   /* conversão para dólar: USC = centavo de dólar (100 USC = US$ 1) */
   const FATOR_USD = { USD: 1, USC: 0.01, USX: 0.01 };
-  /* contas com patrocínio da corretora: ela multiplica o depósito (ex.: 30X = 30 vezes),
-     então o capital próprio do trader é o valor da conta dividido pelo multiplicador */
-  const PATROCINIO = { "30x": 30 };
-  const patrocinio = (c) => +c.patrocinio || PATROCINIO[String(c.apelido || "").trim().toLowerCase()] || 1;
   const moedaUSD = (c) => FATOR_USD[String(c.moeda || "").toUpperCase()] ?? null;
-  const fator = (c) => (moedaUSD(c) == null ? null : moedaUSD(c) / patrocinio(c));
+  const fator = moedaUSD;
   const usd = (c, v) => (v == null || fator(c) == null ? null : v * fator(c));
   const US = (v, d = 2) => (v == null ? "–" : `US$ ${TGN.nf(v, d)}`);
   const USs = (v, d = 2) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}US$ ${TGN.nf(Math.abs(v), d)}`);
   const ehCentavo = (c) => moedaUSD(c) === 0.01;
   const convertida = (c) => fator(c) != null && fator(c) !== 1;
-  const nominal = (c, v, s) => (s ? dinheiroS(v, c.moeda) : dinheiro(v, c.moeda)) + (patrocinio(c) > 1 ? " na conta" : "");
+  const nominal = (c, v, s) => (s ? dinheiroS(v, c.moeda) : dinheiro(v, c.moeda));
   // valor na moeda da conta e, se for USC, o equivalente em dólar
   // nas contas em centavos, mostra primeiro em dólar e embaixo o valor em USC
   const duplo = (c, v, s) => (v == null ? "–" : convertida(c)
@@ -176,7 +198,7 @@
     $("of-tot-per").textContent = `Resultado ${nomePeriodo()}. Valores em US$.`;
     const linha = (c) => {
       const p = periodo(c), e = estado(c);
-      return `<tr${c.id === selecionada ? ' class="sel"' : ""}><td><span class="of-dot ${e}"></span> <a href="#conta-${esc(c.id)}">${esc(c.apelido)}</a><div class="small muted">${esc(c.moeda || "")}${ehCentavo(c) ? " (centavos)" : ""}${patrocinio(c) > 1 ? ` · patrocínio ${patrocinio(c)}x` : ""}</div></td>
+      return `<tr${c.id === selecionada ? ' class="sel"' : ""}><td><span class="of-dot ${e}"></span> <a href="#conta-${esc(c.id)}">${esc(c.apelido)}</a><div class="small muted">${esc(c.moeda || "")}${ehCentavo(c) ? " (centavos)" : ""}${c.patroc ? ` · patrocínio ${c.patroc.mult}x` : ""}</div></td>
         <td class="r">${US(usd(c, c.saldo))}</td><td class="r">${US(usd(c, c.patrimonio))}</td>
         <td class="r ${cls(p.luc)}">${USs(usd(c, p.luc))}${p.aprox ? "*" : ""}</td><td class="r ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}</td>
         <td class="r ${cls(c.lucro_hoje)}">${USs(usd(c, c.lucro_hoje))}</td><td class="r">${US(usd(c, p.dep))}</td><td class="r">${US(usd(c, p.saq))}</td>
@@ -240,18 +262,18 @@
       const liquido = c.saldo != null && c.depositos != null ? c.saldo + (c.saques || 0) - c.depositos : null;
       return `<article class="of-card${selecionada === c.id ? " sel" : ""}" id="conta-${esc(c.id)}">
         <header><span class="of-dot ${e}" title="${ESTADO_TXT[e]}"></span><h3>${esc(c.apelido)}</h3><span class="of-tag ${c.tipo === "real" ? "real" : ""}">${esc(c.tipo || "?")}</span></header>
-        <p class="meta">${esc(c.corretora || "")}${c.alavancagem ? ` · 1:${c.alavancagem}` : ""}${patrocinio(c) > 1 ? ` · patrocínio ${patrocinio(c)}x (seu capital = conta ÷ ${patrocinio(c)})` : ""} · ${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
+        <p class="meta">${esc(c.corretora || "")}${c.alavancagem ? ` · 1:${c.alavancagem}` : ""}${c.patroc ? ` · patrocínio ${c.patroc.mult}x, lucro meio a meio` : ""} · ${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
         <div class="of-big ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}<small>${nomePeriodo()}</small></div>
         <div class="of-big2 ${cls(p.luc)}">${duplo(c, p.luc, true)}${p.aprox ? "*" : ""}</div>
         ${spark(c.curva)}
         <dl>
           <dt>Hoje</dt><dd class="${cls(c.lucro_hoje)}">${duplo(c, c.lucro_hoje, true)}</dd>
           <dt>Semana</dt><dd class="${cls(c.lucro_semana)}">${duplo(c, c.lucro_semana, true)}</dd>
-          <dt>Saldo</dt><dd>${duplo(c, c.saldo)}</dd>
+          <dt>Saldo</dt><dd>${duplo(c, c.saldo)}${c.patroc ? `<span class="of-usc">conta: ${dinheiro(c.bruto.saldo, c.moeda)}</span>` : ""}</dd>
           <dt>Patrimônio</dt><dd>${duplo(c, c.patrimonio)}</dd>
           <dt>Em aberto</dt><dd class="${cls(c.lucro_aberto)}">${c.posicoes ? `${duplo(c, c.lucro_aberto, true)} <span class="muted small">em ${c.posicoes} posições</span>` : "sem posição"}</dd>
           ${c.simbolos ? `<dt>Pares</dt><dd>${esc(c.simbolos)}</dd>` : ""}
-          <dt>Depósitos</dt><dd>${duplo(c, c.depositos)}</dd>
+          <dt>Depósitos</dt><dd>${duplo(c, c.depositos)}${c.patroc ? `<span class="of-usc">conta: ${dinheiro(c.bruto.depositos, c.moeda)}</span>` : ""}</dd>
           <dt>Saques</dt><dd>${c.saques == null ? `<span class="muted small">robô 1.02</span>` : duplo(c, c.saques)}</dd>
           <dt>Lucro desde o início</dt><dd class="${cls(c.lucro_total)}">${duplo(c, c.lucro_total, true)} <span class="small">${d.totalPct == null ? "" : `(${sinal(d.totalPct, 2)}%)`}</span></dd>
           ${liquido != null && c.saques != null ? `<dt>Saldo + saques − depósitos</dt><dd class="${cls(liquido)}">${duplo(c, liquido, true)}</dd>` : ""}
@@ -318,7 +340,7 @@
       if (!r.ok) throw new Error(r.status);
       const contas = await r.json();
       if (!Array.isArray(contas)) throw new Error("formato");
-      DADOS = { modo: "ao vivo", contas };
+      DADOS = { modo: "ao vivo", contas: contas.map(proprio) };
       const p = $("of-pedir"); if (p) p.textContent = "";
       desenharTudo();
     } catch (e) {
