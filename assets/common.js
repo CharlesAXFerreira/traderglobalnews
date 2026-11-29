@@ -302,7 +302,7 @@
     <div><h4>Seções</h4><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
     <div><h4>Fontes</h4>
       <p>As notícias pertencem aos veículos citados. Mostramos título, resumo curto e link para a matéria original.</p>
-      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Faixa de cotações: AwesomeAPI. Câmbio das calculadoras: Frankfurter (BCE). Breaking news: manchetes de <a href=\"https://www.financialjuice.com\" target=\"_blank\" rel=\"noopener\">FinancialJuice</a>, InvestingLive e dos feeds do site, com link para a fonte.</p>
+      <p>Cotações e gráficos: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Calendário econômico: Forex Factory, IBGE, Banco Central, Myfxbook e FinancialJuice. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Faixa de cotações: AwesomeAPI. Câmbio das calculadoras: Frankfurter (BCE). Breaking news: manchetes de <a href=\"https://www.financialjuice.com\" target=\"_blank\" rel=\"noopener\">FinancialJuice</a>, InvestingLive e dos feeds do site, com link para a fonte.</p>
     </div>
   </div></footer>`;
 

@@ -10,7 +10,7 @@ Site de notícias e ferramentas para traders de forex. Custo: **R$ 0** (só o do
 | `noticias.html` | Todas as notícias com busca, filtros por editoria e assunto, só em português, notícias salvas |
 | `cotacoes.html` | Moedas, emergentes, cruzadas, índices, commodities, juros e cripto; força das moedas; cruzamentos |
 | `graficos.html` | Gráfico profissional e mini gráficos |
-| `calendario.html` | Calendário econômico e sessões em Brasília |
+| `calendario.html` | Calendário econômico próprio (assets/calendario.js), com dados de `scripts/fetch_calendar.py`: agenda Forex Factory + IBGE/Copom, resultados via BCB, Myfxbook e FinancialJuice |
 | `analise.html` | Sinais técnicos por par, relatório COT (posição dos grandes), rastreador de forex |
 | `ferramentas.html` | Lote, pip, lucro/prejuízo, margem, risco/retorno, crescimento da banca, recuperação de perdas, pivôs, Fibonacci, conversor |
 | `glossario.html` | 48 termos explicados |
