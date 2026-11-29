@@ -28,7 +28,7 @@
   let mine = st("tgnTvMine");
   if (!Array.isArray(mine)) mine = [];
   mine = mine.filter(x => x && ID_RE.test(x.id)).map(x => ({ id: x.id, n: String(x.n || "Canal").slice(0, 60), m: x.m === "last" ? "last" : "live" }));
-  const saveMine = () => st("tgnTvMine", mine);
+  const saveMine = () => { st("tgnTvMine", mine); st("tgnTvGroup", "mine"); };
   const cat = Object.fromEntries(CH.map(c => [c.id, c]));
   // Chave de cada tela: id do canal (catálogo) ou "my:<id>" (Sua TV). Um vídeo escolhido na lista fica em vids[tela].
   function info(key) {
@@ -175,31 +175,35 @@
     $l.innerHTML = '<ul>' + list.map(c =>
       '<li><button data-id="' + c.id + '"' + (c.id === cur ? ' aria-current="true"' : "") + '><span class="tv-flag">' + (c.g === "br" ? "BR" : "INT") + '</span><span><strong>' + esc(c.n) + '</strong><em>' + esc(c.d) + '</em></span></button></li>').join("") + '</ul>';
   }
+  let savedMsg = "";
   function renderMine() {
     const cur = slots[active];
     const opts = CH.filter(c => !mine.some(x => x.id === c.id)).map(c => '<option value="' + c.id + '">' + esc(c.n) + '</option>').join("");
-    $l.innerHTML =
+    const form =
+      '<form class="mine-add" id="mine-add"><strong>Adicionar canal à Sua TV</strong>' +
+      (opts ? '<label>Da lista do site<select name="cat"><option value="">Escolha um canal</option>' + opts + '</select></label>' : "") +
+      '<label>Ou cole o link do canal no YouTube<input name="link" placeholder="youtube.com/@nomedocanal ou @nomedocanal" autocomplete="off"></label>' +
+      '<label>Nome para mostrar (opcional)<input name="nome" maxlength="60" autocomplete="off"></label>' +
+      '<div class="seg" role="group" aria-label="O que tocar"><button type="button" data-addmode="live" aria-pressed="true">Ao vivo</button><button type="button" data-addmode="last" aria-pressed="false">Último vídeo</button></div>' +
+      '<button class="btn mine-save" type="submit">Salvar na Sua TV</button><p class="mine-msg' + (savedMsg ? " ok" : "") + '" id="mine-msg" role="status">' + esc(savedMsg) + '</p>' +
+      '<p class="mine-help">Vale o link do canal (youtube.com/@nome ou youtube.com/channel/UC...), só o @nome ou o ID do canal. Seus canais ficam salvos neste navegador e continuam aqui quando você voltar.</p></form>';
+    savedMsg = "";
+    $l.innerHTML = form +
+      '<div class="mine-title">Seus canais <span>' + mine.length + '</span></div>' +
       (mine.length ? '<ul>' + mine.map(x =>
         '<li class="mine-row"><button data-my="' + x.id + '"' + ("my:" + x.id === cur ? ' aria-current="true"' : "") + '><span class="tv-flag">TV</span><span><strong>' + esc(x.n) + '</strong><em>Toque para assistir e ver os vídeos</em></span></button>' +
         '<div class="mine-ctl"><div class="seg" role="group" aria-label="O que tocar">' +
         '<button data-mode="live" data-id="' + x.id + '" aria-pressed="' + (x.m === "live") + '">Ao vivo</button>' +
         '<button data-mode="last" data-id="' + x.id + '" aria-pressed="' + (x.m === "last") + '">Último vídeo</button></div>' +
         '<button class="mine-x" data-del="' + x.id + '" aria-label="Tirar ' + esc(x.n) + ' da Sua TV">✕</button></div></li>').join("") + '</ul>'
-        : '<p class="mine-empty">Monte a sua TV com os canais que você mais assiste. Para cada um, escolha se quer a transmissão ao vivo ou o último vídeo publicado.</p>') +
-      '<form class="mine-add" id="mine-add"><strong>Adicionar canal</strong>' +
-      (opts ? '<label>Da lista do site<select name="cat"><option value="">Escolha um canal</option>' + opts + '</select></label>' : "") +
-      '<label>Ou cole o link do canal no YouTube<input name="link" placeholder="youtube.com/@nomedocanal ou @nomedocanal" autocomplete="off"></label>' +
-      '<label>Nome para mostrar (opcional)<input name="nome" maxlength="60" autocomplete="off"></label>' +
-      '<div class="seg" role="group" aria-label="O que tocar"><button type="button" data-addmode="live" aria-pressed="true">Ao vivo</button><button type="button" data-addmode="last" aria-pressed="false">Último vídeo</button></div>' +
-      '<button class="btn mine-save" type="submit">Salvar na Sua TV</button><p class="mine-msg" id="mine-msg" role="status"></p>' +
-      '<p class="mine-help">Vale o link do canal (youtube.com/@nome ou youtube.com/channel/UC...), só o @nome ou o ID do canal. Seus canais ficam salvos neste navegador.</p></form>';
+        : '<p class="mine-empty">Nenhum canal ainda. Adicione acima os canais que você mais assiste e escolha, para cada um, a transmissão ao vivo ou o último vídeo publicado.</p>');
   }
   function renderVideos() {
     const x = mine.find(y => y.id === view);
     if (!x) { view = null; return renderMine(); }
     const list = VIDEOS[x.id] || [];
     const cur = vids[active] && slots[active] === "my:" + x.id ? vids[active].v : "";
-    $l.innerHTML = '<div class="vid-head"><button class="vid-back" data-back="1">‹ Seus canais</button><strong>' + esc(x.n) + '</strong>' +
+    $l.innerHTML = '<div class="vid-head"><button class="vid-back" data-back="1">‹ Seus canais e adicionar</button><strong>' + esc(x.n) + '</strong>' +
       '<button class="chip vid-live" data-my="' + x.id + '">' + (x.m === "last" ? "Último vídeo" : "Ao vivo") + '</button></div>' +
       (list.length ? '<ul class="vid-list">' + list.map(v =>
         '<li><button data-v="' + esc(v.v) + '" data-t="' + esc(v.t) + '"' + (v.v === cur ? ' aria-current="true"' : "") + '>' +
@@ -278,7 +282,9 @@
     if (mine.some(x => x.id === id)) { msg.textContent = "Esse canal já está na Sua TV."; return; }
     const m = f.querySelector('[data-addmode][aria-pressed="true"]').dataset.addmode;
     mine.push({ id, n: (f.nome.value.trim() || (cat[id] && cat[id].n) || (handle ? "@" + handle : "Meu canal")).slice(0, 60), m }); saveMine();
-    view = id; playKey("my:" + id);
+    const nm = mine[mine.length - 1].n;
+    view = null; savedMsg = "✓ " + nm + " foi salvo na Sua TV. Pode adicionar outro.";
+    playKey("my:" + id);
     TGN.toast && TGN.toast("Canal salvo na Sua TV");
   });
   $s.addEventListener("click", e => {

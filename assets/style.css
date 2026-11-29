@@ -427,3 +427,6 @@ nav.main { min-width: 0; overflow-x: auto; scrollbar-width: none; }
 :root[data-theme="dark"] .tv-list .mine-add .mine-save { color: #06231b; }
 .tv-list .mine-add .mine-save:disabled { opacity: .6; cursor: wait; }
 .mine-msg.wait { color: var(--ink-2); }
+.mine-add { border-top: 0; border-bottom: 1px solid var(--rule); }
+.mine-msg.ok { color: var(--up); font-weight: 650; }
+.mine-title { display: flex; justify-content: space-between; padding: 10px 12px 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
