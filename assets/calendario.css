@@ -94,3 +94,9 @@ body.has-cal-next { padding-bottom: 56px; }
   .cal-boxes b { font-size: 16px; }
 }
 .cal-title .mini { display: none; font-size: 11.5px; color: var(--ink-2); font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+/* Aba "Ao vivo" com o widget oficial do Investing.com (só tem tema claro) */
+.cal-tabs { margin-top: 2px; }
+.cal-live { background: #fff; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.cal-live iframe { display: block; width: 100%; height: min(1100px, 80vh); min-height: 560px; border: 0; }
+.cal-credit a { color: var(--cedula); font-weight: 600; }

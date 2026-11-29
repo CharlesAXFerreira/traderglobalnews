@@ -1,0 +1,34 @@
+name: Atualizar calendário
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"    # a cada 5 minutos (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-calendario
+  cancel-in-progress: false
+
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Montar calendário econômico
+        run: python3 scripts/fetch_calendar.py
+      - name: Salvar se mudou
+        run: |
+          git config user.name "tgn-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/calendar.js data/calendar.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza calendário econômico"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done
+          exit 1

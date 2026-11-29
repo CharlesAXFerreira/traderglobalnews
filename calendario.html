@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261129b">
-  <link rel="stylesheet" href="assets/calendario.css?v=20261129c">
+  <link rel="stylesheet" href="assets/calendario.css?v=20261129d">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -22,16 +22,27 @@
     <div><h1 class="hl">Calendário econômico</h1>
     <p>Indicadores e decisões que mexem com as moedas: importância, projeção, valor anterior, resultado divulgado e contagem regressiva. Toque num evento para entender o indicador e ver as divulgações anteriores.</p></div>
   </div>
-  <div class="cal-filters">
-    <div class="cal-row-f" id="f-imp" aria-label="Importância"></div>
-    <div class="cal-row-f" id="f-cur" aria-label="Moedas"></div>
-    <div class="cal-upd" id="cal-upd"></div>
+  <div class="tabs cal-tabs" role="tablist">
+    <button role="tab" data-tab="nosso" aria-selected="true">Nosso calendário</button>
+    <button role="tab" data-tab="aovivo" aria-selected="false">Ao vivo · Investing.com</button>
   </div>
-  <div class="cal-list" id="cal-list"><p class="cal-empty">Carregando o calendário…</p></div>
+  <section id="tab-nosso">
+    <div class="cal-filters">
+      <div class="cal-row-f" id="f-imp" aria-label="Importância"></div>
+      <div class="cal-row-f" id="f-cur" aria-label="Moedas"></div>
+      <div class="cal-upd" id="cal-upd"></div>
+    </div>
+    <div class="cal-list" id="cal-list"><p class="cal-empty">Carregando o calendário…</p></div>
+  </section>
+  <section id="tab-aovivo" hidden>
+    <p class="small muted">Resultados no segundo da divulgação, direto do Investing.com. Use os filtros e o fuso dentro do quadro.</p>
+    <div class="cal-live" id="cal-live"></div>
+    <p class="small muted cal-credit">Calendário Econômico ao vivo fornecido por <a href="https://br.investing.com/" target="_blank" rel="noopener nofollow">Investing.com Brasil</a>.</p>
+  </section>
 </div></main>
 <div class="cal-next" id="cal-next" hidden></div>
 <dialog class="cal-modal" id="cal-modal" aria-label="Detalhes do indicador"></dialog>
 <script src="assets/common.js?v=20261129c"></script>
-<script src="assets/calendario.js?v=20261129c"></script>
+<script src="assets/calendario.js?v=20261129d"></script>
 </body>
 </html>
