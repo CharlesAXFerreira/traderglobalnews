@@ -138,7 +138,7 @@ def fetch_ff():
     return out
 
 
-def sgs(code, n=40):
+def sgs(code, n=20):  # o BCB recusa "ultimos" acima de 20
     rows = json.loads(get(SGS_URL.format(code=code, n=n)))
     out = []
     for r in rows:
