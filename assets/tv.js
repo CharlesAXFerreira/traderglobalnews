@@ -188,11 +188,11 @@
         : '<p class="mine-empty">Monte a sua TV com os canais que você mais assiste. Para cada um, escolha se quer a transmissão ao vivo ou o último vídeo publicado.</p>') +
       '<form class="mine-add" id="mine-add"><strong>Adicionar canal</strong>' +
       (opts ? '<label>Da lista do site<select name="cat"><option value="">Escolha um canal</option>' + opts + '</select></label>' : "") +
-      '<label>Ou cole o link ou o ID do canal no YouTube<input name="link" placeholder="youtube.com/channel/UC..." autocomplete="off"></label>' +
+      '<label>Ou cole o link do canal no YouTube<input name="link" placeholder="youtube.com/@nomedocanal ou @nomedocanal" autocomplete="off"></label>' +
       '<label>Nome para mostrar (opcional)<input name="nome" maxlength="60" autocomplete="off"></label>' +
       '<div class="seg" role="group" aria-label="O que tocar"><button type="button" data-addmode="live" aria-pressed="true">Ao vivo</button><button type="button" data-addmode="last" aria-pressed="false">Último vídeo</button></div>' +
-      '<button class="btn" type="submit">Adicionar à Sua TV</button><p class="mine-msg" id="mine-msg" role="status"></p>' +
-      '<p class="mine-help">Link com @nome não funciona aqui. No YouTube, abra o canal, toque em "mais" na descrição, depois em "Compartilhar canal" e "Copiar ID do canal", e cole aqui.</p></form>';
+      '<button class="btn mine-save" type="submit">Salvar na Sua TV</button><p class="mine-msg" id="mine-msg" role="status"></p>' +
+      '<p class="mine-help">Vale o link do canal (youtube.com/@nome ou youtube.com/channel/UC...), só o @nome ou o ID do canal. Seus canais ficam salvos neste navegador.</p></form>';
   }
   function renderVideos() {
     const x = mine.find(y => y.id === view);
@@ -205,13 +205,33 @@
         '<li><button data-v="' + esc(v.v) + '" data-t="' + esc(v.t) + '"' + (v.v === cur ? ' aria-current="true"' : "") + '>' +
         '<img src="https://i.ytimg.com/vi/' + esc(v.v) + '/mqdefault.jpg" alt="" loading="lazy" width="120" height="68">' +
         '<span><strong>' + esc(v.t) + '</strong><em>' + esc(TGN.ago(v.d)) + '</em></span></button></li>').join("") + '</ul>'
-        : '<p class="mine-empty">A lista de vídeos deste canal ainda não foi carregada. O robô do site busca os vídeos novos a cada 15 minutos. Enquanto isso, use a lista do próprio player ou "Abrir no YouTube".</p>');
+        : '<p class="mine-empty">A lista de vídeos deste canal ainda não está no site. O player já toca o canal: use o botão de lista dentro do player para escolher outros vídeos, ou "Abrir no YouTube". Para ter a lista aqui, peça para incluir o canal no robô do site.</p>');
   }
 
+  /* Aceita ID (UC...), link com /channel/UC..., link com @nome ou só @nome. */
   function parseChannel(s) {
     s = (s || "").trim();
     const m = s.match(/(UC[\w-]{22})/);
-    return m && ID_RE.test(m[1]) ? m[1] : null;
+    if (m && ID_RE.test(m[1])) return { id: m[1] };
+    const h = s.match(/@([\w.\-]{3,40})/) || s.match(/^([\w.\-]{3,40})$/);
+    return h ? { h: h[1].toLowerCase() } : null;
+  }
+  /* @nome -> ID: primeiro a lista do site, depois a API pública do Invidious (aceita chamadas do navegador). */
+  const INV = ["https://inv.nadeko.net", "https://yewtu.be", "https://invidious.nerdvpn.de", "https://inv.tux.pizza"];
+  async function resolveHandle(h) {
+    const known = (window.TGN_TVVIDEOS && window.TGN_TVVIDEOS.handles) || {};
+    if (known[h]) return known[h];
+    for (const b of INV) {
+      try {
+        const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000);
+        const r = await fetch(b + "/api/v1/resolveurl?url=" + encodeURIComponent("https://www.youtube.com/@" + h), { signal: c.signal });
+        clearTimeout(t);
+        if (!r.ok) continue;
+        const j = await r.json(); const id = j.ucid || j.browseId;
+        if (ID_RE.test(id || "")) return id;
+      } catch (e) {}
+    }
+    return null;
   }
   function playKey(key, v) {
     slots[active] = key; vids[active] = v || null; save(); replaceActive(); renderList();
@@ -239,15 +259,27 @@
     if ((b = t.closest("button[data-my]"))) { view = b.dataset.my; playKey("my:" + view); return; }
     if ((b = t.closest("button[data-id]"))) { playKey(b.dataset.id); }
   });
-  $l.addEventListener("submit", e => {
+  $l.addEventListener("submit", async e => {
     e.preventDefault();
-    const f = e.target, msg = document.getElementById("mine-msg");
-    const id = (f.cat && f.cat.value) || parseChannel(f.link.value);
-    if (!id) { msg.textContent = f.link.value.trim() ? "Não achei o ID do canal nesse link. Ele começa com UC e tem 24 letras e números." : "Escolha um canal da lista ou cole o link do canal."; return; }
+    const f = e.target, msg = document.getElementById("mine-msg"), btn = f.querySelector('button[type="submit"]');
+    msg.className = "mine-msg";
+    let id = f.cat && f.cat.value, handle = "";
+    if (!id) {
+      const p = parseChannel(f.link.value);
+      if (!p) { msg.textContent = f.link.value.trim() ? "Não reconheci esse link. Use o link do canal (com @nome ou /channel/UC...) ou só o @nome." : "Escolha um canal da lista ou cole o link do canal."; return; }
+      if (p.id) id = p.id;
+      else {
+        handle = p.h; btn.disabled = true; msg.className = "mine-msg wait"; msg.textContent = "Procurando @" + handle + " no YouTube…";
+        id = await resolveHandle(handle);
+        btn.disabled = false;
+        if (!id) { msg.className = "mine-msg"; msg.textContent = "Não consegui achar @" + handle + " agora. Confira o nome ou tente de novo em alguns minutos. Se preferir, cole o ID do canal (começa com UC)."; return; }
+      }
+    }
     if (mine.some(x => x.id === id)) { msg.textContent = "Esse canal já está na Sua TV."; return; }
     const m = f.querySelector('[data-addmode][aria-pressed="true"]').dataset.addmode;
-    mine.push({ id, n: (f.nome.value.trim() || (cat[id] && cat[id].n) || "Meu canal").slice(0, 60), m }); saveMine();
+    mine.push({ id, n: (f.nome.value.trim() || (cat[id] && cat[id].n) || (handle ? "@" + handle : "Meu canal")).slice(0, 60), m }); saveMine();
     view = id; playKey("my:" + id);
+    TGN.toast && TGN.toast("Canal salvo na Sua TV");
   });
   $s.addEventListener("click", e => {
     const b = e.target.closest(".tv-pick"); if (!b) return;

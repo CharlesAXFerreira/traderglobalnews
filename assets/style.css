@@ -423,3 +423,7 @@ nav.main { min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .vid-list strong { font-size: 13.5px !important; line-height: 1.3; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .vid-head { flex-wrap: wrap; }
 .vid-head strong { order: 3; flex-basis: 100%; }
+.tv-list .mine-add .mine-save { display: block; width: 100%; margin-top: 4px; padding: 10px; background: var(--cedula); color: #fff; border-radius: 6px; font-weight: 700; text-align: center; }
+:root[data-theme="dark"] .tv-list .mine-add .mine-save { color: #06231b; }
+.tv-list .mine-add .mine-save:disabled { opacity: .6; cursor: wait; }
+.mine-msg.wait { color: var(--ink-2); }

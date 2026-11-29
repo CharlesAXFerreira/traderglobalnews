@@ -20,9 +20,12 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 PER_CHANNEL = 15
 
 
+EXTRA = json.loads((ROOT / "scripts" / "tv_extra.json").read_text(encoding="utf-8")).get("handles", {})
+
+
 def channels():
     js = (ROOT / "assets" / "tv.js").read_text(encoding="utf-8")
-    return list(dict.fromkeys(re.findall(r'id: "(UC[\w-]{22})"', js)))
+    return list(dict.fromkeys(re.findall(r'id: "(UC[\w-]{22})"', js) + list(EXTRA.values())))
 
 
 def old():
@@ -58,10 +61,10 @@ def main():
     if ok == 0:
         print("nenhum canal respondeu; mantendo arquivo antigo")
         return
-    if data == prev:
+    if data == prev and "handles" in (OUT.read_text(encoding="utf-8") if OUT.exists() else ""):
         print("sem vídeos novos")
         return
-    OUT.write_text("window.TGN_TVVIDEOS = " + json.dumps({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ch": data}, ensure_ascii=False) + ";\n", encoding="utf-8")
+    OUT.write_text("window.TGN_TVVIDEOS = " + json.dumps({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "handles": {k.lower(): v for k, v in EXTRA.items()}, "ch": data}, ensure_ascii=False) + ";\n", encoding="utf-8")
     print(f"{ok}/{len(ids)} canais com vídeos")
 
 
