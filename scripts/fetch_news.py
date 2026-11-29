@@ -25,6 +25,9 @@ FEEDS = json.loads((ROOT / "scripts" / "feeds.json").read_text(encoding="utf-8")
 MAX_PER_FEED = 15
 MAX_TOTAL = 300
 SUMMARY_CHARS = 220
+MAX_BREAKING = 80
+# Manchete com cara de urgente em qualquer fonte também entra no Breaking news.
+BREAK_RE = re.compile(r"^(breaking|urgente|alerta|flash|exclusivo)\b|^(🔴|\*\*)", re.I)
 UA = "Mozilla/5.0 (compatible; TraderGlobalNewsBot/1.0; +https://www.traderglobalnews.com.br)"
 
 NS = {
@@ -87,7 +90,7 @@ def fetch(feed):
     if not items:
         items = root.findall(".//atom:entry", NS)
         atom = True
-    for it in items[:MAX_PER_FEED]:
+    for it in items[:feed.get("max", MAX_PER_FEED)]:
         if atom:
             title = it.findtext("atom:title", "", NS)
             link_el = it.find("atom:link", NS)
@@ -102,6 +105,8 @@ def fetch(feed):
             summary = it.findtext("description", "")
             image = find_image(it)
         title = clean(title)
+        if feed.get("strip"):
+            title = re.sub(feed["strip"], "", title).strip()
         source = feed["name"]
         # Google Notícias põe " - Fonte" no fim do título; usamos como fonte real.
         if feed.get("google") and " - " in title:
@@ -120,6 +125,7 @@ def fetch(feed):
             "lang": feed.get("lang", "pt"),
             "summary": clean(summary, SUMMARY_CHARS),
             "image": image,
+            "breaking": bool(feed.get("breaking") or BREAK_RE.search(title)),
         })
     return out
 
@@ -144,6 +150,7 @@ def main():
         seen.add(key)
         unique.append(it)
     unique.sort(key=lambda x: x["date"] or "", reverse=True)
+    breaking = [it for it in unique if it.get("breaking")][:MAX_BREAKING]
     unique = unique[:MAX_TOTAL]
 
     data = {
@@ -156,6 +163,11 @@ def main():
     js = json.dumps(data, ensure_ascii=False)
     (out_dir / "news.json").write_text(js, encoding="utf-8")
     (out_dir / "news.js").write_text("window.TGN_NEWS = " + js + ";\n", encoding="utf-8")
+    # Arquivo pequeno só com o Breaking news, carregado em todas as páginas.
+    keep = ("title", "link", "date", "source", "lang")
+    bjs = json.dumps({"updated": data["updated"], "items": [{k: it[k] for k in keep} for it in breaking]}, ensure_ascii=False)
+    (out_dir / "breaking.js").write_text("window.TGN_BREAKING = " + bjs + ";\n", encoding="utf-8")
+    print(f"{len(breaking)} no Breaking news.")
     ok = sum(1 for s in status if s["ok"])
     print(f"\n{len(unique)} notícias de {ok}/{len(status)} feeds.")
     if ok == 0:

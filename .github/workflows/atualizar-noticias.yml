@@ -2,7 +2,7 @@ name: Atualizar notícias
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # a cada 30 minutos (grátis em repositório público)
+    - cron: "*/15 * * * *"   # a cada 15 minutos (grátis em repositório público)
   workflow_dispatch: {}       # botão "Run workflow" para rodar na hora
 
 permissions:

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261128p">
+  <link rel="stylesheet" href="assets/style.css?v=20261129a">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -32,15 +32,15 @@
       <button class="btn-more" id="more" type="button" hidden>Carregar mais notícias</button>
     </section>
     <aside class="rail-col">
-      <section class="block"><h2 class="block-title hl live-title">Breaking news ao vivo</h2><div class="tv fj" id="fj-news"></div>
-        <p class="small muted">Manchetes urgentes em inglês, em tempo real, do FinancialJuice.</p></section>
+      <section class="block"><h2 class="block-title hl live-title">Breaking news ao vivo</h2><div class="panel" id="brk"></div>
+        <p class="small muted">Manchetes urgentes de FinancialJuice, InvestingLive e das outras fontes do site. Atualiza sozinho a cada poucos minutos.</p></section>
       <section class="block"><h2 class="block-title hl">Manchetes do mercado</h2><div class="tv" id="tv-news" style="height:560px"></div></section>
     </aside>
   </div>
 </div></main>
 <script src="data/news.js"></script>
-<script src="assets/common.js?v=20261128p"></script>
-<script src="assets/news.js?v=20261128p"></script>
-<script>TGN.fj("fj-news", 640);TGN.tv("tv-news","timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%"});</script>
+<script src="assets/common.js?v=20261129a"></script>
+<script src="assets/news.js?v=20261129a"></script>
+<script>TGN.breaking.render("brk", 40);TGN.tv("tv-news","timeline",{feedMode:"market",market:"forex",displayMode:"regular",width:"100%",height:"100%"});</script>
 </body>
 </html>

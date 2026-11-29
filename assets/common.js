@@ -281,7 +281,8 @@
     <div class="rail-status" id="rail-status"></div>
     <div class="rail-track" id="rail-track"></div>
   </div></div>
-  <div class="ticker" id="ticker"></div>`;
+  <div class="ticker" id="ticker"></div>
+  <div class="brk-bar" id="brk-bar" hidden></div>`;
 
   const bottom = [["index.html", "Início", icon.home], ["painel.html", "Painel", icon.cal], ["noticias.html", "Notícias", icon.news], ["cotacoes.html", "Cotações", icon.chart]];
   const bottomNav = `
@@ -301,7 +302,7 @@
     <div><h4>Seções</h4><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
     <div><h4>Fontes</h4>
       <p>As notícias pertencem aos veículos citados. Mostramos título, resumo curto e link para a matéria original.</p>
-      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Faixa de cotações: AwesomeAPI. Câmbio das calculadoras: Frankfurter (BCE). Breaking news: <a href=\"https://www.financialjuice.com\" target=\"_blank\" rel=\"noopener\">FinancialJuice</a>.</p>
+      <p>Cotações, gráficos e calendário: <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Indicadores do Brasil: Banco Central (SGS). Posição dos grandes: CFTC (EUA). Faixa de cotações: AwesomeAPI. Câmbio das calculadoras: Frankfurter (BCE). Breaking news: manchetes de <a href=\"https://www.financialjuice.com\" target=\"_blank\" rel=\"noopener\">FinancialJuice</a>, InvestingLive e dos feeds do site, com link para a fonte.</p>
     </div>
   </div></footer>`;
 
@@ -309,6 +310,53 @@
   if (main && !main.id) main.id = "conteudo";
   document.body.insertAdjacentHTML("afterbegin", header);
   document.body.insertAdjacentHTML("beforeend", footer + bottomNav);
+
+  /* Breaking news do próprio site: data/breaking.js é gerado pelo robô (FinancialJuice, InvestingLive
+     e manchetes marcadas como urgentes em qualquer fonte). A página relê o arquivo a cada 2 minutos. */
+  const BRK = { items: [], listeners: [], seen: null };
+  TGN.breaking = BRK;
+  const isNew = (it) => it.date && Date.now() - new Date(it.date) < 20 * 60e3;
+  BRK.row = (it) => `<li${isNew(it) ? ' class="new"' : ""}><time datetime="${TGN.esc(it.date || "")}">${TGN.hhmm(it.date)}</time><div>` +
+    `<a href="${TGN.safeUrl(it.link)}" target="_blank" rel="noopener">${TGN.esc(it.title)}</a>` +
+    `<span class="brk-meta">${isNew(it) ? '<b class="brk-new">NOVO</b> ' : ""}${TGN.esc(it.source)}${it.lang === "en" ? " · EN" : ""} · ${TGN.ago(it.date)}</span></div></li>`;
+  BRK.render = function (id, n) {
+    const draw = () => {
+      const el = document.getElementById(id); if (!el) return;
+      el.innerHTML = BRK.items.length ? `<ul class="brk-list">${BRK.items.slice(0, n || 25).map(BRK.row).join("")}</ul>` : '<p class="empty">Sem manchetes urgentes agora.</p>';
+    };
+    BRK.listeners.push(draw); draw();
+  };
+  let brkTimer = null;
+  function brkBar() {
+    const bar = document.getElementById("brk-bar"); if (!bar) return;
+    const fresh = BRK.items.filter((it) => it.date && Date.now() - new Date(it.date) < 6 * 3600e3).slice(0, 6);
+    if (!fresh.length) { bar.hidden = true; return; }
+    bar.hidden = false;
+    let i = 0;
+    const show = () => {
+      const it = fresh[i % fresh.length]; i++;
+      bar.innerHTML = `<div class="wrap"><b>Breaking</b><span class="brk-time">${TGN.hhmm(it.date)}</span><a href="${TGN.safeUrl(it.link)}" target="_blank" rel="noopener">${TGN.esc(it.title)}</a><a class="brk-all" href="noticias.html?cat=breaking">Ver todas</a></div>`;
+    };
+    clearInterval(brkTimer); show(); brkTimer = setInterval(show, 7000);
+  }
+  function brkLoad(first) {
+    const s = document.createElement("script");
+    s.src = "data/breaking.js?t=" + Math.floor(Date.now() / 120000);
+    s.onload = () => {
+      const d = window.TGN_BREAKING || { items: [] };
+      const top = d.items[0] && d.items[0].link;
+      if (first || top !== BRK.seen) {
+        BRK.items = d.items || []; BRK.seen = top; BRK.updated = d.updated;
+        brkBar(); BRK.listeners.forEach((f) => f());
+        if (!first) document.dispatchEvent(new CustomEvent("tgn:breaking"));
+      }
+      s.remove();
+    };
+    s.onerror = () => s.remove();
+    document.head.appendChild(s);
+  }
+  brkLoad(true);
+  setInterval(() => brkLoad(false), 120000);
   document.querySelectorAll(".theme").forEach((b) => b.addEventListener("click", () => setTheme(TGN.theme() === "dark" ? "light" : "dark")));
   const mb = document.getElementById("more-btn");
   mb.addEventListener("click", () => { const s = document.getElementById("more-sheet"); const o = s.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });

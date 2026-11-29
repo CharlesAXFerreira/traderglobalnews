@@ -1,5 +1,14 @@
 [
  {
+  "name": "FinancialJuice",
+  "category": "forex",
+  "lang": "en",
+  "breaking": true,
+  "max": 50,
+  "strip": "^FinancialJuice:\\s*",
+  "url": "https://www.financialjuice.com/feed.ashx?xy=rss"
+ },
+ {
   "name": "Google Notícias: Forex e câmbio",
   "category": "forex",
   "lang": "pt",
@@ -24,7 +33,8 @@
   "name": "InvestingLive (ex-ForexLive)",
   "category": "forex",
   "lang": "en",
-  "url": "https://investinglive.com/feed/news"
+  "url": "https://investinglive.com/feed/news",
+  "breaking": true
  },
  {
   "name": "Investing.com Brasil",

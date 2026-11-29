@@ -8,11 +8,11 @@
   /* Faixa "Agora": notícia mais recente de bancos centrais ou geopolítica na última hora, senão a mais recente. */
   const hour = Date.now() - 90 * 60e3;
   const hot = news.find((i) => ["bancos", "geopolitica", "forex"].includes(i.category) && i.date && new Date(i.date) > hour) || news[0];
-  if (hot) document.getElementById("now-bar").innerHTML = `<div class="wrap"><b>Agora</b><a href="${TGN.safeUrl(hot.link)}" target="_blank" rel="noopener">${esc(hot.title)}</a><span class="muted small" style="flex:none">${esc(hot.source)}, ${TGN.ago(hot.date)}</span></div>`;
+  if (hot && document.getElementById("now-bar")) document.getElementById("now-bar").innerHTML = `<div class="wrap"><b>Agora</b><a href="${TGN.safeUrl(hot.link)}" target="_blank" rel="noopener">${esc(hot.title)}</a><span class="muted small" style="flex:none">${esc(hot.source)}, ${TGN.ago(hot.date)}</span></div>`;
 
   /* Manchete e destaques: prioriza notícias em português com imagem. */
   const used = new Set();
-  const pick = (fn) => { const x = news.find((i) => !used.has(i) && fn(i)); if (x) used.add(x); return x; };
+  const pick = (fn) => { const x = news.find((i) => !used.has(i) && i.source !== "FinancialJuice" && fn(i)); if (x) used.add(x); return x; };
   const lead = pick((i) => i.image && i.lang === "pt") || pick((i) => i.image) || pick(() => true);
   const side = [pick((i) => i.category === "forex"), pick((i) => i.category === "bancos"), pick((i) => i.category === "geopolitica"), pick((i) => i.category === "mercados")].filter(Boolean);
   document.getElementById("lead").innerHTML = lead
@@ -25,7 +25,7 @@
 
   /* Editorias */
   document.getElementById("sections").innerHTML = Object.entries(TGN.CATS).map(([k, v]) => {
-    const list = news.filter((i) => i.category === k && !used.has(i)).slice(0, 5);
+    const list = news.filter((i) => i.category === k && !used.has(i) && i.source !== "FinancialJuice").slice(0, 5);
     return `<section class="block"><h2 class="section-title hl">${v}<a class="more-link" href="noticias.html?cat=${k}">Ver tudo</a></h2>
       <div class="sec-list">${list.map((i) => item(i, "list")).join("") || '<p class="muted">Sem notícias agora.</p>'}</div></section>`;
   }).join("");

@@ -8,14 +8,14 @@
     cat: location.hash === "#salvas" ? "salvas" : qs.get("cat") || "all",
     q: qs.get("q") || "", topic: qs.get("assunto") || "", ptOnly: false, shown: 25,
   };
-  const CHIPS = Object.assign({ all: "Todas" }, TGN.CATS, { salvas: "Salvas" });
+  const CHIPS = Object.assign({ all: "Todas", breaking: "Breaking" }, TGN.CATS, { salvas: "Salvas" });
 
   function list() {
     if (state.cat === "salvas") return TGN.saved.all();
     const q = state.q.trim().toLowerCase();
     const re = state.topic && TGN.topicRegex(state.topic);
     return data.items.filter((it) =>
-      (state.cat === "all" || it.category === state.cat) &&
+      (state.cat === "all" || (state.cat === "breaking" ? it.breaking : it.category === state.cat)) &&
       (!state.ptOnly || it.lang === "pt") &&
       (!re || re.test(it.title + " " + (it.summary || ""))) &&
       (!q || (it.title + " " + (it.summary || "") + " " + it.source).toLowerCase().includes(q)));
