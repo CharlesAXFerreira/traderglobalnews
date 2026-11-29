@@ -255,9 +255,33 @@ FJ_RE = re.compile(
     r"(?:,\s*Previous:?\s*(?P<p>[^)]*))?\)", re.I)
 
 
+FJ_URL = "https://www.financialjuice.com/feed.ashx?xy=rss"
+
+
 def fetch_fj_actuals():
-    """Manchetes de dados da FinancialJuice já salvas pelo robô de notícias."""
+    """Manchetes de dados da FinancialJuice: o RSS ao vivo e o que o robô de notícias já salvou."""
     out = []
+
+    def take(title, date):
+        m = FJ_RE.match(title or "")
+        if not m or not date:
+            return
+        cur, name = split_country(m.group("name"))
+        if cur:
+            out.append({"t": date.astimezone(timezone.utc), "cur": cur, "name": name,
+                        "a": m.group("a").strip(), "f": (m.group("f") or "").strip(), "p": (m.group("p") or "").strip()})
+
+    try:
+        root = ET.fromstring(get(FJ_URL, "application/rss+xml"))
+        for it in root.iter("item"):
+            try:
+                d = parsedate_to_datetime(it.findtext("pubDate"))
+            except Exception:
+                continue
+            title = re.sub(r"^FinancialJuice:\s*", "", html.unescape(it.findtext("title") or "").strip())
+            take(title, d)
+    except Exception as e:
+        print(f"ERRO FinancialJuice RSS: {e}", file=sys.stderr)
     for fn, var in (("breaking.js", "TGN_BREAKING"), ("news.json", None)):
         path = OUT / fn
         if not path.exists():
@@ -270,14 +294,8 @@ def fetch_fj_actuals():
         except Exception:
             continue
         for it in items:
-            m = FJ_RE.match(it.get("title") or "")
-            if not m or not it.get("date"):
-                continue
-            cur, name = split_country(m.group("name"))
-            if not cur:
-                continue
-            out.append({"t": datetime.fromisoformat(it["date"]).astimezone(timezone.utc), "cur": cur, "name": name,
-                        "a": m.group("a").strip(), "f": (m.group("f") or "").strip(), "p": (m.group("p") or "").strip()})
+            if it.get("date"):
+                take(re.sub(r"^FinancialJuice:\s*", "", it.get("title") or ""), datetime.fromisoformat(it["date"]))
     return out
 
 
@@ -289,6 +307,7 @@ def main():
             old = json.loads(STORE.read_text(encoding="utf-8"))
         except Exception:
             old = {}
+    snap = json.dumps({"events": old.get("events"), "hist": old.get("hist")}, sort_keys=True, ensure_ascii=False)
     events = {e["id"]: e for e in old.get("events", [])}
     before = dict(events)
     hist = old.get("hist", {})
@@ -379,6 +398,10 @@ def main():
     old_cut = iso(NOW - timedelta(days=400))[:10]
     hist = {k: v for k, v in hist.items() if v and (k in used or v[-1]["d"] >= old_cut)}
 
+    # Só grava quando algo mudou: cada gravação vira um commit e uma nova publicação do site.
+    if snap == json.dumps({"events": evs, "hist": hist}, sort_keys=True, ensure_ascii=False):
+        print("Calendário sem mudanças;", ", ".join(ok))
+        return
     data = {"updated": iso(NOW), "events": evs, "hist": hist}
     OUT.mkdir(exist_ok=True)
     STORE.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")

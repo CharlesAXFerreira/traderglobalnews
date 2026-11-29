@@ -264,7 +264,7 @@
       </button>`;
     }
     $("#cal-list").innerHTML = html;
-    nextBar(next);
+    nextBar($("#tab-nosso").hidden ? null : next);
   }
 
   function nextBar(e) {
@@ -354,7 +354,7 @@
         <strong>Por que importa</strong><p>${info.p}</p>
         <strong>Como o mercado costuma reagir</strong><p>${info.r}</p></div>
       <h3 class="cal-sec">Divulgações anteriores</h3>${hist}
-      <p class="cal-note">Explicação geral, não é recomendação de investimento. Agenda: Forex Factory e IBGE. Resultados: Banco Central (Brasil), Myfxbook e FinancialJuice.</p>
+      <p class="cal-note">Explicação geral, não é recomendação de investimento. Agenda: Forex Factory e IBGE. Resultados: Banco Central (Brasil), Myfxbook e FinancialJuice. Para ver o resultado no segundo da divulgação, use a aba Ao vivo, do Investing.com.</p>
     </div>`;
     if (!dlg.open) dlg.showModal();
   }
@@ -367,7 +367,7 @@
       return { ...e, i, date: new Date(e.t), title: pt || e.en, ptT: !!(pt && e.en) };
     });
     const up = d.updated ? new Date(d.updated) : null;
-    $("#cal-upd").textContent = up ? `Atualizado às ${hhmm(up)} (${TGN.tzName()}). Horários no fuso escolhido no topo.` : "";
+    $("#cal-upd").textContent = up ? `Dados conferidos a cada 5 minutos, última mudança às ${hhmm(up)}. Horários no fuso escolhido no topo (${TGN.tzName()}).` : "";
   }
   function load(first) {
     const s = document.createElement("script");
@@ -380,7 +380,7 @@
       prepare(d); render();
       if (first) {
         const n = $(".cal-ev.next") || document.getElementById("d-" + dayKey(new Date()));
-        if (n && location.hash !== "#topo") n.scrollIntoView({ block: "center" });
+        if (n && !$("#tab-nosso").hidden) n.scrollIntoView({ block: "center" });
       }
     };
     s.onerror = () => { s.remove(); if (first) fallback(); };
@@ -399,8 +399,24 @@
   });
   $("#cal-modal").addEventListener("click", (ev) => { if (ev.target.id === "cal-modal") ev.target.close(); });
 
+  // Abas: nosso calendário ou o widget oficial ao vivo do Investing.com (carregado só quando aberto)
+  const LIVE_URL = "https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous" +
+    "&features=datepicker,timezone,timeselector,filters&countries=25,32,6,37,72,22,17,10,35,43,26,12,4,5&calType=week&timeZone=12&lang=12";
+  function showTab(name) {
+    document.querySelectorAll(".cal-tabs [data-tab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+    $("#tab-nosso").hidden = name !== "nosso";
+    $("#tab-aovivo").hidden = name !== "aovivo";
+    if (name === "aovivo" && !$("#cal-live iframe")) {
+      $("#cal-live").innerHTML = `<iframe src="${LIVE_URL}" title="Calendário econômico ao vivo do Investing.com" loading="lazy" allowtransparency="true"></iframe>`;
+    }
+    TGN.store.set("tgnCalTab", name);
+    if (name === "nosso") render(); else nextBar(null);
+  }
+  document.querySelectorAll(".cal-tabs [data-tab]").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
   filters();
   load(true);
+  if (location.hash === "#aovivo" || TGN.store.get("tgnCalTab", "nosso") === "aovivo") showTab("aovivo");
   setInterval(tick, 1000);
   setInterval(() => { if (!document.hidden) load(false); }, 120000);
 })();
