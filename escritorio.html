@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261129b">
-  <link rel="stylesheet" href="assets/escritorio.css?v=20261129b3">
+  <link rel="stylesheet" href="assets/escritorio.css?v=20261129e4">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -25,11 +25,29 @@
 
   <section class="of-stage" aria-label="Escritório em 3D">
     <div id="office" class="of-canvas"></div>
-    <p class="of-hint">Arraste para girar, use a roda ou dois dedos para o zoom. Toque numa mesa para ver as telas do trader.</p>
+    <p class="of-hint">Arraste para girar, use a roda ou dois dedos para o zoom. Toque numa mesa para ver as telas do trader. A sala do dono fica no andar de cima.</p>
     <div class="of-pick" id="of-pick" hidden></div>
   </section>
 
-  <div class="dash" id="of-resumo"></div>
+  <div class="of-filtros" role="group" aria-label="Filtros do escritório">
+    <label>Período <select id="of-mes" class="of-select"></select></label>
+    <label>Robô <select id="of-robo" class="of-select"><option value="">Todos</option></select></label>
+    <span class="small muted">Valores em US$. Contas em USC (centavo de dólar) são convertidas: 100 USC = US$ 1.</span>
+  </div>
+
+  <div class="dash of-resumo4" id="of-resumo"></div>
+
+  <section class="of-results">
+    <div class="of-results-head"><h2 class="hl">Totais por mesa</h2><span class="small muted" id="of-tot-per"></span></div>
+    <div class="of-tabela-wrap"><table class="data of-tabela" id="of-totais"></table></div>
+  </section>
+
+  <section class="of-results">
+    <div class="of-results-head"><h2 class="hl">Andamento mês a mês</h2><span class="small muted">Resultado das operações de cada robô em cada mês, em US$ e em % do saldo no início do mês.</span></div>
+    <div id="of-graf-meses"></div>
+    <div class="of-tabela-wrap"><table class="data of-tabela" id="of-meses"></table></div>
+    <p class="small muted" id="of-meses-nota"></p>
+  </section>
 
   <section class="of-results">
     <div class="of-results-head">
@@ -37,15 +55,10 @@
       <div class="filters" role="group" aria-label="Organizar contas">
         <label class="small muted" for="of-ordem">Ordenar por</label>
         <select id="of-ordem" class="of-select">
-          <option value="mes">Ganho no mês</option>
+          <option value="mes">Ganho no período</option>
           <option value="total">Ganho desde o início</option>
           <option value="hoje">Resultado de hoje</option>
           <option value="nome">Nome</option>
-        </select>
-        <select id="of-tipo" class="of-select" aria-label="Tipo de conta">
-          <option value="">Todas as contas</option>
-          <option value="real">Só contas reais</option>
-          <option value="demo">Só contas demo</option>
         </select>
       </div>
     </div>
@@ -77,7 +90,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
-<script src="assets/escritorio3d.js?v=20261129b3"></script>
-<script src="assets/escritorio.js?v=20261129b3"></script>
+<script src="assets/escritorio3d.js?v=20261129e4"></script>
+<script src="assets/escritorio.js?v=20261129e4"></script>
 </body>
 </html>
