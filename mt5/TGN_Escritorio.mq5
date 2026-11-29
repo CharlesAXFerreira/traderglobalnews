@@ -12,7 +12,7 @@
 //+------------------------------------------------------------------+
 #property copyright "TraderGlobalNews"
 #property link      "https://www.traderglobalnews.com.br/escritorio.html"
-#property version   "1.01"
+#property version   "1.02"
 #property description "Envia os resultados da conta para o Escritório virtual do TraderGlobalNews. Só leitura: não opera e não usa senha."
 
 input string InpCodigo    = "";   // Código de conexão (você recebe do TraderGlobalNews)
@@ -23,6 +23,22 @@ string URL_BANCO  = "https://twioekostttbmgxiwcdd.supabase.co";
 string CHAVE_ANON = "sb_publishable_4ebWWemI1oDd5Qu_R5wXqQ_sC-4fEhY";
 
 int    g_falhas = 0;
+
+// resumo por mês (o histórico vem em ordem de data, então o mês novo sempre entra no fim)
+string m_chave[];
+double m_ini[], m_fim[], m_luc[], m_dep[], m_saq[];
+int    m_tr[], m_gan[];
+
+int MesIdx(datetime t, double saldo_antes)
+  {
+   string k = StringSubstr(DataISO(t), 0, 7);
+   int n = ArraySize(m_chave);
+   if(n > 0 && m_chave[n - 1] == k) return n - 1;
+   ArrayResize(m_chave, n + 1); ArrayResize(m_ini, n + 1); ArrayResize(m_fim, n + 1); ArrayResize(m_luc, n + 1);
+   ArrayResize(m_dep, n + 1); ArrayResize(m_saq, n + 1); ArrayResize(m_tr, n + 1); ArrayResize(m_gan, n + 1);
+   m_chave[n] = k; m_ini[n] = saldo_antes; m_fim[n] = saldo_antes; m_luc[n] = 0; m_dep[n] = 0; m_saq[n] = 0; m_tr[n] = 0; m_gan[n] = 0;
+   return n;
+  }
 
 //+------------------------------------------------------------------+
 int OnInit()
@@ -82,9 +98,10 @@ void Enviar()
    datetime semana  = hoje - dias_semana * 86400;
    MqlDateTime mm = md; mm.day = 1; mm.hour = 0; mm.min = 0; mm.sec = 0;
    datetime mes     = StructToTime(mm);
-   datetime corte_curva = hoje - 59 * 86400;
+   datetime corte_curva = hoje - 365 * 86400;
+   ArrayResize(m_chave, 0);
 
-   double lucro_hoje = 0, lucro_semana = 0, lucro_mes = 0, lucro_total = 0, depositos = 0;
+   double lucro_hoje = 0, lucro_semana = 0, lucro_mes = 0, lucro_total = 0, depositos = 0, saques = 0;
    int trades = 0, ganhos = 0;
 
    // curva de saldo diária e drawdown máximo do saldo
@@ -109,18 +126,22 @@ void Enviar()
                           + HistoryDealGetDouble(tk, DEAL_COMMISSION)
                           + HistoryDealGetDouble(tk, DEAL_FEE);
 
+         if(tipo == DEAL_TYPE_CREDIT || tipo == DEAL_TYPE_BONUS)
+           {
+            // crédito e bônus da corretora não são dinheiro do trader: ficam fora do saldo e dos depósitos
+            continue;
+           }
          datetime d = InicioDoDia(t);
          if(tem_dia && d != dia_atual && dia_atual >= corte_curva)
             curva += (StringLen(curva) ? "," : "") + "[\"" + DataISO(dia_atual) + "\"," + Num(saldo_dia) + "]";
 
-         if(tipo == DEAL_TYPE_CREDIT || tipo == DEAL_TYPE_BONUS)
+         int mi = MesIdx(t, saldo_corrido);
+         if(tipo == DEAL_TYPE_BALANCE)
            {
-            // crédito e bônus da corretora não são dinheiro do trader: ficam fora do saldo e dos depósitos
-           }
-         else if(tipo == DEAL_TYPE_BALANCE)
-           {
-            depositos     += HistoryDealGetDouble(tk, DEAL_PROFIT);
-            saldo_corrido += HistoryDealGetDouble(tk, DEAL_PROFIT);
+            double b = HistoryDealGetDouble(tk, DEAL_PROFIT);
+            if(b >= 0) { depositos += b; m_dep[mi] += b; }
+            else       { saques -= b;    m_saq[mi] -= b; }
+            saldo_corrido += b;
             pico = MathMax(pico, saldo_corrido);
            }
          else if(tipo == DEAL_TYPE_BUY || tipo == DEAL_TYPE_SELL)
@@ -128,10 +149,11 @@ void Enviar()
             saldo_corrido += v;
             if(entry == DEAL_ENTRY_OUT || entry == DEAL_ENTRY_INOUT || entry == DEAL_ENTRY_OUT_BY)
               {
-               trades++;
-               if(v > 0) ganhos++;
+               trades++; m_tr[mi]++;
+               if(v > 0) { ganhos++; m_gan[mi]++; }
               }
             lucro_total += v;
+            m_luc[mi]   += v;
             if(t >= hoje)   lucro_hoje   += v;
             if(t >= semana) lucro_semana += v;
             if(t >= mes)    lucro_mes    += v;
@@ -142,6 +164,7 @@ void Enviar()
            {
             saldo_corrido += v;   // taxas, juros, correções
            }
+         m_fim[mi] = saldo_corrido;
          dia_atual = d; saldo_dia = saldo_corrido; tem_dia = true;
         }
       if(tem_dia && dia_atual >= corte_curva)
@@ -175,6 +198,8 @@ void Enviar()
       + "\"lucro_mes\":"    + Num(lucro_mes) + ","
       + "\"lucro_total\":"  + Num(lucro_total) + ","
       + "\"depositos\":"    + Num(depositos) + ","
+      + "\"saques\":"       + Num(saques) + ","
+      + "\"meses\":["       + Meses() + "],"
       + "\"drawdown_max_pct\":" + Num(dd_max) + ","
       + "\"trades\":"       + IntegerToString(trades) + ","
       + "\"trades_ganhos\":" + IntegerToString(ganhos) + ","
@@ -213,4 +238,18 @@ void Enviar()
    Comment("TGN Escritório: enviado às ", TimeToString(TimeLocal(), TIME_MINUTES));
   }
 
+//+------------------------------------------------------------------+
+
+//+------------------------------------------------------------------+
+//| [["2026-11", saldo_inicio, saldo_fim, lucro, depositos, saques, trades, ganhos], ...]
+//+------------------------------------------------------------------+
+string Meses()
+  {
+   string out = "";
+   int n = ArraySize(m_chave);
+   for(int i = MathMax(0, n - 36); i < n; i++)
+      out += (StringLen(out) ? "," : "") + "[\"" + m_chave[i] + "\"," + Num(m_ini[i]) + "," + Num(m_fim[i]) + "," + Num(m_luc[i]) + ","
+             + Num(m_dep[i]) + "," + Num(m_saq[i]) + "," + IntegerToString(m_tr[i]) + "," + IntegerToString(m_gan[i]) + "]";
+   return out;
+  }
 //+------------------------------------------------------------------+

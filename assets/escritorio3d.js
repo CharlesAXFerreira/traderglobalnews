@@ -163,7 +163,7 @@ window.TGNEscritorio3D = function (box, api) {
       pele: ap.pele || PELES[Math.floor(r() * PELES.length)], cabelo: ap.cabelo || CABELOS[Math.floor(r() * CABELOS.length)], estilo, fem,
       terno: ap.terno || TERNOS[Math.floor(r() * TERNOS.length)], gravata: ap.camisa || GRAVATAS[Math.floor(r() * GRAVATAS.length)],
       camisa: fem ? "#f3efe8" : (r() < 0.75 ? "#f6f7f9" : "#cfe0f2"), oculos: ap.oculos != null ? ap.oculos : r() < 0.35,
-      barba: !fem && (ap.barba != null ? ap.barba : r() < 0.3),
+      barba: !fem && (ap.barba != null ? ap.barba : r() < 0.3), corOculos: ap.corOculos, grisalho: !!ap.grisalho, rosto: ap.rosto || 1,
     };
   }
 
@@ -200,8 +200,8 @@ window.TGNEscritorio3D = function (box, api) {
 
     // cabeça
     const cabeca = new THREE.Group(); cabeca.position.set(0, 0.71, 0.01); tronco.add(cabeca);
-    esf(cabeca, 0.104, pele, 0, 0.01, 0, 0.9, 1.08, 1.0);
-    esf(cabeca, 0.085, pele, 0, -0.04, 0.004, 0.9, 0.82, 0.9);
+    esf(cabeca, 0.104, pele, 0, 0.01, 0, 0.9 * v.rosto, 1.08, 1.0);
+    esf(cabeca, 0.085, pele, 0, -0.04, 0.004, 0.9 * v.rosto, 0.82, 0.9);
     esf(cabeca, 0.014, pele, 0, -0.012, 0.098, 0.8, 1.4, 1.1);                       // nariz
     [-1, 1].forEach((s) => esf(cabeca, 0.026, pele, s * 0.095, -0.002, -0.005, 0.38, 1, 0.7)); // orelhas
     const olhos = new THREE.Group(); cabeca.add(olhos);
@@ -216,9 +216,16 @@ window.TGNEscritorio3D = function (box, api) {
     if (v.estilo === "topete") esf(cabeca, 0.055, cab, 0, 0.105, 0.03, 1.2, 0.38, 1.0);
     if (v.estilo === "longo") { caixa(cabeca, 0.2, 0.26, 0.07, cab, 0, -0.1, -0.07, 0.03); [-1, 1].forEach((s) => caixa(cabeca, 0.035, 0.2, 0.07, cab, s * 0.095, -0.07, 0.0, 0.015)); }
     if (v.estilo === "coque") esf(cabeca, 0.048, cab, 0, 0.08, -0.1);
-    if (v.barba) { const b = add(cabeca, new THREE.SphereGeometry(0.092, 24, 12, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.42), cab, 0, -0.04, 0.012); b.scale.set(0.95, 0.95, 0.98); }
+    if (v.barba) {
+      const b = add(cabeca, new THREE.SphereGeometry(0.092, 24, 12, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.42), cab, 0, -0.04, 0.012); b.scale.set(0.95 * v.rosto, 0.95, 0.98);
+      caixa(cabeca, 0.05, 0.012, 0.012, cab, 0, -0.037, 0.094, 0.005);                                           // bigode
+      [-1, 1].forEach((s) => { const c = esf(cabeca, 0.03, cab, s * 0.072, -0.03, 0.05, 0.5, 1.3, 0.8); c.rotation.z = s * 0.2; }); // costeletas
+    }
+    if (v.grisalho) { const gm = mat("#9a948c", { roughness: 0.8 }); const r2 = rnd(hash(v.pele + v.cabelo));
+      for (let i = 0; i < 26; i++) { const a = r2() * Math.PI * 2, h = r2() * 0.5; esf(cabeca, 0.008, gm, Math.sin(a) * 0.1 * (1 - h * 0.4), 0.06 + h * 0.06, Math.cos(a) * 0.1 * (1 - h * 0.4) - 0.01, 1.6, 0.5, 1.6); }
+      if (v.barba) for (let i = 0; i < 14; i++) { const a = (r2() - 0.5) * 2.2; esf(cabeca, 0.006, gm, Math.sin(a) * 0.085, -0.075 - r2() * 0.02, Math.cos(a) * 0.08 + 0.01, 1.4, 1, 1); } }
     if (v.oculos) {
-      const aro = mat("#121212", { roughness: 0.3, metalness: 0.5 });
+      const aro = mat(v.corOculos || "#121212", { roughness: 0.3, metalness: 0.5 });
       [-1, 1].forEach((s) => { const o = add(cabeca, new THREE.TorusGeometry(0.021, 0.0028, 8, 24), aro, s * 0.037, 0.018, 0.103, false); o.scale.y = 0.8; });
       caixa(cabeca, 0.026, 0.004, 0.004, aro, 0, 0.022, 0.106);
       [-1, 1].forEach((s) => caixa(cabeca, 0.004, 0.004, 0.1, aro, s * 0.058, 0.02, 0.055));
@@ -274,7 +281,7 @@ window.TGNEscritorio3D = function (box, api) {
     return g;
   }
 
-  function mesa(conta) {
+  function mesa(conta, dono) {
     const g = new THREE.Group();
     caixa(g, 1.9, 0.05, 0.9, M.nogueira, 0, 0.745, 0.62, 0.02);
     [-1, 1].forEach((s) => caixa(g, 0.05, 0.72, 0.86, M.nogueira, s * 0.92, 0.36, 0.62, 0.015));
@@ -314,8 +321,9 @@ window.TGNEscritorio3D = function (box, api) {
     const anel = add(g, new THREE.RingGeometry(1.15, 1.22, 64), M.anel, 0, 0.012, 0.4, false); anel.rotation.x = -Math.PI / 2; anel.visible = false;
     const alvo = add(g, new THREE.BoxGeometry(2, 2, 1.8), new THREE.MeshBasicMaterial({ visible: false }), 0, 1, 0.45, false);
     let boneco = null;
-    if (conta) { boneco = pessoa(visual(conta)); g.add(boneco); }
-    g.userData = { conta, telas, placaT, rot, spr, cad, boneco, anel, alvo };
+    if (dono) { boneco = pessoa(visual({ id: "dono", apelido: api.DONO.nome, aparencia: api.DONO.aparencia })); g.add(boneco); }
+    else if (conta) { boneco = pessoa(visual(conta)); g.add(boneco); }
+    g.userData = { conta, telas, placaT, rot, spr, cad, boneco, anel, alvo, dono: !!dono };
     return g;
   }
 
@@ -392,6 +400,14 @@ window.TGNEscritorio3D = function (box, api) {
     u.placaT.tex.needsUpdate = true;
   }
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function desenharRotuloDono(u) {
+    const { ctx, cv } = u.rot, t = api.totais(api.dados().contas); ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "rgba(26,21,9,.88)"; rr(ctx, 6, 6, cv.width - 12, cv.height - 12, 26); ctx.fill();
+    ctx.strokeStyle = "rgba(217,169,68,.95)"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = COR.ouro; ctx.font = `750 42px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(`${api.DONO.nome} · ${api.DONO.cargo}`, 30, 72);
+    ctx.fillStyle = corV(t.luc); ctx.font = `700 32px ${FONTE}`; ctx.fillText(`${fmtUSs(t.luc)} · ${fmtP(t.pct)}`, 30, 120);
+    u.rot.tex.needsUpdate = true;
+  }
   function desenharRotulo(u, c) {
     const { ctx, cv } = u.rot; ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.fillStyle = "rgba(12,18,16,.82)"; rr(ctx, 6, 6, cv.width - 12, cv.height - 12, 26); ctx.fill();
@@ -401,11 +417,60 @@ window.TGNEscritorio3D = function (box, api) {
     ctx.fillStyle = e === "operando" ? COR.up : e === "online" ? COR.ouro : "#7b8783"; ctx.beginPath(); ctx.arc(42, 58, 12, 0, 7); ctx.fill();
     ctx.fillStyle = "#f2f5f3"; ctx.font = `750 42px ${FONTE}`; ctx.textAlign = "left";
     let n = c.apelido; while (ctx.measureText(n).width > cv.width - 90 && n.length > 3) n = n.slice(0, -2) + "…"; ctx.fillText(n, 66, 72);
-    ctx.fillStyle = corV(d.mesPct); ctx.font = `700 34px ${FONTE}`; ctx.fillText(d.mesPct == null ? "" : `${api.sinal(d.mesPct, 1)}% no mês`, 30, 120);
+    const pp = api.periodo(c).pct, f = api.filtro().mes;
+    ctx.fillStyle = corV(pp); ctx.font = `700 34px ${FONTE}`; ctx.fillText(pp == null ? "" : `${api.sinal(pp, 2)}% ${f === "tudo" ? "no total" : api.nomeMes(f, true)}`, 30, 120);
     u.rot.tex.needsUpdate = true;
   }
 
+  // telas da mesa do dono: somas de todas as contas em US$
+  function curvaTotal() {
+    const cs = api.dados().contas.filter((c) => api.fator(c) != null && (c.curva || []).length);
+    const datas = [...new Set(cs.flatMap((c) => c.curva.map((q) => q[0])))].sort();
+    const ult = cs.map(() => null);
+    return datas.map((d) => { let soma = 0; cs.forEach((c, i) => { const q = c.curva.find((x) => x[0] === d); if (q) ult[i] = api.usd(c, +q[1]); soma += ult[i] || 0; }); return [d, soma]; });
+  }
+  function telasDono(u) {
+    const t = api.totais(api.dados().contas);
+    telaCurva(u.telas[0], { curva: curvaTotal() });
+    let { ctx, cv } = u.telas[1]; fundo(ctx, cv, "Todas as contas · em US$");
+    ctx.fillStyle = COR.txt; ctx.font = `750 34px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(api.DONO.nome, 18, 82);
+    const linha = (rot, val, y, cor) => { ctx.fillStyle = COR.sub; ctx.font = `500 21px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(rot, 18, y); ctx.fillStyle = cor || COR.txt; ctx.font = `700 25px ${FONTE}`; ctx.textAlign = "right"; ctx.fillText(val, cv.width - 18, y); };
+    linha("Patrimônio", fmtUS(t.patrimonio, 2), 124);
+    linha("Saldo", fmtUS(t.saldo, 2), 158);
+    linha("Resultado " + api.nomePeriodo(), fmtUSs(t.luc, 2), 192, corV(t.luc));
+    linha("Resultado em %", fmtP(t.pct), 226, corV(t.pct));
+    linha("Hoje", fmtUSs(t.hoje, 2), 260, corV(t.hoje));
+    linha("Saques " + api.nomePeriodo(), fmtUS(t.saq, 2), 294);
+    linha("Em aberto", `${fmtUSs(t.aberto, 2)} (${t.posicoes})`, 328, corV(t.aberto));
+    u.telas[1].tex.needsUpdate = true;
+    ({ ctx, cv } = u.telas[2]); fundo(ctx, cv, "Robôs · " + api.nomePeriodo());
+    const cs = api.dados().contas, ps = cs.map((c) => api.periodo(c).pct), mx = Math.max(0.01, ...ps.map((v) => Math.abs(v || 0)));
+    cs.slice(0, 6).forEach((c, i) => {
+      const y = 78 + i * 48, v = ps[i]; ctx.fillStyle = COR.txt; ctx.font = `600 20px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(c.apelido.slice(0, 16), 16, y + 18);
+      ctx.fillStyle = COR.grade; ctx.fillRect(200, y, 300, 26);
+      ctx.fillStyle = corV(v); ctx.fillRect(200, y + 4, Math.abs(v || 0) / mx * 300, 18);
+      ctx.fillStyle = COR.txt; ctx.font = `700 20px ${FONTE}`; ctx.textAlign = "right"; ctx.fillText(fmtP(v), cv.width - 14, y + 19);
+    });
+    u.telas[2].tex.needsUpdate = true;
+  }
+  let TD = null;
+  function desenharTelaoDono() {
+    const { ctx, cv } = TD, cs = api.dados().contas, t = api.totais(cs);
+    ctx.fillStyle = "#070b0a"; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = COR.ouro; ctx.font = `750 44px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(`SALA DO ${api.DONO.nome.toUpperCase()}`, 40, 64);
+    ctx.fillStyle = COR.sub; ctx.font = `500 26px ${FONTE}`; ctx.textAlign = "right"; ctx.fillText("resultado " + api.nomePeriodo(), cv.width - 40, 64);
+    const bloco = (x, rot, val, cor, sub) => { ctx.textAlign = "left"; ctx.fillStyle = COR.sub; ctx.font = `600 24px ${FONTE}`; ctx.fillText(rot, x, 120); ctx.fillStyle = cor || COR.txt; ctx.font = `800 46px ${FONTE}`; ctx.fillText(val, x, 172); if (sub) { ctx.fillStyle = COR.sub; ctx.font = `500 22px ${FONTE}`; ctx.fillText(sub, x, 206); } };
+    bloco(40, "Patrimônio", fmtUS(t.patrimonio), COR.txt, "saldo " + fmtUS(t.saldo));
+    bloco(360, "Resultado", fmtUSs(t.luc), corV(t.luc), fmtP(t.pct));
+    bloco(680, "Hoje", fmtUSs(t.hoje), corV(t.hoje), "em aberto " + fmtUSs(t.aberto));
+    bloco(970, "Saques", fmtUS(t.saq), COR.txt, "total " + fmtUS(t.saqTotal));
+    ctx.strokeStyle = "#22302b"; ctx.beginPath(); ctx.moveTo(40, 236); ctx.lineTo(cv.width - 40, 236); ctx.stroke();
+    barrasMeses(ctx, cv, cs, 40, 280, cv.width - 40, cv.height - 56);
+    TD.tex.needsUpdate = true;
+  }
+
   function aplicarEstado(m) {
+    if (m.userData.dono) { const u = m.userData; desenharPlaca(u, { apelido: api.DONO.nome }); desenharRotuloDono(u); telasDono(u); return; }
     const u = m.userData, c = u.conta, e = c ? api.estado(c) : "vaga";
     desenharPlaca(u, c); desenharRotulo(u, c);
     if (!c) u.telas.forEach((t) => protecao(t, "Mesa vaga · conecte sua conta"));
@@ -417,43 +482,60 @@ window.TGNEscritorio3D = function (box, api) {
   }
 
   /* ---------- telão ---------- */
+  const casas = (v, d) => (d != null ? d : Math.abs(v) < 1000 ? 2 : 0);
+  const fmtUS = (v, d) => (v == null ? "–" : "US$ " + fmt(v, casas(v, d)));
+  const fmtUSs = (v, d) => (v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + "US$ " + fmt(Math.abs(v), casas(v, d)));
+  const fmtP = (v) => (v == null ? "–" : api.sinal(v, 2) + "%");
+  const CORES3 = ["#3cc58a", "#d9a944", "#6aa8ff", "#ef6b57", "#c77dff", "#4dd6d6"];
+  function barrasMeses(ctx, cv, contas, x0, y0, x1, y1) {
+    const ks = [...new Set(contas.flatMap((c) => api.mesesDe(c).map((m) => m.mes)))].sort().slice(-6);
+    if (!ks.length) { ctx.fillStyle = COR.sub; ctx.font = `500 30px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText("Sem histórico ainda", x0, y0 + 40); return; }
+    const val = (c, k) => { const m = api.mesesDe(c).find((x) => x.mes === k); return m ? api.usd(c, m.luc) || 0 : 0; };
+    const vs = ks.flatMap((k) => contas.map((c) => val(c, k))), top = Math.max(0, ...vs), mn = Math.min(0, ...vs), e = (y1 - y0) / ((top - mn) || 1), z = y0 + top * e;
+    const gw = (x1 - x0) / ks.length, bw = Math.min(46, (gw - 20) / Math.max(1, contas.length));
+    ctx.strokeStyle = "#22302b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, z); ctx.lineTo(x1, z); ctx.stroke();
+    ks.forEach((k, i) => {
+      const sel = k === api.filtro().mes;
+      if (sel) { ctx.fillStyle = "rgba(217,169,68,.12)"; ctx.fillRect(x0 + i * gw + 4, y0 - 10, gw - 8, y1 - y0 + 50); }
+      contas.forEach((c, j) => { const v = val(c, k), h = Math.abs(v) * e, x = x0 + i * gw + (gw - bw * contas.length) / 2 + j * bw;
+        ctx.fillStyle = CORES3[api.dados().contas.indexOf(c) % CORES3.length]; ctx.fillRect(x, v >= 0 ? z - h : z, bw - 6, Math.max(2, h)); });
+      ctx.fillStyle = sel ? COR.ouro : COR.sub; ctx.font = `600 24px ${FONTE}`; ctx.textAlign = "center"; ctx.fillText(api.nomeMes(k, true), x0 + i * gw + gw / 2, y1 + 34);
+    });
+  }
   function desenharTelao(T) {
-    const contas = api.dados().contas, exemplo = api.dados().modo === "exemplo";
-    // centro: ranking
+    const contas = api.dados().contas, exemplo = api.dados().modo === "exemplo", t = api.totais(contas);
+    // centro: todas as mesas e o total do período
     let { ctx, cv } = T.centro;
     ctx.fillStyle = "#070b0a"; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = COR.ouro; ctx.font = `750 54px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText("RANKING DO MÊS" + (exemplo ? " · EXEMPLO" : ""), 48, 86);
-    ctx.fillStyle = COR.sub; ctx.font = `500 26px ${FONTE}`; ctx.textAlign = "right"; ctx.fillText("mês        hoje", cv.width - 48, 86);
-    const top = contas.filter((c) => api.deriv(c).mesPct != null).sort((a, b) => api.deriv(b).mesPct - api.deriv(a).mesPct).slice(0, 6);
-    top.forEach((c, i) => {
-      const y = 170 + i * 82, v = api.deriv(c).mesPct, e = api.estado(c);
-      ctx.fillStyle = i % 2 ? "#0c1412" : "#0f1a17"; ctx.fillRect(30, y - 52, cv.width - 60, 74);
-      ctx.fillStyle = COR.sub; ctx.font = `700 40px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(`${i + 1}`, 52, y);
-      ctx.fillStyle = e === "operando" ? COR.up : e === "online" ? COR.ouro : "#55605c"; ctx.beginPath(); ctx.arc(112, y - 13, 10, 0, 7); ctx.fill();
-      ctx.fillStyle = COR.txt; ctx.font = `700 42px ${FONTE}`; ctx.fillText(c.apelido, 136, y);
-      ctx.textAlign = "right"; ctx.fillStyle = corV(v); ctx.fillText(`${api.sinal(v, 1)}%`, cv.width - 230, y);
-      ctx.fillStyle = corV(c.lucro_hoje); ctx.font = `600 32px ${FONTE}`; ctx.fillText(api.sinal(c.lucro_hoje, 0), cv.width - 48, y);
+    ctx.fillStyle = COR.ouro; ctx.font = `750 46px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(("MESAS · " + api.nomePeriodo()).toUpperCase() + (exemplo ? " · EXEMPLO" : ""), 40, 70);
+    const C = [["Resultado", 610], ["%", 745], ["Hoje", 905], ["Saques", 1065], ["Patrimônio", 1250]];
+    ctx.fillStyle = COR.sub; ctx.font = `600 24px ${FONTE}`; ctx.textAlign = "right"; C.forEach(([n, x]) => ctx.fillText(n, x, 118));
+    ctx.textAlign = "left"; ctx.fillText("em US$", 40, 118);
+    const linha = (y, nome, cor, vals, forte) => {
+      ctx.fillStyle = forte ? "#1a1509" : "#0f1a17"; ctx.fillRect(24, y - 44, cv.width - 48, 62);
+      if (cor) { ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(52, y - 13, 10, 0, 7); ctx.fill(); }
+      ctx.fillStyle = forte ? COR.ouro : COR.txt; ctx.font = `${forte ? 800 : 700} 36px ${FONTE}`; ctx.textAlign = "left";
+      let n = nome; while (ctx.measureText(n).width > 330 && n.length > 3) n = n.slice(0, -2) + "…"; ctx.fillText(n, cor ? 74 : 40, y);
+      vals.forEach(([txt, c], i) => { ctx.fillStyle = c || COR.txt; ctx.font = `${forte ? 800 : 700} ${i === 4 ? 26 : 29}px ${FONTE}`; ctx.textAlign = "right"; ctx.fillText(txt, C[i][1], y); });
+    };
+    const max = Math.min(contas.length, 6), alt = Math.min(76, 440 / Math.max(1, max));
+    contas.slice(0, max).forEach((c, i) => {
+      const p = api.periodo(c), e = api.estado(c), l = api.usd(c, p.luc);
+      linha(170 + i * alt, c.apelido, e === "operando" ? COR.up : e === "online" ? COR.ouro : "#55605c",
+        [[fmtUSs(l), corV(l)], [fmtP(p.pct), corV(p.pct)], [fmtUSs(api.usd(c, c.lucro_hoje)), corV(c.lucro_hoje)], [fmtUS(api.usd(c, p.saq)), COR.txt], [fmtUS(api.usd(c, c.patrimonio)), COR.sub]]);
     });
-    if (!top.length) { ctx.fillStyle = COR.sub; ctx.font = `600 40px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText("Aguardando as primeiras contas", 48, 200); }
+    if (!contas.length) { ctx.fillStyle = COR.sub; ctx.font = `600 40px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText("Aguardando as primeiras contas", 40, 220); }
+    else linha(170 + max * alt + 18, "TOTAL", null, [[fmtUSs(t.luc), corV(t.luc)], [fmtP(t.pct), corV(t.pct)], [fmtUSs(t.hoje), corV(t.hoje)], [fmtUS(t.saq), COR.txt], [fmtUS(t.patrimonio), COR.ouro]], true);
     T.centro.tex.needsUpdate = true;
-    // esquerda: curvas de todas as contas em %
+    // esquerda: andamento mês a mês de cada robô
     ({ ctx, cv } = T.esq);
     ctx.fillStyle = "#070b0a"; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = COR.ouro; ctx.font = `700 40px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText("CURVAS DAS CONTAS (%)", 36, 64);
-    const series = contas.filter((c) => (c.curva || []).length > 1).map((c) => ({ c, p: c.curva.map((q) => (q[1] / c.curva[0][1] - 1) * 100) }));
-    const cores = ["#3cc58a", "#d9a944", "#6aa8ff", "#ef6b57", "#c77dff", "#4dd6d6"];
-    if (series.length) {
-      const all = series.flatMap((s) => s.p), mn = Math.min(0, ...all), mx = Math.max(0, ...all), x0 = 36, x1 = cv.width - 36, y0 = 100, y1 = cv.height - 90;
-      const Y = (v) => y1 - ((v - mn) / (mx - mn || 1)) * (y1 - y0);
-      ctx.strokeStyle = "#22302b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke();
-      series.forEach((s, k) => {
-        ctx.strokeStyle = cores[k % cores.length]; ctx.lineWidth = 4; ctx.beginPath();
-        s.p.forEach((v, i) => { const x = x0 + (i / (s.p.length - 1)) * (x1 - x0); i ? ctx.lineTo(x, Y(v)) : ctx.moveTo(x, Y(v)); }); ctx.stroke();
-        ctx.fillStyle = cores[k % cores.length]; ctx.font = `600 24px ${FONTE}`; ctx.fillText(`● ${s.c.apelido}`, 36 + (k % 3) * 260, cv.height - 52 + Math.floor(k / 3) * 30);
-      });
-    } else { ctx.fillStyle = COR.sub; ctx.font = `500 30px ${FONTE}`; ctx.fillText("Sem histórico ainda", 36, 140); }
+    ctx.fillStyle = COR.ouro; ctx.font = `700 38px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText("ANDAMENTO MÊS A MÊS (US$)", 36, 62);
+    contas.forEach((c, k) => { ctx.fillStyle = CORES3[k % CORES3.length]; ctx.font = `600 22px ${FONTE}`; ctx.textAlign = "left"; ctx.fillText(`● ${c.apelido}`, 36 + (k % 3) * 280, 100 + Math.floor(k / 3) * 28); });
+    barrasMeses(ctx, cv, contas, 36, 160 + Math.floor((contas.length - 1) / 3) * 28, cv.width - 36, cv.height - 60);
     T.esq.tex.needsUpdate = true;
     desenharRelogios(T);
+    if (TD) desenharTelaoDono();
   }
   function desenharRelogios(T) {
     const { ctx, cv } = T.dir; ctx.fillStyle = "#070b0a"; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -511,10 +593,11 @@ window.TGNEscritorio3D = function (box, api) {
       }
     });
   }
-  function pendente(pai, x, z, comp) {
-    caixa(pai, comp, 0.05, 0.12, M.preto, x, H - 0.75, z, 0.015);
-    add(pai, new THREE.BoxGeometry(comp - 0.06, 0.006, 0.08), M.led, x, H - 0.778, z, false);
-    [-1, 1].forEach((s) => add(pai, new THREE.CylinderGeometry(0.003, 0.003, 0.72, 4), M.preto, x + s * (comp / 2 - 0.1), H - 0.37, z, false));
+  function pendente(pai, x, z, comp, y0) {
+    const b = y0 || 0;
+    caixa(pai, comp, 0.05, 0.12, M.preto, x, b + H - 0.75, z, 0.015);
+    add(pai, new THREE.BoxGeometry(comp - 0.06, 0.006, 0.08), M.led, x, b + H - 0.778, z, false);
+    if (!y0) [-1, 1].forEach((s) => add(pai, new THREE.CylinderGeometry(0.003, 0.003, 0.72, 4), M.preto, x + s * (comp / 2 - 0.1), H - 0.37, z, false));
   }
 
   function montarSala() {
@@ -541,7 +624,7 @@ window.TGNEscritorio3D = function (box, api) {
     rip.receiveShadow = true; sala.add(rip);
     add(sala, new THREE.BoxGeometry(W, 0.02, 0.02), M.led, 0, 0.06, zFundo + 0.08, false);
     add(sala, new THREE.BoxGeometry(W, 0.02, 0.02), M.led, 0, H - 0.04, zFundo + 0.08, false);
-    const tw = Math.min(areaW + 1.6, 9.6), tx = xMesas;
+    const tw = Math.min(areaW + 1.6, 9.6), tx = xMesas; telaoX = tx;
     caixa(sala, tw + 0.2, 2.0, 0.08, M.preto, tx, 2.15, zFundo + 0.12);
     T = { esq: tela(900, 680), centro: tela(1280, 680), dir: tela(900, 680) };
     const wC = tw * 0.42, wL = (tw - wC - 0.08) / 2;
@@ -561,7 +644,7 @@ window.TGNEscritorio3D = function (box, api) {
 
     // parede de mármore e lounge (direita)
     const xD = W / 2;
-    const marm = add(sala, new THREE.BoxGeometry(0.1, H, D), mat("#ffffff", { map: texRep(texMarmore(), Math.max(1, D / 4), 1), roughness: 0.22 }), xD + 0.05, H / 2, 0);
+    const marm = add(sala, new THREE.BoxGeometry(0.1, H * 2 + 0.2, D), mat("#ffffff", { map: texRep(texMarmore(), Math.max(1, D / 4), 2), roughness: 0.22 }), xD + 0.05, H + 0.1, 0);
     marm.castShadow = false;
     add(sala, new THREE.BoxGeometry(0.02, 0.02, D), M.led, xD - 0.02, H - 0.05, 0, false);
     const xL = xD - lounge / 2;
@@ -575,7 +658,6 @@ window.TGNEscritorio3D = function (box, api) {
     const quadro = new THREE.Group(); quadro.position.set(xD - 0.03, 1.75, zFundo + 2.4); quadro.rotation.y = -Math.PI / 2; sala.add(quadro);
     caixa(quadro, 1.3, 1.7, 0.05, M.latao, 0, 0, -0.01, 0.01);
     add(quadro, new THREE.PlaneGeometry(1.2, 1.6), mat("#ffffff", { map: (() => { const t = new THREE.CanvasTexture(texQuadro()); t.encoding = THREE.sRGBEncoding; return t; })(), roughness: 0.8 }), 0, 0, 0.02, false);
-    if (D > 6.5) estante(sala, xD - 0.22, zFundo + 5.0, -Math.PI / 2);
     plantaGrande(sala, xD - 0.45, zFundo + 0.55, 1.15);
     plantaGrande(sala, xV + 0.5, zFundo + 0.5, 1.0);
     plantaGrande(sala, xV + 0.5, D / 2 - 0.6, 0.9);
@@ -596,6 +678,7 @@ window.TGNEscritorio3D = function (box, api) {
       sala.add(m); aplicarEstado(m); mesas.push(m);
     }
     mesas.forEach((m) => pendente(sala, m.position.x, m.position.z + 0.55, 1.5));
+    andarDeCima(xD, lounge, zFundo, D);
 
     // luzes
     luzes.forEach((l) => scene.remove(l)); luzes = [];
@@ -607,14 +690,54 @@ window.TGNEscritorio3D = function (box, api) {
     luzes.push(sol, sol.target, hemi);
     for (let r = 0; r < rows; r++) { const p = new THREE.PointLight(lin("#ffd9a8"), 0.6, 7, 2); p.position.set(xMesas, H - 0.9, zFundo + 2.2 + r * dz + 0.5); luzes.push(p); }
     const pl = new THREE.PointLight(lin("#ffcf8a"), 0.45, 6, 2); pl.position.set(xL, 2.2, zFundo + 1.6); luzes.push(pl);
+    const pd = new THREE.PointLight(lin("#ffd9a8"), 0.7, 7, 2); pd.position.set(xL, H + 2.6, zFundo + 2.2); luzes.push(pd);
     luzes.forEach((l) => scene.add(l));
 
-    alvoBase = new THREE.Vector3(xMesas + 0.3, 1.1, zFundo + 1.6 + (rows * dz) / 2);
-    camBase = new THREE.Vector3(xMesas + 2.6 + cols * 0.5, 2.7 + rows * 0.3, zFundo + rows * dz + 3.4);
+    alvoBase = new THREE.Vector3(W * 0.06, 1.9, zFundo + 1.2 + (rows * dz) / 2);
+    camBase = new THREE.Vector3(W * 0.36, 5.0 + rows * 0.3, zFundo + rows * dz + 6.4);
+    camDono = [new THREE.Vector3(xL - 2.2, H + 2.0, zFundo + 5.6), new THREE.Vector3(xL + 0.1, H + 1.55, zFundo + 1.2)];
     controls.maxDistance = Math.max(W, D) * 1.6;
     irPara(camBase, alvoBase, true);
   }
-  let luzes = [];
+  let luzes = [], camDono = null, mesaDono = null, telaoX = 0;
+
+  function andarDeCima(xD, larg, zFundo, D) {
+    const xI = xD - larg, xL = xD - larg / 2, Dm = Math.max(3.8, Math.min(5.6, D - 4.6)), Y = H + 0.2, zF = zFundo + Dm;
+    // laje, piso e forro iluminado de baixo
+    caixa(sala, larg, 0.2, Dm, M.grafite, xL, H + 0.1, zFundo + Dm / 2);
+    const piso2 = add(sala, new THREE.PlaneGeometry(larg, Dm), M.assoalho, xL, Y + 0.002, zFundo + Dm / 2); piso2.rotation.x = -Math.PI / 2; piso2.castShadow = false;
+    add(sala, new THREE.BoxGeometry(larg - 0.4, 0.01, 0.04), M.led, xL, H - 0.005, zFundo + Dm * 0.33, false);
+    add(sala, new THREE.BoxGeometry(larg - 0.4, 0.01, 0.04), M.led, xL, H - 0.005, zFundo + Dm * 0.66, false);
+    cil(sala, 0.07, 0.07, H, M.preto, xI + 0.1, H / 2, zF - 0.1);
+    // parede do fundo de cima (ripas)
+    caixa(sala, larg, 3.2, 0.1, M.paredeEsc, xL, Y + 1.6, zFundo - 0.05);
+    for (let x = xI + 0.08; x < xD - 0.05; x += 0.11) caixa(sala, 0.06, 3.1, 0.05, M.nogueira, x, Y + 1.6, zFundo + 0.03);
+    // guarda-corpo de vidro (lado do pregão e frente, com vão para a escada)
+    const vidroGC = (w, x, z, ry) => { const g = add(sala, new THREE.PlaneGeometry(w, 1.0), M.vidro, x, Y + 0.5, z, false); g.rotation.y = ry; const c = caixa(sala, w, 0.04, 0.05, M.latao, x, Y + 1.02, z); c.rotation.y = ry; };
+    vidroGC(Dm, xI + 0.02, zFundo + Dm / 2, Math.PI / 2);
+    vidroGC(larg - 1.15, xI + (larg - 1.15) / 2, zF - 0.02, 0);
+    // escada encostada no mármore, descendo para a frente
+    const passos = Math.ceil(Y / 0.2), alt = Y / passos, run = Math.min(0.27, (D / 2 - zF - 0.15) / passos);
+    for (let i = 0; i < passos; i++) caixa(sala, 1.0, 0.05, run + 0.02, M.nogueira, xD - 0.6, Y - (i + 1) * alt + 0.025, zF + (i + 0.5) * run);
+    caixa(sala, 0.04, 0.04, Math.hypot(passos * run, Y), M.latao, xD - 1.12, Y / 2 + 0.95, zF + (passos * run) / 2).rotation.x = Math.atan2(Y, passos * run);
+    // telão do dono
+    TD = tela(1280, 700);
+    caixa(sala, 3.3, 1.9, 0.06, M.preto, xL, Y + 2.0, zFundo + 0.1);
+    add(sala, new THREE.PlaneGeometry(3.2, 1.75), new THREE.MeshBasicMaterial({ map: TD.tex, toneMapped: false }), xL, Y + 2.0, zFundo + 0.135, false);
+    // tapete, mesa do dono, poltronas, planta e estante
+    const tap = add(sala, new THREE.PlaneGeometry(larg - 0.6, Dm - 0.8), mat("#ffffff", { map: texRep(texTapete(), 1, 1), roughness: 0.95 }), xL, Y + 0.006, zFundo + Dm / 2 + 0.1); tap.rotation.x = -Math.PI / 2; tap.castShadow = false;
+    mesaDono = mesa({ id: "dono", apelido: api.DONO.nome }, true);
+    mesaDono.position.set(xL, Y, zFundo + 1.15); sala.add(mesaDono); aplicarEstado(mesaDono);
+    [-0.55, 0.55].forEach((dx) => {
+      const p = new THREE.Group(); p.position.set(xL + dx, Y, zFundo + 2.95); p.rotation.y = Math.PI + dx * 0.4; sala.add(p);
+      caixa(p, 0.7, 0.2, 0.7, M.couroCaramelo, 0, 0.3, 0, 0.06); caixa(p, 0.7, 0.45, 0.16, M.couroCaramelo, 0, 0.6, -0.27, 0.06);
+      [-1, 1].forEach((s) => caixa(p, 0.12, 0.3, 0.7, M.couroCaramelo, s * 0.35, 0.45, 0, 0.05));
+      [-0.28, 0.28].forEach((a) => [-0.28, 0.28].forEach((b) => cil(p, 0.015, 0.012, 0.2, M.latao, a, 0.1, b, 8)));
+    });
+    plantaGrande(sala, xD - 0.4, zFundo + 0.45, 0.9);
+    if (Dm > 4.4) estante(sala, xD - 0.22, zFundo + 3.6, -Math.PI / 2);
+    pendente(sala, xL, zFundo + 1.7, 1.4, Y + 0.4);
+  }
 
   /* ---------- câmera ---------- */
   let voo = null;
@@ -637,15 +760,16 @@ window.TGNEscritorio3D = function (box, api) {
 
   // botões sobre a cena
   const barra = document.createElement("div"); barra.className = "of-cam";
-  barra.innerHTML = `<button type="button" data-cam="geral">Visão geral</button><button type="button" data-cam="telao">Telão</button><button type="button" data-cam="telas" hidden>Ver as telas</button>`;
+  barra.innerHTML = `<button type="button" data-cam="geral">Visão geral</button><button type="button" data-cam="telao">Telão</button><button type="button" data-cam="dono">Sala do dono</button><button type="button" data-cam="telas" hidden>Ver as telas</button>`;
   box.parentElement.appendChild(barra);
   let mesaSel = null;
   function botoes(naMesa) { barra.querySelector('[data-cam="telas"]').hidden = !mesaSel || naMesa; }
   barra.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cam]"); if (!b) return;
     if (b.dataset.cam === "geral") visaoGeral();
-    if (b.dataset.cam === "telao") { const z = -limites.z; irPara(new THREE.Vector3(alvoBase.x, 2.1, z + 6.5), new THREE.Vector3(alvoBase.x, 2.1, z), false, true); botoes(false); rotulos(null); }
+    if (b.dataset.cam === "telao") { const z = -limites.z; irPara(new THREE.Vector3(telaoX, 2.1, z + 6.5), new THREE.Vector3(telaoX, 2.1, z), false, true); botoes(false); rotulos(null); }
     if (b.dataset.cam === "telas" && mesaSel) verMesa(mesaSel);
+    if (b.dataset.cam === "dono" && camDono) { irPara(camDono[0], camDono[1], false, true); botoes(false); rotulos(null); }
   });
 
   /* ---------- tamanho, clique, animação ---------- */
@@ -663,8 +787,10 @@ window.TGNEscritorio3D = function (box, api) {
     const r = renderer.domElement.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
-    const hit = ray.intersectObjects(mesas.map((m) => m.userData.alvo))[0];
+    const alvos = mesas.map((m) => m.userData.alvo); if (mesaDono) alvos.push(mesaDono.userData.alvo);
+    const hit = ray.intersectObjects(alvos)[0];
     if (!hit) return;
+    if (mesaDono && hit.object === mesaDono.userData.alvo) { irPara(camDono[0], camDono[1], false, true); return; }
     const m = mesas.find((x) => x.userData.alvo === hit.object);
     if (m.userData.conta) api.selecionar(m.userData.conta.id, "cena");
     else document.getElementById("conectar").scrollIntoView({ behavior: "smooth" });
@@ -685,7 +811,7 @@ window.TGNEscritorio3D = function (box, api) {
 
   function animarPessoa(m, dt) {
     const u = m.userData, b = u.boneco; if (!b || !b.visible) return;
-    const D = b.userData, e = api.estado(u.conta), f = D.fase + t;
+    const D = b.userData, e = u.dono ? (api.dados().contas.some((c) => api.estado(c) === "operando") ? "operando" : "online") : api.estado(u.conta), f = D.fase + t;
     const [esq, dir] = D.bracos;
     D.troca -= dt;
     if (D.troca <= 0) { D.olharAlvo = e === "operando" ? [-0.42, 0, 0.42, 0, 0.1][Math.floor(Math.random() * 5)] : (Math.random() - 0.5) * 0.9; D.troca = 1.5 + Math.random() * (e === "operando" ? 3 : 5); }
@@ -721,8 +847,9 @@ window.TGNEscritorio3D = function (box, api) {
     }
     controls.target.x = Math.max(-limites.x, Math.min(limites.x, controls.target.x));
     controls.target.z = Math.max(-limites.z, Math.min(limites.z, controls.target.z));
-    controls.target.y = Math.max(0.3, Math.min(3, controls.target.y));
+    controls.target.y = Math.max(0.3, Math.min(H + 3, controls.target.y));
     mesas.forEach((m) => animarPessoa(m, dt));
+    if (mesaDono) animarPessoa(mesaDono, dt);
     controls.update();
     renderer.render(scene, camera);
   }
@@ -736,7 +863,7 @@ window.TGNEscritorio3D = function (box, api) {
     atualizar() {
       const nova = api.dados().contas.map((c) => c.id).join();
       if (nova !== chave) { chave = nova; montarSala(); }
-      else { mesas.forEach((m, i) => { m.userData.conta = api.dados().contas[i] || null; aplicarEstado(m); }); desenharTelao(T); }
+      else { mesas.forEach((m, i) => { m.userData.conta = api.dados().contas[i] || null; aplicarEstado(m); }); if (mesaDono) aplicarEstado(mesaDono); desenharTelao(T); }
       if (mesaSel) destacar(mesaSel.userData.conta && mesaSel.userData.conta.id);
     },
   };

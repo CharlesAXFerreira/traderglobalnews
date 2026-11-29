@@ -7,6 +7,9 @@
      preencha os dois campos abaixo (Project URL e a chave "anon public", que é pública por natureza).
      Enquanto estiverem vazios, a página mostra contas de EXEMPLO. */
   const CONFIG = { url: "https://twioekostttbmgxiwcdd.supabase.co", anon: "sb_publishable_4ebWWemI1oDd5Qu_R5wXqQ_sC-4fEhY" };
+  // o dono do escritório (sala no andar de cima), feito a partir da foto do Charles:
+  // cabelo escuro curto com fios grisalhos, óculos de meio-aro, barba curta, rosto redondo.
+  const DONO = { nome: "Charles", cargo: "Dono", aparencia: { pele: "#e2b48e", cabelo: "#2e2622", estilo: "lateral", terno: "#1d2a44", camisa: "#7a1f2b", oculos: true, corOculos: "#2f4a4a", barba: true, grisalho: true, rosto: 1.08 } };
   const OFFLINE_MIN = 10;      // sem notícias da conta há mais que isso = cadeira vazia
   const ATUALIZA_SEG = 60;
 
@@ -61,7 +64,7 @@
     return c.posicoes > 0 ? "operando" : "online";
   }
   const ESTADO_TXT = { operando: "Operando agora", online: "Conectado, sem posição", offline: "Desconectado" };
-  const pct = (a, b) => (b && isFinite(a / b) ? (a / b) * 100 : null);
+  const pct = (a, b) => (a != null && b > 0 && isFinite(a / b) ? (a / b) * 100 : null);
   function deriv(c) {
     const inicioMes = (c.saldo ?? 0) - (c.lucro_mes ?? 0);
     return {
@@ -76,21 +79,133 @@
   const dinheiro = (v, m) => (v == null ? "–" : `${TGN.nf(v)} ${esc(m || "")}`);
   const dinheiroS = (v, m) => (v == null ? "–" : `${sinal(v)} ${esc(m || "")}`);
 
-  /* ---------- resumo, cartões e filtros ---------- */
+  /* conversão para dólar: USC = centavo de dólar (100 USC = US$ 1) */
+  const FATOR_USD = { USD: 1, USC: 0.01, USX: 0.01 };
+  const fator = (c) => FATOR_USD[String(c.moeda || "").toUpperCase()] ?? null;
+  const usd = (c, v) => (v == null || fator(c) == null ? null : v * fator(c));
+  const US = (v, d = 2) => (v == null ? "–" : `US$ ${TGN.nf(v, d)}`);
+  const USs = (v, d = 2) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}US$ ${TGN.nf(Math.abs(v), d)}`);
+  const ehCentavo = (c) => fator(c) === 0.01;
+  // valor na moeda da conta e, se for USC, o equivalente em dólar
+  // nas contas em centavos, mostra primeiro em dólar e embaixo o valor em USC
+  const duplo = (c, v, s) => (v == null ? "–" : ehCentavo(c)
+    ? `${s ? USs(usd(c, v)) : US(usd(c, v))}<span class="of-usc">${s ? dinheiroS(v, c.moeda) : dinheiro(v, c.moeda)}</span>`
+    : (s ? dinheiroS(v, c.moeda) : dinheiro(v, c.moeda)));
+
+  /* meses: [["2026-11", inicio, fim, lucro, depositos, saques, trades, ganhos]] do robô 1.02;
+     sem isso, estimamos pela curva de saldo diária (marcado como aproximado). */
+  const MESES_NOME = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const nomeMes = (k, curto) => { const [a, m] = k.split("-"); const n = MESES_NOME[+m - 1]; return curto ? `${n.slice(0, 3)}/${a.slice(2)}` : `${n[0].toUpperCase() + n.slice(1)} de ${a}`; };
+  const mesAtual = () => new Date().toISOString().slice(0, 7);
+  function mesesDe(c) {
+    if (Array.isArray(c.meses) && c.meses.length) {
+      return c.meses.map((m) => ({ mes: m[0], ini: +m[1], fim: +m[2], luc: +m[3], dep: +m[4], saq: +m[5], tr: +m[6], gan: +m[7], aprox: false }));
+    }
+    const out = [], cv = c.curva || [];
+    let antes = null;
+    cv.forEach(([d, v]) => {
+      const k = d.slice(0, 7); let m = out[out.length - 1];
+      if (!m || m.mes !== k) { m = { mes: k, ini: antes ?? +v, fim: +v, luc: 0, dep: 0, saq: 0, tr: null, gan: null, aprox: true }; out.push(m); }
+      m.fim = +v; m.luc = m.fim - m.ini; antes = +v;
+    });
+    const k = mesAtual(); let m = out.find((x) => x.mes === k);
+    if (c.lucro_mes != null) { if (!m) { m = { mes: k, ini: (c.saldo ?? 0) - c.lucro_mes, fim: c.saldo, dep: 0, saq: 0, tr: null, gan: null, aprox: true }; out.push(m); } m.luc = c.lucro_mes; }
+    return out;
+  }
+  const pctMes = (m) => pct(m.luc, m.ini + (m.dep || 0));
+
+  /* ---------- filtros ---------- */
+  const FILTRO = { mes: mesAtual(), robo: "" };
+  function opcoesFiltro() {
+    const ks = new Set([mesAtual()]);
+    DADOS.contas.forEach((c) => mesesDe(c).forEach((m) => ks.add(m.mes)));
+    const lista = [...ks].sort().reverse();
+    if (!lista.includes(FILTRO.mes) && FILTRO.mes !== "tudo") FILTRO.mes = lista[0];
+    $("of-mes").innerHTML = lista.map((k) => `<option value="${k}"${k === FILTRO.mes ? " selected" : ""}>${nomeMes(k)}${k === mesAtual() ? " (atual)" : ""}</option>`).join("")
+      + `<option value="tudo"${FILTRO.mes === "tudo" ? " selected" : ""}>Desde o início</option>`;
+    $("of-robo").innerHTML = `<option value="">Todos os robôs</option>` + DADOS.contas.map((c) => `<option value="${esc(c.id)}"${c.id === FILTRO.robo ? " selected" : ""}>${esc(c.apelido)}</option>`).join("");
+  }
+  const contasFiltradas = () => DADOS.contas.filter((c) => !FILTRO.robo || c.id === FILTRO.robo);
+  // resultado de uma conta no período escolhido (na moeda da conta)
+  function periodo(c) {
+    if (FILTRO.mes === "tudo") return { luc: c.lucro_total, pct: deriv(c).totalPct, dep: c.depositos, saq: c.saques, base: c.depositos, tr: c.trades, gan: c.trades_ganhos, aprox: false };
+    const m = mesesDe(c).find((x) => x.mes === FILTRO.mes);
+    if (!m) return { luc: null, pct: null, dep: null, saq: null, base: null, tr: null, gan: null, aprox: false };
+    return { luc: m.luc, pct: pctMes(m), dep: m.dep, saq: m.saq, base: m.ini + (m.dep || 0), tr: m.tr, gan: m.gan, aprox: m.aprox };
+  }
+  const nomePeriodo = () => (FILTRO.mes === "tudo" ? "desde o início" : FILTRO.mes === mesAtual() ? "no mês atual" : "em " + nomeMes(FILTRO.mes).toLowerCase());
+  // somas em dólar
+  function totais(lista) {
+    const t = { saldo: 0, patrimonio: 0, luc: 0, base: 0, hoje: 0, dep: 0, saq: 0, saqTotal: 0, aberto: 0, posicoes: 0, fora: 0 };
+    (lista || DADOS.contas).forEach((c) => {
+      if (fator(c) == null) { t.fora++; return; }
+      const p = periodo(c);
+      t.saldo += usd(c, c.saldo) || 0; t.patrimonio += usd(c, c.patrimonio) || 0; t.hoje += usd(c, c.lucro_hoje) || 0;
+      t.luc += usd(c, p.luc) || 0; t.base += usd(c, p.base) || 0; t.dep += usd(c, p.dep) || 0; t.saq += usd(c, p.saq) || 0;
+      t.saqTotal += usd(c, c.saques) || 0; t.aberto += usd(c, c.lucro_aberto) || 0; t.posicoes += c.posicoes || 0;
+    });
+    t.pct = pct(t.luc, t.base);
+    return t;
+  }
+
+  /* ---------- resumo, tabelas, cartões ---------- */
   let selecionada = null;
 
   function resumo() {
-    const cs = DADOS.contas;
-    const est = cs.map(estado);
-    const melhor = cs.slice().filter((c) => deriv(c).mesPct != null).sort((a, b) => deriv(b).mesPct - deriv(a).mesPct)[0];
+    const t = totais(contasFiltradas()), est = DADOS.contas.map(estado);
     $("of-resumo").innerHTML = `
-      <section class="tool"><div class="of-num">${cs.length}</div><div class="of-lbl">contas no escritório</div></section>
-      <section class="tool"><div class="of-num">${est.filter((e) => e === "operando").length} <span class="of-lbl">operando</span> · ${est.filter((e) => e !== "offline").length} <span class="of-lbl">conectadas</span></div><div class="of-lbl">agora</div></section>
-      <section class="tool"><div class="of-num ${melhor ? cls(deriv(melhor).mesPct) : ""}">${melhor ? sinal(deriv(melhor).mesPct, 1) + "%" : "–"}</div><div class="of-lbl">melhor do mês${melhor ? ": " + esc(melhor.apelido) : ""}</div></section>`;
+      <section class="tool"><div class="of-num">${US(t.patrimonio, 0)}</div><div class="of-lbl">patrimônio ${FILTRO.robo ? "do robô" : "somado"} · saldo ${US(t.saldo, 0)}</div></section>
+      <section class="tool"><div class="of-num ${cls(t.luc)}">${USs(t.luc)}</div><div class="of-lbl">resultado ${nomePeriodo()}${t.pct != null ? ` · <b class="${cls(t.pct)}">${sinal(t.pct, 2)}%</b>` : ""}</div></section>
+      <section class="tool"><div class="of-num">${US(t.saq)}</div><div class="of-lbl">saques ${nomePeriodo()} · total ${US(t.saqTotal)}</div></section>
+      <section class="tool"><div class="of-num">${est.filter((e) => e === "operando").length} <span class="of-lbl">operando</span> · ${est.filter((e) => e !== "offline").length} <span class="of-lbl">de ${DADOS.contas.length} conectadas</span></div><div class="of-lbl">em aberto ${USs(t.aberto)} em ${t.posicoes} posições</div></section>`;
     const b = $("of-modo");
     b.hidden = false;
     b.textContent = DADOS.modo === "exemplo" ? "exemplo" : "ao vivo";
     b.classList.toggle("live", DADOS.modo !== "exemplo");
+  }
+
+  function tabelaTotais() {
+    const cs = contasFiltradas(), t = totais(cs);
+    $("of-tot-per").textContent = `Resultado ${nomePeriodo()}. Valores em US$.`;
+    const linha = (c) => {
+      const p = periodo(c), e = estado(c);
+      return `<tr${c.id === selecionada ? ' class="sel"' : ""}><td><span class="of-dot ${e}"></span> <a href="#conta-${esc(c.id)}">${esc(c.apelido)}</a><div class="small muted">${esc(c.moeda || "")}${ehCentavo(c) ? " (centavos)" : ""}</div></td>
+        <td class="r">${US(usd(c, c.saldo))}</td><td class="r">${US(usd(c, c.patrimonio))}</td>
+        <td class="r ${cls(p.luc)}">${USs(usd(c, p.luc))}${p.aprox ? "*" : ""}</td><td class="r ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}</td>
+        <td class="r ${cls(c.lucro_hoje)}">${USs(usd(c, c.lucro_hoje))}</td><td class="r">${US(usd(c, p.dep))}</td><td class="r">${US(usd(c, p.saq))}</td>
+        <td class="r ${cls(c.lucro_aberto)}">${c.posicoes ? `${USs(usd(c, c.lucro_aberto))} <span class="muted small">(${c.posicoes})</span>` : "–"}</td></tr>`;
+    };
+    $("of-totais").innerHTML = `<thead><tr><th>Mesa</th><th class="r">Saldo</th><th class="r">Patrimônio</th><th class="r">Resultado</th><th class="r">%</th><th class="r">Hoje</th><th class="r">Depósitos</th><th class="r">Saques</th><th class="r">Em aberto</th></tr></thead>
+      <tbody>${cs.map(linha).join("")}</tbody>
+      <tfoot><tr><th>Total</th><th class="r">${US(t.saldo)}</th><th class="r">${US(t.patrimonio)}</th><th class="r ${cls(t.luc)}">${USs(t.luc)}</th><th class="r ${cls(t.pct)}">${t.pct == null ? "–" : sinal(t.pct, 2) + "%"}</th>
+      <th class="r ${cls(t.hoje)}">${USs(t.hoje)}</th><th class="r">${US(t.dep)}</th><th class="r">${US(t.saq)}</th><th class="r ${cls(t.aberto)}">${USs(t.aberto)}</th></tr></tfoot>`;
+  }
+
+  const CORES = ["#17845a", "#b8892b", "#2f6fb0", "#c2412f", "#7a4fa8", "#2a9a9a"];
+  function tabelaMeses() {
+    const cs = contasFiltradas();
+    const ks = [...new Set(cs.flatMap((c) => mesesDe(c).map((m) => m.mes)))].sort().reverse().slice(0, 12);
+    const aprox = cs.some((c) => !(Array.isArray(c.meses) && c.meses.length));
+    $("of-meses-nota").textContent = aprox ? "* Estimado pela curva de saldo diária (inclui depósitos e saques). Atualize o robô para a versão 1.02 para ver o resultado exato de cada mês, com depósitos, saques e trades." : "";
+    if (!ks.length) { $("of-meses").innerHTML = ""; $("of-graf-meses").innerHTML = `<p class="muted">Sem histórico ainda.</p>`; return; }
+    const cel = (c, k) => { const m = mesesDe(c).find((x) => x.mes === k); if (!m) return `<td class="r muted">–</td>`; const p = pctMes(m);
+      return `<td class="r"><span class="${cls(m.luc)}">${USs(usd(c, m.luc))}${m.aprox ? "*" : ""}</span><div class="small ${cls(p)}">${p == null ? "" : sinal(p, 2) + "%"}${m.saq ? ` · saque ${US(usd(c, m.saq), 0)}` : ""}</div></td>`; };
+    const totMes = (k) => { let l = 0, b = 0, s = 0; cs.forEach((c) => { const m = mesesDe(c).find((x) => x.mes === k); if (m && fator(c) != null) { l += usd(c, m.luc); b += usd(c, m.ini + (m.dep || 0)); s += usd(c, m.saq || 0); } }); return { l, p: pct(l, b), s }; };
+    $("of-meses").innerHTML = `<thead><tr><th>Mês</th>${cs.map((c) => `<th class="r">${esc(c.apelido)}</th>`).join("")}${cs.length > 1 ? `<th class="r">Total</th>` : ""}</tr></thead>
+      <tbody>${ks.map((k) => { const t = totMes(k); return `<tr${k === FILTRO.mes ? ' class="sel"' : ""}><td>${nomeMes(k)}</td>${cs.map((c) => cel(c, k)).join("")}${cs.length > 1 ? `<td class="r"><b class="${cls(t.l)}">${USs(t.l)}</b><div class="small ${cls(t.p)}">${t.p == null ? "" : sinal(t.p, 2) + "%"}${t.s ? ` · saques ${US(t.s, 0)}` : ""}</div></td>` : ""}</tr>`; }).join("")}</tbody>`;
+    // gráfico de barras agrupadas (até 6 meses)
+    const ult = ks.slice(0, 6).reverse(), W = 720, H = 220, pad = 34;
+    const vals = ult.flatMap((k) => cs.map((c) => { const m = mesesDe(c).find((x) => x.mes === k); return m ? usd(c, m.luc) || 0 : 0; }));
+    const mx = Math.max(1, ...vals.map(Math.abs)), mn = Math.min(0, ...vals), top = Math.max(0, ...vals), esc0 = (H - pad * 2) / ((top - mn) || 1);
+    const y0 = pad + top * esc0, gw = (W - 20) / ult.length, bw = Math.min(26, (gw - 16) / Math.max(1, cs.length));
+    let barras = "";
+    ult.forEach((k, i) => {
+      cs.forEach((c, j) => { const m = mesesDe(c).find((x) => x.mes === k); const v = m ? usd(c, m.luc) || 0 : 0; const h = Math.abs(v) * esc0;
+        const x = 10 + i * gw + (gw - bw * cs.length) / 2 + j * bw; barras += `<rect x="${x.toFixed(1)}" y="${(v >= 0 ? y0 - h : y0).toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" fill="${CORES[DADOS.contas.indexOf(c) % CORES.length]}" rx="2"><title>${esc(c.apelido)} · ${nomeMes(k)}: ${USs(v)}</title></rect>`; });
+      barras += `<text x="${(10 + i * gw + gw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="of-ax">${nomeMes(k, true)}</text>`;
+    });
+    const leg = cs.map((c) => `<span><i style="background:${CORES[DADOS.contas.indexOf(c) % CORES.length]}"></i>${esc(c.apelido)}</span>`).join("");
+    $("of-graf-meses").innerHTML = `<div class="of-leg">${leg}</div><svg class="of-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Resultado por mês de cada robô em dólar"><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" class="of-zero"/>${barras}</svg>`;
   }
 
   function spark(curva) {
@@ -99,34 +214,45 @@
     const min = Math.min(...ys), max = Math.max(...ys), w = 260, h = 54, pad = 3;
     const pts = ys.map((y, i) => `${(i / (ys.length - 1)) * w},${h - pad - ((y - min) / (max - min || 1)) * (h - pad * 2)}`).join(" ");
     const cor = ys[ys.length - 1] >= ys[0] ? "var(--up)" : "var(--down)";
-    return `<svg class="of-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Saldo nos últimos ${ys.length} dias de pregão">
+    return `<svg class="of-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Saldo nos últimos ${ys.length} dias">
       <polyline points="0,${h} ${pts} ${w},${h}" fill="${cor}" fill-opacity=".1" stroke="none"/>
       <polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
   }
 
   function cartoes() {
-    const ordem = $("of-ordem").value, tipo = $("of-tipo").value;
-    let cs = DADOS.contas.filter((c) => !tipo || c.tipo === tipo);
-    const k = { mes: (c) => deriv(c).mesPct, total: (c) => deriv(c).totalPct, hoje: (c) => deriv(c).hojePct }[ordem];
+    const ordem = $("of-ordem").value;
+    let cs = contasFiltradas();
+    const k = { mes: (c) => periodo(c).pct, total: (c) => deriv(c).totalPct, hoje: (c) => deriv(c).hojePct }[ordem];
     cs = cs.slice().sort(k ? (a, b) => (k(b) ?? -1e9) - (k(a) ?? -1e9) : (a, b) => a.apelido.localeCompare(b.apelido, "pt-BR"));
     if (!cs.length) { $("of-cards").innerHTML = `<p class="muted">Nenhuma conta com esse filtro.</p>`; return; }
     $("of-cards").innerHTML = cs.map((c) => {
-      const d = deriv(c), e = estado(c);
+      const d = deriv(c), e = estado(c), p = periodo(c), ms = mesesDe(c).filter((m) => !m.aprox || mesesDe(c).length > 1);
+      const comPct = ms.map((m) => ({ m, p: pctMes(m) })).filter((x) => x.p != null);
+      const melhor = comPct.slice().sort((a, b) => b.p - a.p)[0], pior = comPct.slice().sort((a, b) => a.p - b.p)[0];
+      const media = comPct.length ? comPct.reduce((s, x) => s + x.p, 0) / comPct.length : null;
+      const liquido = c.saldo != null && c.depositos != null ? c.saldo + (c.saques || 0) - c.depositos : null;
       return `<article class="of-card${selecionada === c.id ? " sel" : ""}" id="conta-${esc(c.id)}">
         <header><span class="of-dot ${e}" title="${ESTADO_TXT[e]}"></span><h3>${esc(c.apelido)}</h3><span class="of-tag ${c.tipo === "real" ? "real" : ""}">${esc(c.tipo || "?")}</span></header>
-        <p class="meta">${esc(c.trader || "")}${c.trader ? " · " : ""}${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
-        <div class="of-big ${cls(d.mesPct)}">${d.mesPct == null ? "–" : sinal(d.mesPct, 1) + "%"}<small>no mês</small></div>
+        <p class="meta">${esc(c.corretora || "")}${c.alavancagem ? ` · 1:${c.alavancagem}` : ""} · ${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
+        <div class="of-big ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}<small>${nomePeriodo()}</small></div>
+        <div class="of-big2 ${cls(p.luc)}">${duplo(c, p.luc, true)}${p.aprox ? "*" : ""}</div>
         ${spark(c.curva)}
         <dl>
-          <dt>Hoje</dt><dd class="${cls(c.lucro_hoje)}">${dinheiroS(c.lucro_hoje, c.moeda)}</dd>
-          <dt>Semana</dt><dd class="${cls(c.lucro_semana)}">${dinheiroS(c.lucro_semana, c.moeda)}</dd>
-          <dt>Desde o início</dt><dd class="${cls(d.totalPct)}">${d.totalPct == null ? "–" : sinal(d.totalPct, 1) + "%"}</dd>
-          <dt>Saldo</dt><dd>${dinheiro(c.saldo, c.moeda)}</dd>
-          <dt>Patrimônio</dt><dd>${dinheiro(c.patrimonio, c.moeda)}</dd>
-          <dt>Em aberto</dt><dd class="${cls(c.lucro_aberto)}">${c.posicoes ? `${dinheiroS(c.lucro_aberto, c.moeda)} <span class="muted small">(${c.posicoes})</span>` : "sem posição"}</dd>
+          <dt>Hoje</dt><dd class="${cls(c.lucro_hoje)}">${duplo(c, c.lucro_hoje, true)}</dd>
+          <dt>Semana</dt><dd class="${cls(c.lucro_semana)}">${duplo(c, c.lucro_semana, true)}</dd>
+          <dt>Saldo</dt><dd>${duplo(c, c.saldo)}</dd>
+          <dt>Patrimônio</dt><dd>${duplo(c, c.patrimonio)}</dd>
+          <dt>Em aberto</dt><dd class="${cls(c.lucro_aberto)}">${c.posicoes ? `${duplo(c, c.lucro_aberto, true)} <span class="muted small">em ${c.posicoes} posições</span>` : "sem posição"}</dd>
           ${c.simbolos ? `<dt>Pares</dt><dd>${esc(c.simbolos)}</dd>` : ""}
-          <dt>Acerto</dt><dd>${d.acerto == null ? "–" : TGN.nf(d.acerto, 0) + "% de " + c.trades}</dd>
-          <dt>Queda máxima</dt><dd>${c.drawdown_max_pct == null ? "–" : TGN.nf(c.drawdown_max_pct, 1) + "%"}</dd>
+          <dt>Depósitos</dt><dd>${duplo(c, c.depositos)}</dd>
+          <dt>Saques</dt><dd>${c.saques == null ? `<span class="muted small">robô 1.02</span>` : duplo(c, c.saques)}</dd>
+          <dt>Lucro desde o início</dt><dd class="${cls(c.lucro_total)}">${duplo(c, c.lucro_total, true)} <span class="small">${d.totalPct == null ? "" : `(${sinal(d.totalPct, 2)}%)`}</span></dd>
+          ${liquido != null && c.saques != null ? `<dt>Saldo + saques − depósitos</dt><dd class="${cls(liquido)}">${duplo(c, liquido, true)}</dd>` : ""}
+          ${melhor ? `<dt>Melhor mês</dt><dd class="up">${nomeMes(melhor.m.mes, true)} ${sinal(melhor.p, 2)}%</dd>` : ""}
+          ${pior && comPct.length > 1 ? `<dt>Pior mês</dt><dd class="${cls(pior.p)}">${nomeMes(pior.m.mes, true)} ${sinal(pior.p, 2)}%</dd>` : ""}
+          ${media != null && comPct.length > 1 ? `<dt>Média por mês</dt><dd class="${cls(media)}">${sinal(media, 2)}%</dd>` : ""}
+          <dt>Trades ${p.tr != null && FILTRO.mes !== "tudo" ? "no período" : "no total"}</dt><dd>${p.tr != null && FILTRO.mes !== "tudo" ? `${p.tr} · acerto ${p.tr ? TGN.nf((p.gan / p.tr) * 100, 0) + "%" : "–"}` : `${c.trades ?? "–"} · acerto ${d.acerto == null ? "–" : TGN.nf(d.acerto, 0) + "%"}`}</dd>
+          <dt>Queda máxima</dt><dd>${c.drawdown_max_pct == null ? "–" : TGN.nf(c.drawdown_max_pct, 2) + "%"}</dd>
         </dl>
         <button class="go" type="button" data-ver="${esc(c.id)}">Ver a mesa no escritório ↑</button>
       </article>`;
@@ -139,19 +265,20 @@
     const c = DADOS.contas.find((x) => x.id === id);
     const box = $("of-pick");
     if (!c) { box.hidden = true; cena && cena.destacar(null); return; }
-    const d = deriv(c), e = estado(c);
+    const p = periodo(c), e = estado(c);
     box.hidden = false;
     box.innerHTML = `<button class="x" type="button" aria-label="Fechar">×</button>
       <h3 class="hl">${esc(c.apelido)}</h3>
       <div class="muted small">${ESTADO_TXT[e]}${c.simbolos ? " · " + esc(c.simbolos) : ""}</div>
-      <div style="margin-top:6px">Mês <b class="${cls(d.mesPct)}">${d.mesPct == null ? "–" : sinal(d.mesPct, 1) + "%"}</b> · Hoje <b class="${cls(c.lucro_hoje)}">${dinheiroS(c.lucro_hoje, c.moeda)}</b></div>
+      <div style="margin-top:6px">${nomePeriodo()[0].toUpperCase() + nomePeriodo().slice(1)} <b class="${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}</b> (${USs(usd(c, p.luc))}) · Hoje <b class="${cls(c.lucro_hoje)}">${USs(usd(c, c.lucro_hoje))}</b></div>
       <a href="#conta-${esc(c.id)}">Ver todos os números ↓</a>`;
     box.querySelector(".x").onclick = () => selecionar(null);
     if (cena) cena.destacar(id, origem === "cartao");
   }
 
   $("of-ordem").addEventListener("change", cartoes);
-  $("of-tipo").addEventListener("change", cartoes);
+  $("of-mes").addEventListener("change", (e) => { FILTRO.mes = e.target.value; desenharTudo(); });
+  $("of-robo").addEventListener("change", (e) => { FILTRO.robo = e.target.value; desenharTudo(); if (FILTRO.robo) selecionar(FILTRO.robo, "cartao"); });
   $("of-cards").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-ver]");
     if (!b) return;
@@ -166,7 +293,10 @@
       $("office").innerHTML = `<div class="of-fail"><div><strong>O escritório em 3D não carregou.</strong><br>Os resultados das contas continuam logo abaixo.</div></div>`;
       return null;
     }
-    return window.TGNEscritorio3D($("office"), { dados: () => DADOS, estado, deriv, sinal, selecionar, ESTADO_TXT });
+    return window.TGNEscritorio3D($("office"), {
+      dados: () => DADOS, estado, deriv, sinal, selecionar, ESTADO_TXT, DONO,
+      usd, fator, periodo, totais, mesesDe, pctMes, nomeMes, nomePeriodo, filtro: () => FILTRO, CORES,
+    });
   }
 
   /* ---------- dados ao vivo (Supabase) ---------- */
@@ -189,9 +319,9 @@
     }
   }
 
-  function desenharTudo() { resumo(); cartoes(); if (cena) cena.atualizar(); if (selecionada) selecionar(selecionada); }
+  function desenharTudo() { opcoesFiltro(); resumo(); tabelaTotais(); tabelaMeses(); cartoes(); if (cena) cena.atualizar(); if (selecionada) selecionar(selecionada); }
 
-  resumo(); cartoes();
+  opcoesFiltro(); resumo(); tabelaTotais(); tabelaMeses(); cartoes();
   cena = montarCena();
   carregar();
   setInterval(() => { if (CONFIG.url) carregar(); else desenharTudo(); }, ATUALIZA_SEG * 1000);
