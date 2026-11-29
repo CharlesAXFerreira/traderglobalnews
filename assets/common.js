@@ -355,6 +355,97 @@
     s.onerror = () => s.remove();
     document.head.appendChild(s);
   }
+
+  /* Mini TV: quando a TV Trader estava tocando e a pessoa vai para outra página,
+     o mesmo canal continua numa janelinha flutuante que dá para arrastar. */
+  (function miniTv() {
+    if (here === "tv.html") return;
+    const m = store.get("tgnTvMini");
+    if (!m || !m.on || !/^UC[\w-]{22}$/.test(m.id || "")) return;
+    const big = store.get("tgnTvMiniBig", false);
+    const box = document.createElement("div");
+    box.className = "tv-mini" + (big ? " big" : "");
+    box.setAttribute("role", "region"); box.setAttribute("aria-label", "TV Trader em miniatura");
+    const src = (m.ch ? "https://www.youtube.com/embed/live_stream?channel=" + m.id + "&" : "https://www.youtube.com/embed/videoseries?list=UULV" + m.id.slice(2) + "&") +
+      "autoplay=1&mute=1&playsinline=1&rel=0&hl=pt-BR&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    box.innerHTML = `<div class="tv-mini-bar" title="Arraste para mover"><span class="tv-mini-dot"></span><strong>${TGN.esc(m.n || "TV Trader")}</strong>
+      <button type="button" data-a="som" aria-label="Ligar ou desligar o som">🔇</button>
+      <button type="button" data-a="tam" aria-label="Aumentar ou diminuir">⤢</button>
+      <a href="tv.html" aria-label="Abrir a TV Trader">↗</a>
+      <button type="button" data-a="x" aria-label="Fechar a mini TV">✕</button></div>
+      <div class="tv-mini-video"><iframe title="${TGN.esc(m.n || "TV")} ao vivo" src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+    document.body.appendChild(box);
+
+    /* Posição: canto inferior direito, ou onde a pessoa deixou. */
+    function place(x, y) {
+      const w = box.offsetWidth, h = box.offsetHeight, vw = innerWidth, vh = innerHeight;
+      const bottomGap = getComputedStyle(document.querySelector(".bottom-nav") || document.body).display === "grid" ? 70 : 16;
+      if (x == null) { x = vw - w - 16; y = vh - h - bottomGap; }
+      x = Math.min(Math.max(8, x), vw - w - 8); y = Math.min(Math.max(8, y), vh - h - 8);
+      box.style.left = x + "px"; box.style.top = y + "px";
+      return [x, y];
+    }
+    const pos = store.get("tgnTvMiniPos");
+    place(pos && pos[0], pos && pos[1]);
+    addEventListener("resize", () => { const r = box.getBoundingClientRect(); place(r.left, r.top); });
+
+    /* Arrastar pela barra (mouse e dedo). */
+    const bar = box.querySelector(".tv-mini-bar");
+    let drag = null;
+    bar.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button,a")) return;
+      const r = box.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+      box.classList.add("drag"); bar.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    bar.addEventListener("pointermove", (e) => { if (drag) place(e.clientX - drag.dx, e.clientY - drag.dy); });
+    const end = () => { if (!drag) return; drag = null; box.classList.remove("drag"); const r = box.getBoundingClientRect(); store.set("tgnTvMiniPos", [Math.round(r.left), Math.round(r.top)]); };
+    bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+
+    /* Controle do player pela API oficial do YouTube: entra no ponto ao vivo e liga o som. */
+    let player = null, wantSound = !!m.sound;
+    const btnSom = box.querySelector('[data-a="som"]');
+    const setSound = (on) => {
+      wantSound = on; btnSom.textContent = on ? "🔊" : "🔇";
+      const mm = store.get("tgnTvMini"); if (mm) { mm.sound = on; store.set("tgnTvMini", mm); }
+      if (!player) return;
+      try { if (on) { player.unMute(); player.setVolume(100); player.playVideo(); } else player.mute(); } catch (e) {}
+    };
+    btnSom.textContent = "🔇";
+    const go = () => {
+      let skips = 0, jumped = "";
+      player = new YT.Player(box.querySelector("iframe"), { events: {
+        onReady: () => { try { player.playVideo(); } catch (e) {} },
+        onStateChange: (ev) => {
+          if (ev.data !== YT.PlayerState.PLAYING) return;
+          let d = {}; try { d = player.getVideoData() || {}; } catch (e) {}
+          if (d.isLive) { if (jumped !== d.video_id) { jumped = d.video_id; try { player.seekTo(player.getDuration() + 60, true); } catch (e) {} } }
+          else if (!m.ch && skips < 8) { skips++; try { player.nextVideo(); } catch (e) {} return; }
+          if (wantSound && player.isMuted()) {
+            try { player.unMute(); } catch (e) {}
+            /* Se o navegador não deixar tocar com som sem um clique, volta para o mudo e mostra o botão. */
+            setTimeout(() => { try { if (player.getPlayerState() !== YT.PlayerState.PLAYING || player.isMuted()) { player.mute(); player.playVideo(); btnSom.textContent = "🔇"; box.classList.add("ask"); } else btnSom.textContent = "🔊"; } catch (e) {} }, 900);
+          }
+        },
+      } });
+    };
+    if (window.YT && window.YT.Player) go();
+    else {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { prev && prev(); go(); };
+      const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(t);
+    }
+
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-a]"); if (!b) return;
+      if (b.dataset.a === "som") { box.classList.remove("ask"); setSound(btnSom.textContent !== "🔊"); }
+      if (b.dataset.a === "tam") { box.classList.toggle("big"); store.set("tgnTvMiniBig", box.classList.contains("big")); const r = box.getBoundingClientRect(); place(r.left, r.top); }
+      if (b.dataset.a === "x") {
+        try { player && player.stopVideo(); } catch (e) {}
+        box.remove(); const mm = store.get("tgnTvMini"); if (mm) { mm.on = false; store.set("tgnTvMini", mm); }
+      }
+    });
+  })();
   brkLoad(true);
   setInterval(() => brkLoad(false), 120000);
   document.querySelectorAll(".theme").forEach((b) => b.addEventListener("click", () => setTheme(TGN.theme() === "dark" ? "light" : "dark")));

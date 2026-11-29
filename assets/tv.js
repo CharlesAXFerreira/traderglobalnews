@@ -62,6 +62,11 @@
       o.p = new YT.Player(iframe, { events: {
         onReady: () => { try { soundFor(slot) ? o.p.unMute() : o.p.mute(); o.p.playVideo(); } catch (e) {} },
         onStateChange: ev => {
+          // Lembra o canal que está com som para o mini player das outras páginas.
+          if (soundFor(o.slot) && (ev.data === YT.PlayerState.PLAYING || ev.data === YT.PlayerState.PAUSED)) {
+            const c = byId[slots[o.slot]];
+            TGN.store.set("tgnTvMini", { id: c.id, n: c.n, ch: !!c.ch, on: ev.data === YT.PlayerState.PLAYING, sound: (() => { try { return !o.p.isMuted(); } catch (e) { return false; } })() });
+          }
           if (ev.data !== YT.PlayerState.PLAYING) return;
           let d = {}; try { d = o.p.getVideoData() || {}; } catch (e) {}
           if (d.isLive) {
