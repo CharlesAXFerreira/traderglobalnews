@@ -81,15 +81,22 @@
 
   /* conversão para dólar: USC = centavo de dólar (100 USC = US$ 1) */
   const FATOR_USD = { USD: 1, USC: 0.01, USX: 0.01 };
-  const fator = (c) => FATOR_USD[String(c.moeda || "").toUpperCase()] ?? null;
+  /* contas com patrocínio da corretora: ela multiplica o depósito (ex.: 30X = 30 vezes),
+     então o capital próprio do trader é o valor da conta dividido pelo multiplicador */
+  const PATROCINIO = { "30x": 30 };
+  const patrocinio = (c) => +c.patrocinio || PATROCINIO[String(c.apelido || "").trim().toLowerCase()] || 1;
+  const moedaUSD = (c) => FATOR_USD[String(c.moeda || "").toUpperCase()] ?? null;
+  const fator = (c) => (moedaUSD(c) == null ? null : moedaUSD(c) / patrocinio(c));
   const usd = (c, v) => (v == null || fator(c) == null ? null : v * fator(c));
   const US = (v, d = 2) => (v == null ? "–" : `US$ ${TGN.nf(v, d)}`);
   const USs = (v, d = 2) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}US$ ${TGN.nf(Math.abs(v), d)}`);
-  const ehCentavo = (c) => fator(c) === 0.01;
+  const ehCentavo = (c) => moedaUSD(c) === 0.01;
+  const convertida = (c) => fator(c) != null && fator(c) !== 1;
+  const nominal = (c, v, s) => (s ? dinheiroS(v, c.moeda) : dinheiro(v, c.moeda)) + (patrocinio(c) > 1 ? " na conta" : "");
   // valor na moeda da conta e, se for USC, o equivalente em dólar
   // nas contas em centavos, mostra primeiro em dólar e embaixo o valor em USC
-  const duplo = (c, v, s) => (v == null ? "–" : ehCentavo(c)
-    ? `${s ? USs(usd(c, v)) : US(usd(c, v))}<span class="of-usc">${s ? dinheiroS(v, c.moeda) : dinheiro(v, c.moeda)}</span>`
+  const duplo = (c, v, s) => (v == null ? "–" : convertida(c)
+    ? `${s ? USs(usd(c, v)) : US(usd(c, v))}<span class="of-usc">${nominal(c, v, s)}</span>`
     : (s ? dinheiroS(v, c.moeda) : dinheiro(v, c.moeda)));
 
   /* meses: [["2026-11", inicio, fim, lucro, depositos, saques, trades, ganhos]] do robô 1.02;
@@ -169,7 +176,7 @@
     $("of-tot-per").textContent = `Resultado ${nomePeriodo()}. Valores em US$.`;
     const linha = (c) => {
       const p = periodo(c), e = estado(c);
-      return `<tr${c.id === selecionada ? ' class="sel"' : ""}><td><span class="of-dot ${e}"></span> <a href="#conta-${esc(c.id)}">${esc(c.apelido)}</a><div class="small muted">${esc(c.moeda || "")}${ehCentavo(c) ? " (centavos)" : ""}</div></td>
+      return `<tr${c.id === selecionada ? ' class="sel"' : ""}><td><span class="of-dot ${e}"></span> <a href="#conta-${esc(c.id)}">${esc(c.apelido)}</a><div class="small muted">${esc(c.moeda || "")}${ehCentavo(c) ? " (centavos)" : ""}${patrocinio(c) > 1 ? ` · patrocínio ${patrocinio(c)}x` : ""}</div></td>
         <td class="r">${US(usd(c, c.saldo))}</td><td class="r">${US(usd(c, c.patrimonio))}</td>
         <td class="r ${cls(p.luc)}">${USs(usd(c, p.luc))}${p.aprox ? "*" : ""}</td><td class="r ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}</td>
         <td class="r ${cls(c.lucro_hoje)}">${USs(usd(c, c.lucro_hoje))}</td><td class="r">${US(usd(c, p.dep))}</td><td class="r">${US(usd(c, p.saq))}</td>
@@ -233,7 +240,7 @@
       const liquido = c.saldo != null && c.depositos != null ? c.saldo + (c.saques || 0) - c.depositos : null;
       return `<article class="of-card${selecionada === c.id ? " sel" : ""}" id="conta-${esc(c.id)}">
         <header><span class="of-dot ${e}" title="${ESTADO_TXT[e]}"></span><h3>${esc(c.apelido)}</h3><span class="of-tag ${c.tipo === "real" ? "real" : ""}">${esc(c.tipo || "?")}</span></header>
-        <p class="meta">${esc(c.corretora || "")}${c.alavancagem ? ` · 1:${c.alavancagem}` : ""} · ${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
+        <p class="meta">${esc(c.corretora || "")}${c.alavancagem ? ` · 1:${c.alavancagem}` : ""}${patrocinio(c) > 1 ? ` · patrocínio ${patrocinio(c)}x (seu capital = conta ÷ ${patrocinio(c)})` : ""} · ${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
         <div class="of-big ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}<small>${nomePeriodo()}</small></div>
         <div class="of-big2 ${cls(p.luc)}">${duplo(c, p.luc, true)}${p.aprox ? "*" : ""}</div>
         ${spark(c.curva)}
