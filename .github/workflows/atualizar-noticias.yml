@@ -30,6 +30,9 @@ jobs:
         continue-on-error: true
         env:
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+      - name: Vídeos dos canais da TV Trader
+        run: python3 scripts/fetch_tv_videos.py
+        continue-on-error: true
       - name: Salvar se mudou
         run: |
           git config user.name "tgn-bot"

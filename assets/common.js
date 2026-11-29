@@ -366,14 +366,17 @@
     const box = document.createElement("div");
     box.className = "tv-mini" + (big ? " big" : "");
     box.setAttribute("role", "region"); box.setAttribute("aria-label", "TV Trader em miniatura");
-    const src = (m.ch ? "https://www.youtube.com/embed/live_stream?channel=" + m.id + "&" : "https://www.youtube.com/embed/videoseries?list=UULV" + m.id.slice(2) + "&") +
+    const vidOk = /^[\w-]{11}$/.test(m.v || "");
+    const live = !vidOk && m.m !== "last";
+    const src = (vidOk ? "https://www.youtube.com/embed/" + m.v + "?" : m.m === "last" ? "https://www.youtube.com/embed/videoseries?list=UU" + m.id.slice(2) + "&" :
+      m.ch ? "https://www.youtube.com/embed/live_stream?channel=" + m.id + "&" : "https://www.youtube.com/embed/videoseries?list=UULV" + m.id.slice(2) + "&") +
       "autoplay=1&mute=1&playsinline=1&rel=0&hl=pt-BR&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
     box.innerHTML = `<div class="tv-mini-bar" title="Arraste para mover"><span class="tv-mini-dot"></span><strong>${TGN.esc(m.n || "TV Trader")}</strong>
       <button type="button" data-a="som" aria-label="Ligar ou desligar o som">🔇</button>
       <button type="button" data-a="tam" aria-label="Aumentar ou diminuir">⤢</button>
       <a href="tv.html" aria-label="Abrir a TV Trader">↗</a>
       <button type="button" data-a="x" aria-label="Fechar a mini TV">✕</button></div>
-      <div class="tv-mini-video"><iframe title="${TGN.esc(m.n || "TV")} ao vivo" src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+      <div class="tv-mini-video"><iframe title="${TGN.esc(m.n || "TV")}" src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
     document.body.appendChild(box);
 
     /* Posição: canto inferior direito, ou onde a pessoa deixou. */
@@ -420,7 +423,7 @@
           if (ev.data !== YT.PlayerState.PLAYING) return;
           let d = {}; try { d = player.getVideoData() || {}; } catch (e) {}
           if (d.isLive) { if (jumped !== d.video_id) { jumped = d.video_id; try { player.seekTo(player.getDuration() + 60, true); } catch (e) {} } }
-          else if (!m.ch && skips < 8) { skips++; try { player.nextVideo(); } catch (e) {} return; }
+          else if (live && !m.ch && skips < 8) { skips++; try { player.nextVideo(); } catch (e) {} return; }
           if (wantSound && player.isMuted()) {
             try { player.unMute(); } catch (e) {}
             /* Se o navegador não deixar tocar com som sem um clique, volta para o mudo e mostra o botão. */
