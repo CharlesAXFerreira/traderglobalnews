@@ -58,29 +58,36 @@
 
   let DADOS = { modo: "exemplo", contas: exemplo() };
 
-  /* contas com patrocínio da corretora (ex.: 30X): a corretora multiplica o depósito
-     (30 vezes) e o lucro é dividido meio a meio. O site mostra só a parte do trader:
-     capital próprio = depósito ÷ multiplicador; lucros, perdas e saques = metade do bruto.
-     Os valores brutos da conta ficam em c.bruto. */
-  const PATROCINIO = { "30x": { mult: 30, parte: 0.5 } };
+  /* contas com patrocínio da corretora (ex.: 30X na Tauro): a alocação é o depósito × 30.
+     Lucro: meio a meio com a corretora. Perda: sai primeiro e inteira do depósito do trader;
+     depois que ele acaba, a corretora cobre até o piso. Piso fixo = alocação − 7% da alocação
+     (não sobe com o lucro). O site mostra só a parte do trader; os valores brutos ficam em c.bruto. */
+  const PATROCINIO = { "30x": { mult: 30, parte: 0.5, limite: 0.07 } };
   const patrocinioDe = (c) => PATROCINIO[String(c.apelido || "").trim().toLowerCase()] || null;
   function proprio(c) {
     const pt = patrocinioDe(c);
     if (!pt || c.bruto) return c;
-    const depB = +c.depositos || 0, depP = depB / pt.mult;
-    const fluxo = (v) => (v == null ? v : +(v * pt.parte).toFixed(2));
-    const estoque = (v) => (v == null ? v : +(depP + (v - depB) * pt.parte).toFixed(2));
-    const o = Object.assign({}, c, { bruto: c, patroc: pt });
-    o.depositos = c.depositos == null ? null : +depP.toFixed(2);
-    ["saldo", "patrimonio"].forEach((k) => (o[k] = estoque(c[k])));
-    ["lucro_hoje", "lucro_semana", "lucro_mes", "lucro_total", "lucro_aberto", "saques"].forEach((k) => (o[k] = fluxo(c[k])));
+    const aloc = +c.depositos || 0, dep = aloc / pt.mult, piso = aloc * (1 - pt.limite);
+    // parte do trader para um valor bruto da conta
+    const est = (v) => { if (v == null) return v; const r = +v - aloc; return +(r >= 0 ? dep + r * pt.parte : Math.max(0, dep + r)).toFixed(2); };
+    const dif = (fim, ini) => (fim == null || ini == null ? null : +(est(fim) - est(ini)).toFixed(2));
+    const o = Object.assign({}, c, { bruto: c, patroc: Object.assign({ aloc, piso }, pt) });
+    o.depositos = c.depositos == null ? null : +dep.toFixed(2);
+    o.saldo = est(c.saldo); o.patrimonio = est(c.patrimonio);
+    if (c.saldo != null) {
+      o.lucro_total = dif(c.saldo, aloc);
+      ["lucro_hoje", "lucro_semana", "lucro_mes"].forEach((k) => (o[k] = c[k] == null ? null : dif(c.saldo, c.saldo - c[k])));
+      o.lucro_aberto = dif(c.patrimonio ?? c.saldo, c.saldo);
+      o.margem_piso = +((c.patrimonio ?? c.saldo) - piso).toFixed(2);
+    }
+    o.saques = c.saques == null ? null : +(c.saques * pt.parte).toFixed(2);
     if (Array.isArray(c.curva)) {
-      o.curva = c.curva.map(([d, v]) => [d, estoque(+v)]);
+      o.curva = c.curva.map(([d, v]) => [d, est(+v)]);
       let pico = -Infinity, dd = 0;
       o.curva.forEach(([, v]) => { pico = Math.max(pico, v); if (pico > 0) dd = Math.max(dd, (pico - v) / pico * 100); });
       if (o.curva.length > 1) o.drawdown_max_pct = +dd.toFixed(2);
     }
-    if (Array.isArray(c.meses)) o.meses = c.meses.map((m) => [m[0], estoque(+m[1]), estoque(+m[2]), fluxo(+m[3]), +m[4] / pt.mult, fluxo(+m[5]), m[6], m[7]]);
+    if (Array.isArray(c.meses)) o.meses = c.meses.map((m) => { const dm = +m[4] / pt.mult; return [m[0], est(+m[1]), est(+m[2]), +(est(+m[2]) - est(+m[2] - +m[3])).toFixed(2), dm, +(+m[5] * pt.parte).toFixed(2), m[6], m[7]]; });
     return o;
   }
 
@@ -128,7 +135,7 @@
   const mesAtual = () => new Date().toISOString().slice(0, 7);
   function mesesDe(c) {
     if (Array.isArray(c.meses) && c.meses.length) {
-      return c.meses.map((m) => ({ mes: m[0], ini: +m[1], fim: +m[2], luc: +m[3], dep: +m[4], saq: +m[5], tr: +m[6], gan: +m[7], aprox: false }));
+      return c.meses.map((m) => ({ mes: m[0], ini: +m[1], fim: +m[2], luc: +m[3], dep: +m[4], saq: +m[5], tr: +m[6], gan: +m[7], aprox: false, base: c.patroc ? c.depositos : null }));
     }
     const out = [], cv = c.curva || [];
     let antes = null;
@@ -139,9 +146,11 @@
     });
     const k = mesAtual(); let m = out.find((x) => x.mes === k);
     if (c.lucro_mes != null) { if (!m) { m = { mes: k, ini: (c.saldo ?? 0) - c.lucro_mes, fim: c.saldo, dep: 0, saq: 0, tr: null, gan: null, aprox: true }; out.push(m); } m.luc = c.lucro_mes; }
+    if (c.patroc) out.forEach((m) => (m.base = c.depositos));
     return out;
   }
-  const pctMes = (m) => pct(m.luc, m.ini + (m.dep || 0));
+  // se o capital próprio da conta patrocinada zerou no início do mês, a % é sobre o depósito
+  const pctMes = (m) => pct(m.luc, m.ini + (m.dep || 0) > 0 ? m.ini + (m.dep || 0) : m.base);
 
   /* ---------- filtros ---------- */
   const FILTRO = { mes: mesAtual(), robo: "" };
@@ -160,7 +169,7 @@
     if (FILTRO.mes === "tudo") return { luc: c.lucro_total, pct: deriv(c).totalPct, dep: c.depositos, saq: c.saques, base: c.depositos, tr: c.trades, gan: c.trades_ganhos, aprox: false };
     const m = mesesDe(c).find((x) => x.mes === FILTRO.mes);
     if (!m) return { luc: null, pct: null, dep: null, saq: null, base: null, tr: null, gan: null, aprox: false };
-    return { luc: m.luc, pct: pctMes(m), dep: m.dep, saq: m.saq, base: m.ini + (m.dep || 0), tr: m.tr, gan: m.gan, aprox: m.aprox };
+    return { luc: m.luc, pct: pctMes(m), dep: m.dep, saq: m.saq, base: m.ini + (m.dep || 0) > 0 ? m.ini + (m.dep || 0) : (m.base || 0), tr: m.tr, gan: m.gan, aprox: m.aprox };
   }
   const nomePeriodo = () => (FILTRO.mes === "tudo" ? "desde o início" : FILTRO.mes === mesAtual() ? "no mês atual" : "em " + nomeMes(FILTRO.mes).toLowerCase());
   // somas em dólar
@@ -198,7 +207,7 @@
     $("of-tot-per").textContent = `Resultado ${nomePeriodo()}. Valores em US$.`;
     const linha = (c) => {
       const p = periodo(c), e = estado(c);
-      return `<tr${c.id === selecionada ? ' class="sel"' : ""}><td><span class="of-dot ${e}"></span> <a href="#conta-${esc(c.id)}">${esc(c.apelido)}</a><div class="small muted">${esc(c.moeda || "")}${ehCentavo(c) ? " (centavos)" : ""}${c.patroc ? ` · patrocínio ${c.patroc.mult}x` : ""}</div></td>
+      return `<tr${c.id === selecionada ? ' class="sel"' : ""}><td><span class="of-dot ${e}"></span> <a href="#conta-${esc(c.id)}">${esc(c.apelido)}</a><div class="small muted">${esc(c.moeda || "")}${ehCentavo(c) ? " (centavos)" : ""}${c.patroc ? ` · patrocínio ${c.patroc.mult}x · margem até o piso ${TGN.nf(c.margem_piso, 0)}` : ""}</div></td>
         <td class="r">${US(usd(c, c.saldo))}</td><td class="r">${US(usd(c, c.patrimonio))}</td>
         <td class="r ${cls(p.luc)}">${USs(usd(c, p.luc))}${p.aprox ? "*" : ""}</td><td class="r ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}</td>
         <td class="r ${cls(c.lucro_hoje)}">${USs(usd(c, c.lucro_hoje))}</td><td class="r">${US(usd(c, p.dep))}</td><td class="r">${US(usd(c, p.saq))}</td>
@@ -262,7 +271,7 @@
       const liquido = c.saldo != null && c.depositos != null ? c.saldo + (c.saques || 0) - c.depositos : null;
       return `<article class="of-card${selecionada === c.id ? " sel" : ""}" id="conta-${esc(c.id)}">
         <header><span class="of-dot ${e}" title="${ESTADO_TXT[e]}"></span><h3>${esc(c.apelido)}</h3><span class="of-tag ${c.tipo === "real" ? "real" : ""}">${esc(c.tipo || "?")}</span></header>
-        <p class="meta">${esc(c.corretora || "")}${c.alavancagem ? ` · 1:${c.alavancagem}` : ""}${c.patroc ? ` · patrocínio ${c.patroc.mult}x, lucro meio a meio` : ""} · ${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
+        <p class="meta">${esc(c.corretora || "")}${c.alavancagem ? ` · 1:${c.alavancagem}` : ""}${c.patroc ? ` · patrocínio ${c.patroc.mult}x: lucro meio a meio, perda sai do seu depósito` : ""} · ${ESTADO_TXT[e]} · ${c.atualizado_em ? TGN.ago(c.atualizado_em) : "nunca enviou"}</p>
         <div class="of-big ${cls(p.pct)}">${p.pct == null ? "–" : sinal(p.pct, 2) + "%"}<small>${nomePeriodo()}</small></div>
         <div class="of-big2 ${cls(p.luc)}">${duplo(c, p.luc, true)}${p.aprox ? "*" : ""}</div>
         ${spark(c.curva)}
@@ -271,6 +280,7 @@
           <dt>Semana</dt><dd class="${cls(c.lucro_semana)}">${duplo(c, c.lucro_semana, true)}</dd>
           <dt>Saldo</dt><dd>${duplo(c, c.saldo)}${c.patroc ? `<span class="of-usc">conta: ${dinheiro(c.bruto.saldo, c.moeda)}</span>` : ""}</dd>
           <dt>Patrimônio</dt><dd>${duplo(c, c.patrimonio)}</dd>
+          ${c.patroc ? `<dt>Margem até o piso</dt><dd class="${c.margem_piso > 0 ? "" : "down"}">${dinheiro(c.margem_piso, c.moeda)}<span class="of-usc">piso fixo ${dinheiro(c.patroc.piso, c.moeda)} (não sobe com o lucro)</span></dd>` : ""}
           <dt>Em aberto</dt><dd class="${cls(c.lucro_aberto)}">${c.posicoes ? `${duplo(c, c.lucro_aberto, true)} <span class="muted small">em ${c.posicoes} posições</span>` : "sem posição"}</dd>
           ${c.simbolos ? `<dt>Pares</dt><dd>${esc(c.simbolos)}</dd>` : ""}
           <dt>Depósitos</dt><dd>${duplo(c, c.depositos)}${c.patroc ? `<span class="of-usc">conta: ${dinheiro(c.bruto.depositos, c.moeda)}</span>` : ""}</dd>
