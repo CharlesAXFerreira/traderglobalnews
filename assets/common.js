@@ -368,7 +368,7 @@
     box.setAttribute("role", "region"); box.setAttribute("aria-label", "TV Trader em miniatura");
     const vidOk = /^[\w-]{11}$/.test(m.v || "");
     const live = !vidOk && m.m !== "last";
-    const src = (vidOk ? "https://www.youtube.com/embed/" + m.v + "?" : m.m === "last" ? "https://www.youtube.com/embed/videoseries?list=UU" + m.id.slice(2) + "&" :
+    const src = (vidOk ? "https://www.youtube.com/embed/" + m.v + "?" + (m.tm > 5 ? "start=" + Math.floor(m.tm) + "&" : "") : m.m === "last" ? "https://www.youtube.com/embed/videoseries?list=UU" + m.id.slice(2) + "&" :
       m.ch ? "https://www.youtube.com/embed/live_stream?channel=" + m.id + "&" : "https://www.youtube.com/embed/videoseries?list=UULV" + m.id.slice(2) + "&") +
       "autoplay=1&mute=1&playsinline=1&rel=0&hl=pt-BR&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
     box.innerHTML = `<div class="tv-mini-bar" title="Arraste para mover"><span class="tv-mini-dot"></span><strong>${TGN.esc(m.n || "TV Trader")}</strong>
@@ -432,6 +432,11 @@
         },
       } });
     };
+    /* Vídeo gravado: guarda o ponto para continuar na próxima página. */
+    addEventListener("pagehide", () => {
+      if (!vidOk || !player || !document.body.contains(box)) return;
+      try { const mm = store.get("tgnTvMini"); if (mm && mm.v === m.v) { mm.tm = Math.floor(player.getCurrentTime()); store.set("tgnTvMini", mm); } } catch (e) {}
+    });
     if (window.YT && window.YT.Player) go();
     else {
       const prev = window.onYouTubeIframeAPIReady;

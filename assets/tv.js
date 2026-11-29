@@ -91,7 +91,8 @@
   function remember(o, on) {
     const c = info(slots[o.slot]); if (!c) return;
     let sound = false; try { sound = !o.p.isMuted(); } catch (e) {}
-    st("tgnTvMini", { id: c.id, n: c.n, ch: !!c.ch, m: c.m, v: vids[o.slot] ? vids[o.slot].v : "", on, sound });
+    let tm = 0; try { if (vids[o.slot] && !(o.p.getVideoData() || {}).isLive) tm = Math.floor(o.p.getCurrentTime()); } catch (e) {}
+    st("tgnTvMini", { id: c.id, n: c.n, ch: !!c.ch, m: c.m, v: vids[o.slot] ? vids[o.slot].v : "", tm, on, sound });
   }
   function playingNow() {
     for (const o of players.values()) {
