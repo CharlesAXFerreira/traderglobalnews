@@ -12,7 +12,7 @@
 //+------------------------------------------------------------------+
 #property copyright "TraderGlobalNews"
 #property link      "https://www.traderglobalnews.com.br/escritorio.html"
-#property version   "1.02"
+#property version   "1.03"
 #property description "Envia os resultados da conta para o Escritório virtual do TraderGlobalNews. Só leitura: não opera e não usa senha."
 
 input string InpCodigo    = "";   // Código de conexão (você recebe do TraderGlobalNews)
@@ -204,7 +204,8 @@ void Enviar()
       + "\"trades\":"       + IntegerToString(trades) + ","
       + "\"trades_ganhos\":" + IntegerToString(ganhos) + ","
       + "\"simbolos\":\""   + Esc(simbolos) + "\","
-      + "\"curva\":["       + curva + "]"
+      + "\"curva\":["       + curva + "],"
+      + "\"relatorio\":"    + Relatorio()
       + "}";
    string corpo = "{\"p_token\":\"" + InpCodigo + "\",\"p_dados\":" + dados + "}";
 
@@ -251,5 +252,235 @@ string Meses()
       out += (StringLen(out) ? "," : "") + "[\"" + m_chave[i] + "\"," + Num(m_ini[i]) + "," + Num(m_fim[i]) + "," + Num(m_luc[i]) + ","
              + Num(m_dep[i]) + "," + Num(m_saq[i]) + "," + IntegerToString(m_tr[i]) + "," + IntegerToString(m_gan[i]) + "]";
    return out;
+  }
+//+------------------------------------------------------------------+
+
+//+------------------------------------------------------------------+
+//| RELATÓRIO DETALHADO (versão 1.03)                                |
+//| Por operação fechada: horário de entrada (hora de Brasília),     |
+//| dia da semana, sessão do mercado, abertura de Tóquio, Londres e  |
+//| Nova York, notícias de alto impacto do calendário do próprio MT5,|
+//| ativo, compra/venda e tempo da operação. Últimos 30 dias e       |
+//| últimos 12 meses. Recalculado a cada 15 minutos.                 |
+//+------------------------------------------------------------------+
+#define R_HORA   0     // 24 posições, hora de Brasília
+#define R_DIA    24    // 7 posições, segunda = 0
+#define R_SESS   31    // 5: Ásia, Londres, Londres+NY, Nova York, fora das sessões
+#define R_ABER   36    // 4: abertura de Tóquio, de Londres, de NY, fora de abertura
+#define R_NOT    40    // 2: perto de notícia forte, sem notícia
+#define R_DIR    42    // 2: compra, venda
+#define R_DUR    44    // 6: <5 min, 5-30 min, 30 min-2 h, 2-8 h, 8-24 h, mais de 1 dia
+#define R_N      50
+
+class Bloco
+  {
+public:
+   double l[R_N]; int t[R_N]; int g[R_N];
+   double luc, somaGan, somaPer, maiorGan, maiorPer, durSoma; int tr, gan;
+   string sNome[]; double sL[]; int sT[], sG[];
+   string eNome[]; string eMoeda[]; double eL[]; int eT[], eG[];
+   void Zerar()
+     {
+      ArrayInitialize(l, 0); ArrayInitialize(t, 0); ArrayInitialize(g, 0);
+      luc = somaGan = somaPer = maiorGan = maiorPer = durSoma = 0; tr = gan = 0;
+      ArrayResize(sNome, 0); ArrayResize(sL, 0); ArrayResize(sT, 0); ArrayResize(sG, 0);
+      ArrayResize(eNome, 0); ArrayResize(eMoeda, 0); ArrayResize(eL, 0); ArrayResize(eT, 0); ArrayResize(eG, 0);
+     }
+   void Slot(int i, double v) { l[i] += v; t[i]++; if(v > 0) g[i]++; }
+   void Simbolo(string s, double v)
+     {
+      int n = ArraySize(sNome), i = 0;
+      for(; i < n; i++) if(sNome[i] == s) break;
+      if(i == n) { ArrayResize(sNome, n + 1); ArrayResize(sL, n + 1); ArrayResize(sT, n + 1); ArrayResize(sG, n + 1); sNome[n] = s; sL[n] = 0; sT[n] = 0; sG[n] = 0; }
+      sL[i] += v; sT[i]++; if(v > 0) sG[i]++;
+     }
+   void Evento(string nome, string moeda, double v)
+     {
+      int n = ArraySize(eNome), i = 0;
+      for(; i < n; i++) if(eNome[i] == nome && eMoeda[i] == moeda) break;
+      if(i == n) { ArrayResize(eNome, n + 1); ArrayResize(eMoeda, n + 1); ArrayResize(eL, n + 1); ArrayResize(eT, n + 1); ArrayResize(eG, n + 1); eNome[n] = nome; eMoeda[n] = moeda; eL[n] = 0; eT[n] = 0; eG[n] = 0; }
+      eL[i] += v; eT[i]++; if(v > 0) eG[i]++;
+     }
+   string Faixa(int a, int n)
+     {
+      string o = "";
+      for(int i = a; i < a + n; i++) o += (i > a ? "," : "") + "[" + Num(l[i]) + "," + IntegerToString(t[i]) + "," + IntegerToString(g[i]) + "]";
+      return "[" + o + "]";
+     }
+   string Json()
+     {
+      // ativos: os 12 com mais operações; eventos: os 15 de maior resultado (em módulo)
+      string ss = "", ee = "";
+      int n = ArraySize(sNome); bool usado[]; ArrayResize(usado, n); ArrayInitialize(usado, false);
+      for(int k = 0; k < 12 && k < n; k++)
+        {
+         int b = -1; for(int i = 0; i < n; i++) if(!usado[i] && (b < 0 || sT[i] > sT[b])) b = i;
+         usado[b] = true;
+         ss += (k ? "," : "") + "[\"" + Esc(sNome[b]) + "\"," + Num(sL[b]) + "," + IntegerToString(sT[b]) + "," + IntegerToString(sG[b]) + "]";
+        }
+      n = ArraySize(eNome); ArrayResize(usado, n); ArrayInitialize(usado, false);
+      for(int k = 0; k < 15 && k < n; k++)
+        {
+         int b = -1; for(int i = 0; i < n; i++) if(!usado[i] && (b < 0 || MathAbs(eL[i]) > MathAbs(eL[b]))) b = i;
+         usado[b] = true;
+         ee += (k ? "," : "") + "[\"" + Esc(eNome[b]) + "\",\"" + Esc(eMoeda[b]) + "\"," + Num(eL[b]) + "," + IntegerToString(eT[b]) + "," + IntegerToString(eG[b]) + "]";
+        }
+      return "{\"res\":[" + Num(luc) + "," + IntegerToString(tr) + "," + IntegerToString(gan) + "," + Num(somaGan) + "," + Num(somaPer) + ","
+             + Num(maiorGan) + "," + Num(maiorPer) + "," + Num(tr ? durSoma / tr / 60.0 : 0, 1) + "]"
+             + ",\"horas\":" + Faixa(R_HORA, 24) + ",\"dias\":" + Faixa(R_DIA, 7) + ",\"sessoes\":" + Faixa(R_SESS, 5)
+             + ",\"aberturas\":" + Faixa(R_ABER, 4) + ",\"noticias\":" + Faixa(R_NOT, 2) + ",\"direcao\":" + Faixa(R_DIR, 2)
+             + ",\"duracao\":" + Faixa(R_DUR, 6) + ",\"simbolos\":[" + ss + "],\"eventos\":[" + ee + "]}";
+     }
+  };
+
+Bloco    g_b30, g_b365;
+string   g_rel = "null";
+datetime g_rel_t = 0;
+
+// calendário: notícias de alto impacto (horário do servidor), ordenadas por hora
+datetime c_t[]; string c_moeda[], c_nome[];
+bool     c_ok = false;
+datetime c_carregado = 0;
+
+// horário de verão: EUA (2º domingo de março a 1º domingo de novembro) e Europa (último domingo de março a último de outubro)
+datetime Domingo(int ano, int mes, int n)   // n>0: n-ésimo domingo; n=-1: último
+  {
+   MqlDateTime d; d.year = ano; d.mon = mes; d.day = 1; d.hour = 0; d.min = 0; d.sec = 0;
+   datetime t = StructToTime(d); TimeToStruct(t, d);
+   if(n > 0) return t + ((7 - d.day_of_week) % 7 + (n - 1) * 7) * 86400;
+   MqlDateTime p = d; p.mon = mes + 1; if(p.mon > 12) { p.mon = 1; p.year++; }
+   datetime fim = StructToTime(p) - 86400; TimeToStruct(fim, d);
+   return fim - d.day_of_week * 86400;
+  }
+bool VeraoEUA(datetime utc) { MqlDateTime d; TimeToStruct(utc, d); return utc >= Domingo(d.year, 3, 2) + 7 * 3600 && utc < Domingo(d.year, 11, 1) + 6 * 3600; }
+bool VeraoEU(datetime utc)  { MqlDateTime d; TimeToStruct(utc, d); return utc >= Domingo(d.year, 3, -1) + 3600 && utc < Domingo(d.year, 10, -1) + 3600; }
+
+// fuso do servidor da corretora. A maioria usa GMT+2 no inverno e GMT+3 no verão dos EUA.
+int g_fuso = 0;
+int FusoServidor(datetime srv)
+  {
+   if(g_fuso == 2 * 3600 || g_fuso == 3 * 3600) return VeraoEUA(srv - 2 * 3600) ? 3 * 3600 : 2 * 3600;
+   return g_fuso;
+  }
+
+void CarregarCalendario(datetime de)
+  {
+   ArrayResize(c_t, 0); ArrayResize(c_moeda, 0); ArrayResize(c_nome, 0);
+   string moedas[] = {"USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "NZD", "CNY"};
+   datetime tt[]; string mm[], nn[]; int n = 0;
+   for(int m = 0; m < ArraySize(moedas); m++)
+     {
+      MqlCalendarEvent evs[];
+      if(CalendarEventByCurrency(moedas[m], evs) <= 0) continue;
+      for(int e = 0; e < ArraySize(evs); e++)
+        {
+         if(evs[e].importance != CALENDAR_IMPORTANCE_HIGH) continue;
+         MqlCalendarValue vals[];
+         if(CalendarValueHistoryByEvent(evs[e].id, vals, de, 0) <= 0) continue;
+         for(int v = 0; v < ArraySize(vals); v++)
+           {
+            ArrayResize(tt, n + 1); ArrayResize(mm, n + 1); ArrayResize(nn, n + 1);
+            tt[n] = vals[v].time; mm[n] = moedas[m]; nn[n] = evs[e].name; n++;
+           }
+        }
+     }
+   long chave[]; ArrayResize(chave, n);
+   for(int i = 0; i < n; i++) chave[i] = (long)tt[i] * 100000 + i;
+   ArraySort(chave);
+   ArrayResize(c_t, n); ArrayResize(c_moeda, n); ArrayResize(c_nome, n);
+   for(int i = 0; i < n; i++) { int k = (int)(chave[i] % 100000); c_t[i] = tt[k]; c_moeda[i] = mm[k]; c_nome[i] = nn[k]; }
+   c_ok = n > 0; c_carregado = TimeCurrent();
+  }
+
+// notícia forte da moeda do ativo até 30 min antes ou depois de t (horário do servidor); devolve o índice ou -1
+int NoticiaPerto(datetime t, string base, string lucro)
+  {
+   int n = ArraySize(c_t); if(n == 0) return -1;
+   int a = 0, b = n;
+   while(a < b) { int m = (a + b) / 2; if(c_t[m] < t - 1800) a = m + 1; else b = m; }
+   int melhor = -1;
+   for(int i = a; i < n && c_t[i] <= t + 1800; i++)
+      if(c_moeda[i] == base || c_moeda[i] == lucro)
+         if(melhor < 0 || MathAbs((long)(c_t[i] - t)) < MathAbs((long)(c_t[melhor] - t))) melhor = i;
+   return melhor;
+  }
+
+void Classificar(Bloco &b, double v, datetime srvIn, datetime srvOut, int dir, string sym, int ev)
+  {
+   datetime utc = srvIn - FusoServidor(srvIn);
+   datetime brt = utc - 3 * 3600;
+   MqlDateTime d; TimeToStruct(brt, d);
+   b.Slot(R_HORA + d.hour, v);
+   b.Slot(R_DIA + (d.day_of_week + 6) % 7, v);
+
+   MqlDateTime u; TimeToStruct(utc, u);
+   int minUtc = u.hour * 60 + u.min;
+   int lon = (minUtc + (VeraoEU(utc) ? 60 : 0)) % 1440;               // minutos do dia em Londres
+   int ny  = (minUtc - (VeraoEUA(utc) ? 240 : 300) + 1440) % 1440;    // minutos do dia em Nova York
+   bool emLon = lon >= 480 && lon < 1020, emNy = ny >= 480 && ny < 1020;
+   int sess = emLon && emNy ? 2 : emLon ? 1 : emNy ? 3 : (minUtc < 540 ? 0 : 4);
+   b.Slot(R_SESS + sess, v);
+   int ab = minUtc < 60 ? 0 : (lon >= 480 && lon < 540) ? 1 : (ny >= 570 && ny < 630) ? 2 : 3;
+   b.Slot(R_ABER + ab, v);
+
+   b.Slot(R_NOT + (ev >= 0 ? 0 : 1), v);
+   if(ev >= 0) b.Evento(c_nome[ev], c_moeda[ev], v);
+   b.Slot(R_DIR + dir, v);
+   long dur = (long)(srvOut - srvIn);
+   b.Slot(R_DUR + (dur < 300 ? 0 : dur < 1800 ? 1 : dur < 7200 ? 2 : dur < 28800 ? 3 : dur < 86400 ? 4 : 5), v);
+   b.Simbolo(sym, v);
+
+   b.luc += v; b.tr++; b.durSoma += (double)dur;
+   if(v > 0) { b.gan++; b.somaGan += v; b.maiorGan = MathMax(b.maiorGan, v); }
+   else      { b.somaPer += v; b.maiorPer = MathMin(b.maiorPer, v); }
+  }
+
+string Relatorio()
+  {
+   datetime agora = TimeCurrent();
+   if(g_rel_t > 0 && agora - g_rel_t < 900) return g_rel;
+   g_rel_t = agora;
+   g_fuso = (int)MathRound((double)(TimeTradeServer() - TimeGMT()) / 900.0) * 900;
+
+   datetime de = agora - 365 * 86400;
+   if(agora - c_carregado > 3600) CarregarCalendario(de - 86400);
+
+   g_b30.Zerar(); g_b365.Zerar();
+   if(!HistorySelect(de - 30 * 86400, agora + 86400)) return g_rel;
+
+   // entradas por posição (para saber hora de entrada e direção de cada fechamento)
+   ulong pId[]; datetime pT[]; int pDir[]; int np = 0;
+   int total = HistoryDealsTotal();
+   for(int i = 0; i < total; i++)
+     {
+      ulong tk = HistoryDealGetTicket(i); if(tk == 0) continue;
+      long tipo = HistoryDealGetInteger(tk, DEAL_TYPE);
+      if(tipo != DEAL_TYPE_BUY && tipo != DEAL_TYPE_SELL) continue;
+      long entry = HistoryDealGetInteger(tk, DEAL_ENTRY);
+      datetime t = (datetime)HistoryDealGetInteger(tk, DEAL_TIME);
+      ulong pid = (ulong)HistoryDealGetInteger(tk, DEAL_POSITION_ID);
+      if(entry == DEAL_ENTRY_IN)
+        {
+         ArrayResize(pId, np + 1, 4096); ArrayResize(pT, np + 1, 4096); ArrayResize(pDir, np + 1, 4096);
+         pId[np] = pid; pT[np] = t; pDir[np] = tipo == DEAL_TYPE_BUY ? 0 : 1; np++;
+         continue;
+        }
+      if(t < de) continue;
+      double v = HistoryDealGetDouble(tk, DEAL_PROFIT) + HistoryDealGetDouble(tk, DEAL_SWAP)
+                 + HistoryDealGetDouble(tk, DEAL_COMMISSION) + HistoryDealGetDouble(tk, DEAL_FEE);
+      // a saída de uma compra é um deal de venda: a direção vem da entrada
+      datetime tin = t; int dir = tipo == DEAL_TYPE_SELL ? 0 : 1;
+      for(int k = np - 1; k >= 0; k--) if(pId[k] == pid) { tin = pT[k]; dir = pDir[k]; break; }
+      string sym = HistoryDealGetString(tk, DEAL_SYMBOL);
+      string base = SymbolInfoString(sym, SYMBOL_CURRENCY_BASE), lucro = SymbolInfoString(sym, SYMBOL_CURRENCY_PROFIT);
+      int ev = NoticiaPerto(tin, base, lucro);
+      if(ev < 0) ev = NoticiaPerto(t, base, lucro);
+      Classificar(g_b365, v, tin, t, dir, sym, ev);
+      if(t >= agora - 30 * 86400) Classificar(g_b30, v, tin, t, dir, sym, ev);
+     }
+
+   g_rel = "{\"v\":1,\"fuso\":\"America/Sao_Paulo\",\"fuso_servidor\":" + Num(g_fuso / 3600.0, 2) + ",\"calendario\":" + (c_ok ? "true" : "false")
+           + ",\"d30\":" + g_b30.Json() + ",\"d365\":" + g_b365.Json() + "}";
+   return g_rel;
   }
 //+------------------------------------------------------------------+

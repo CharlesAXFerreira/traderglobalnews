@@ -89,3 +89,22 @@
 .of-usc { display: block; font-size: 12px; font-weight: 500; color: var(--ink-2); }
 .of-big2 .of-usc { display: inline; margin-left: 6px; }
 .of-card dl { grid-template-columns: minmax(84px, auto) 1fr; }
+
+/* abas do escritório e relatórios */
+.of-abas { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 0 0 14px; overflow-x: auto; }
+.of-abas a { padding: 10px 14px; font-weight: 650; font-size: 15px; color: var(--ink-2); border-bottom: 2px solid transparent; white-space: nowrap; text-decoration: none; }
+.of-abas a:hover { color: var(--ink); }
+.of-abas a[aria-current="page"] { color: var(--cedula); border-bottom-color: var(--cedula); }
+.rl-aviso { margin: 16px 0 0; padding: 10px 14px; border-radius: 8px; background: color-mix(in srgb, var(--brass) 18%, transparent); font-size: 14px; }
+.rl-kv { margin-top: 12px; padding: 12px 16px; }
+.rl-kv dl { display: grid; grid-template-columns: repeat(3, minmax(0, auto) minmax(0, 1fr)); gap: 6px 14px; margin: 0; font-size: 14px; }
+.rl-kv dt { color: var(--ink-2); }
+.rl-kv dd { margin: 0; font-weight: 700; }
+@media (max-width: 720px) { .rl-kv dl { grid-template-columns: auto 1fr; } }
+.rl-dest { margin: 0; padding: 12px 16px 12px 34px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; line-height: 1.55; }
+.rl-dest li { margin-bottom: 6px; }
+.rl-graf { max-height: 230px; }
+.rl-tab { min-width: 640px; }
+.rl-tab td.r, .rl-tab th.r { text-align: right; }
+.rl-mais summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--cedula); margin-bottom: 8px; }
+.of-card .rl-link { margin-left: 14px; font-size: 13px; font-weight: 700; color: var(--cedula); }

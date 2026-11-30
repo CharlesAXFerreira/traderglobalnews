@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261129q">
-  <link rel="stylesheet" href="assets/escritorio.css?v=20261129q7">
+  <link rel="stylesheet" href="assets/escritorio.css?v=20261130a">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -22,6 +22,11 @@
     <h1 class="hl">Escritório virtual <span class="of-badge" id="of-modo" hidden>exemplo</span></h1>
     <p>Cada conta MT5 conectada ganha uma mesa e um trader. Quem está com posição aberta aparece digitando; quem está desconectado deixa a cadeira vazia. Os números de cada conta ficam logo abaixo.</p>
   </div>
+
+  <nav class="of-abas" aria-label="Escritório">
+    <a href="escritorio.html" aria-current="page">Escritório 3D</a>
+    <a href="escritorio-relatorio.html">Relatórios</a>
+  </nav>
 
   <section class="of-stage" aria-label="Escritório em 3D">
     <div id="office" class="of-canvas"></div>
@@ -85,12 +90,12 @@
 
   <p class="small muted" style="margin-top:18px">Resultados passados não garantem resultados futuros. Nada aqui é recomendação de compra ou venda. Os números vêm do próprio MT5 de cada trader e não são auditados pelo TraderGlobalNews.</p>
 </div></main>
-<script src="assets/common.js?v=20261129q"></script>
+<script src="assets/common.js?v=20261130a"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
-<script src="assets/escritorio3d.js?v=20261129q7"></script>
-<script src="assets/escritorio.js?v=20261129q7"></script>
+<script src="assets/escritorio3d.js?v=20261130a"></script>
+<script src="assets/escritorio.js?v=20261130a"></script>
 </body>
 </html>
