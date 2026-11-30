@@ -1,5 +1,5 @@
 {
-"updated": "2026-11-30T01:39:49Z",
+"updated": "2026-11-30T10:38:15Z",
 "events": [
 {
 "t": "2026-11-26T12:00:00Z",
@@ -192,7 +192,7 @@
 "imp": 1,
 "f": "-6.8%",
 "p": "-2.7%",
-"a": "",
+"a": "-10.0%",
 "src": "ff",
 "allday": false,
 "k": "JPY|housing starts yoy",
@@ -205,7 +205,7 @@
 "imp": 1,
 "f": "1.3%",
 "p": "2.1%",
-"a": "",
+"a": "1.8%",
 "src": "ff",
 "allday": false,
 "k": "EUR|german import prices mom",
@@ -218,7 +218,7 @@
 "imp": 1,
 "f": "1.5%",
 "p": "-2.0%",
-"a": "",
+"a": "0.5%",
 "src": "ff",
 "allday": false,
 "k": "EUR|german retail sales mom",
@@ -244,7 +244,7 @@
 "imp": 1,
 "f": "0.2%",
 "p": "1.9%",
-"a": "",
+"a": "0.2%",
 "src": "ff",
 "allday": false,
 "k": "CHF|gdp qoq",
@@ -270,7 +270,7 @@
 "imp": 1,
 "f": "0.2%",
 "p": "0.1%",
-"a": "",
+"a": "0.2%",
 "src": "ff",
 "allday": false,
 "k": "GBP|m4 money supply mom",
@@ -283,24 +283,24 @@
 "imp": 1,
 "f": "53K",
 "p": "53K",
-"a": "",
+"a": "54.42K",
 "src": "ff",
 "allday": false,
 "k": "GBP|mortgage approvals",
 "id": "GBP|mortgage approvals|2026-11-30T09:30:00Z"
 },
 {
-"t": "2026-11-30T09:30:00Z",
+"t": "2026-11-30T09:32:00Z",
 "cur": "GBP",
 "en": "Net Lending to Individuals m/m",
 "imp": 1,
 "f": "5.6B",
 "p": "5.8B",
-"a": "",
+"a": "£5.9B",
 "src": "ff",
 "allday": false,
 "k": "GBP|net lending to individuals mom",
-"id": "GBP|net lending to individuals mom|2026-11-30T09:30:00Z"
+"id": "GBP|net lending to individuals mom|2026-11-30T09:32:00Z"
 },
 {
 "t": "2026-11-30T10:00:00Z",
@@ -309,7 +309,7 @@
 "imp": 1,
 "f": "-0.2%",
 "p": "0.9%",
-"a": "",
+"a": "-0.3%",
 "src": "ff",
 "allday": false,
 "k": "EUR|italian prelim cpi mom",
@@ -1905,6 +1905,62 @@
 "d": "2026-11-30",
 "a": "49.7",
 "f": "49.6"
+}
+],
+"JPY|housing starts yoy": [
+{
+"d": "2026-11-30",
+"a": "-10.0%",
+"f": "-6.8%"
+}
+],
+"EUR|german import prices mom": [
+{
+"d": "2026-11-30",
+"a": "1.8%",
+"f": "1.3%"
+}
+],
+"EUR|german retail sales mom": [
+{
+"d": "2026-11-30",
+"a": "0.5%",
+"f": "1.5%"
+}
+],
+"CHF|gdp qoq": [
+{
+"d": "2026-11-30",
+"a": "0.2%",
+"f": "0.2%"
+}
+],
+"GBP|m4 money supply mom": [
+{
+"d": "2026-11-30",
+"a": "0.2%",
+"f": "0.2%"
+}
+],
+"GBP|mortgage approvals": [
+{
+"d": "2026-11-30",
+"a": "54.42K",
+"f": "53K"
+}
+],
+"GBP|net lending to individuals mom": [
+{
+"d": "2026-11-30",
+"a": "£5.9B",
+"f": "5.6B"
+}
+],
+"EUR|italian prelim cpi mom": [
+{
+"d": "2026-11-30",
+"a": "-0.3%",
+"f": "-0.2%"
 }
 ]
 }
