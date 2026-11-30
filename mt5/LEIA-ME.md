@@ -39,3 +39,11 @@ Se o código vazar: `select novo_codigo('id-da-conta');`. Para tirar uma conta d
 O que o robô envia: corretora, tipo (demo/real), moeda, alavancagem, saldo, patrimônio, lucro em aberto, número de posições e pares,
 resultados de hoje/semana/mês/total, depósitos, queda máxima do saldo, quantidade de trades e de trades com lucro, e o saldo do fim de cada dia (60 dias).
 Não envia número da conta, nome do titular nem servidor.
+
+## Atualizar o robô (versão 1.03)
+
+1. No Supabase, abra o SQL Editor, cole o conteúdo de `supabase/escritorio-v3.sql` e clique em Run (só uma vez).
+2. Troque o arquivo `TGN_Escritorio.mq5` na pasta `MQL5/Experts` pelo novo, abra no MetaEditor e compile (F7).
+3. Tire o robô do gráfico e coloque de novo, com o mesmo código de conexão.
+
+A versão 1.03 manda também o relatório detalhado (horários, sessões, aberturas de mercado, notícias fortes do calendário do MT5, ativos e tempo das operações). Ele é refeito a cada 15 minutos e aparece em Escritório, aba Relatórios.

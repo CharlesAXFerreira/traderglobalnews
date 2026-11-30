@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios das mesas | TraderGlobalNews</title>
+  <meta name="description" content="Relatório detalhado de cada conta do escritório virtual: horários de maior lucro, sessões, aberturas de mercado, notícias, ativos e duração das operações.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261129q">
+  <link rel="stylesheet" href="assets/escritorio.css?v=20261130a">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1 class="hl">Relatórios das mesas <span class="of-badge" id="rl-modo" hidden>exemplo</span></h1>
+    <p>Quando cada conta ganha e quando perde: hora do dia, dia da semana, sessão, abertura dos mercados, notícias fortes, ativos e tempo das operações. Os horários estão em Brasília e contam a partir da entrada na operação.</p>
+  </div>
+
+  <nav class="of-abas" aria-label="Escritório">
+    <a href="escritorio.html">Escritório 3D</a>
+    <a href="escritorio-relatorio.html" aria-current="page">Relatórios</a>
+  </nav>
+
+  <div class="of-filtros" role="group" aria-label="Escolha da conta">
+    <label>Conta <select id="rl-conta" class="of-select"></select></label>
+    <label>Período <select id="rl-per" class="of-select"><option value="d30">Últimos 30 dias</option><option value="d365">Últimos 12 meses</option></select></label>
+    <span class="small muted" id="rl-nota"></span>
+  </div>
+
+  <div id="rl-corpo"></div>
+
+  <p class="small muted" style="margin-top:18px">Resultados passados não garantem resultados futuros. Nada aqui é recomendação de compra ou venda. Os números vêm do próprio MT5 de cada trader e não são auditados pelo TraderGlobalNews.</p>
+</div></main>
+<script src="assets/common.js?v=20261130a"></script>
+<script src="assets/relatorio.js?v=20261130a"></script>
+</body>
+</html>

@@ -293,7 +293,7 @@
           <dt>Trades ${p.tr != null && FILTRO.mes !== "tudo" ? "no período" : "no total"}</dt><dd>${p.tr != null && FILTRO.mes !== "tudo" ? `${p.tr} · acerto ${p.tr ? TGN.nf((p.gan / p.tr) * 100, 0) + "%" : "–"}` : `${c.trades ?? "–"} · acerto ${d.acerto == null ? "–" : TGN.nf(d.acerto, 0) + "%"}`}</dd>
           <dt>Queda máxima</dt><dd>${c.drawdown_max_pct == null ? "–" : TGN.nf(c.drawdown_max_pct, 2) + "%"}</dd>
         </dl>
-        <button class="go" type="button" data-ver="${esc(c.id)}">Ver a mesa no escritório ↑</button>
+        <button class="go" type="button" data-ver="${esc(c.id)}">Ver a mesa no escritório ↑</button><a class="rl-link" href="escritorio-relatorio.html?conta=${encodeURIComponent(c.id)}">Relatório completo →</a>
       </article>`;
     }).join("");
   }
