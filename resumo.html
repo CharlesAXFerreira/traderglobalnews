@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resumo do dia para traders de forex | TraderGlobalNews</title>
-  <meta name="description" content="Resumo diário automático: as notícias da noite, a agenda econômica do dia e o viés de cada par de moedas, pronto às 6 h de Brasília.">
-  <meta property="og:title" content="Resumo do dia | TraderGlobalNews">
-  <meta property="og:description" content="Notícias da noite, agenda do dia e viés de cada par, em poucas linhas, toda manhã.">
+  <title>Jornal do trader: o resumo do mercado | TraderGlobalNews</title>
+  <meta name="description" content="Jornal do trader: o resumo do mercado em duas edições, às 6 h e no fechamento de Londres. O que mexeu com os preços, o que mudou desde a manhã, gráficos com o minuto da notícia e a agenda das próximas 24 horas.">
+  <meta property="og:title" content="Jornal do trader | TraderGlobalNews">
+  <meta property="og:description" content="O resumo do mercado às 6 h e no fechamento de Londres, com gráficos marcando o minuto das notícias.">
   <meta name="theme-color" content="#0f4d3f">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,39 +14,58 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261202r">
   <link rel="stylesheet" href="assets/calendario.css?v=20261202r">
-  <link rel="stylesheet" href="assets/resumo.css?v=20261202r">
+  <link rel="stylesheet" href="assets/resumo.css?v=20261202t">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
 <main><div class="wrap">
   <div class="page-head rs-head">
     <div>
-      <h1 class="hl">Resumo do dia</h1>
-      <p id="rs-sub">Toda manhã, às 6 h de Brasília, juntamos as notícias da noite, a agenda do dia e o viés de cada par.</p>
+      <h1 class="hl">Jornal do trader</h1>
+      <p>O resumo do mercado em duas edições: às 6 h e no fechamento de Londres (13h30 de Brasília). O que mexeu com os preços, o que mudou desde a manhã e o que vem pela frente, com gráficos marcando o minuto das notícias.</p>
     </div>
-    <label class="rs-pick"><span class="small muted">Dia</span> <select id="rs-day" aria-label="Escolher o dia do resumo"></select></label>
+    <div class="rs-picks">
+      <label class="rs-pick"><span class="small muted">Dia</span> <select id="rs-day" aria-label="Escolher o dia"></select></label>
+      <div class="seg" id="rs-ed" role="group" aria-label="Edição"></div>
+    </div>
   </div>
 
-  <section class="tool rs-brief">
-    <div class="rs-brief-head">
-      <h2 class="hl">Em poucas palavras</h2>
-      <div class="rs-share">
-        <button type="button" class="chip" id="rs-copy">Copiar texto</button>
-        <a class="chip" id="rs-wa" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-    <div id="rs-text"><p class="empty">Carregando…</p></div>
+  <section class="tool jn-hero" id="jn-hero">
+    <p class="jn-date" id="jn-date"></p>
+    <h2 class="hl jn-title" id="jn-title">Carregando…</h2>
+    <div class="jn-mood" id="jn-mood"></div>
   </section>
+
+  <div class="jn-layout">
+    <div class="jn-main">
+      <section class="tool rs-brief">
+        <div id="rs-text"><p class="empty">Carregando…</p></div>
+        <div class="jn-tags" id="jn-tags"></div>
+        <p class="small muted" id="jn-basis"></p>
+        <div class="jn-next" id="jn-next"></div>
+        <div class="jn-tip" id="jn-tip"></div>
+        <div class="rs-share">
+          <button type="button" class="chip" id="rs-copy">Copiar texto</button>
+          <a class="chip" id="rs-wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </section>
+    </div>
+    <aside class="tool jn-board" aria-label="Mercados desde a abertura">
+      <div class="jn-board-head"><h2 class="hl">Desde a abertura</h2><span class="jn-live" id="jn-live"><i></i>ao vivo</span></div>
+      <div class="seg jn-tabs" id="jn-tabs" role="group" aria-label="Mercados"></div>
+      <div id="jn-rows"><p class="empty">Carregando…</p></div>
+      <p class="small muted jn-foot">Abertura: 17 h de Nova York (19 h de Brasília). A barra mostra a faixa do dia, da mínima à máxima, com a abertura marcada. Preços atualizados a cada 30 s.</p>
+    </aside>
+  </div>
 
   <section class="tool rs-sec">
     <h2 class="hl">Viés de cada par</h2>
     <p>Soma dos sinais do radar (RSI, ADX, CCI, MACD e Williams %R) no diário, no 4 h e no 1 h. As barrinhas mostram cada tempo gráfico.</p>
     <div class="rs-pairs" id="rs-pairs"></div>
   </section>
-
   <div class="dash two rs-two">
     <section class="tool rs-sec">
-      <h2 class="hl">Notícias da noite</h2>
+      <h2 class="hl">Notícias da edição</h2>
       <p id="rs-news-sub"></p>
       <ol class="rs-news" id="rs-news"></ol>
     </section>
@@ -57,12 +76,11 @@
       <p class="small"><a href="calendario.html">Calendário completo</a> · <a href="impacto.html">Monitor de impacto</a></p>
     </section>
   </div>
-
-  <p class="small muted" style="margin-top:18px">Resumo montado por regras automáticas a partir das notícias, do calendário e dos indicadores do Painel. Não é recomendação de compra ou venda.</p>
+  <p class="small muted" style="margin-top:18px">O Jornal é montado por regras automáticas a partir das notícias do site, do calendário, dos indicadores do Painel e dos preços, sem inteligência artificial: confira os detalhes nas manchetes. Preços e indicadores técnicos do <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a>; velas de 5 min dos gráficos da Twelve Data. Não é recomendação de compra ou venda.</p>
 </div></main>
-<script src="data/resumo.js?v=20261202r"></script>
-<script src="assets/common.js?v=20261202b"></script>
+<script>document.write('<script src="data/resumo.js?t='+Math.floor(Date.now()/300000)+'"><\/script>')</script>
+<script src="assets/common.js?v=20261202t"></script>
 <script src="assets/calbase.js?v=20261202b"></script>
-<script src="assets/resumo.js?v=20261202r"></script>
+<script src="assets/resumo.js?v=20261202t"></script>
 </body>
 </html>

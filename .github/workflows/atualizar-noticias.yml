@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # botão "Run workflow" para rodar na hora
     inputs:
       refazer_resumo:
-        description: "Refazer o resumo de hoje agora"
+        description: "Refazer a edição atual do Jornal agora"
         type: boolean
         default: false
 
@@ -38,9 +38,11 @@ jobs:
       - name: Monitor de impacto (usa os candles acima)
         run: python3 scripts/fetch_impact.py
         continue-on-error: true
-      - name: Resumo diário (só a primeira rodada depois das 6 h de Brasília, seg a sex)
+      - name: Jornal do trader (edições das 6 h e das 13h30 de Brasília, seg a sex)
         run: python3 scripts/build_resumo.py ${{ github.event_name == 'workflow_dispatch' && inputs.refazer_resumo && '--force' || '' }}
         continue-on-error: true
+        env:
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
       - name: Vídeos dos canais da TV Trader
         run: python3 scripts/fetch_tv_videos.py
         continue-on-error: true

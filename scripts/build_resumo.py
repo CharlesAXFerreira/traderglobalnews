@@ -1,4 +1,10 @@
-"""Resumo diário automático (sem IA paga, só regras sobre os dados que o site já tem).
+"""Jornal do trader: resumo automático em duas edições (sem IA paga, só regras sobre os dados do site).
+
+Edições (dias úteis, horário de Brasília):
+  - manhã: na primeira rodada depois das 06:00;
+  - tarde: na primeira rodada depois das 13:30 (fechamento de Londres), com o que mudou desde a manhã.
+Cada edição guarda também uma foto dos preços (scanner público do TradingView) e, quando há chave da
+Twelve Data, as velas de 5 min de até 2 pares citados nas notícias, para a página marcar o minuto da notícia.
 
 Lê data/news.json, data/calendar.json e data/painel.json e grava um retrato do dia em
 data/resumo.json e data/resumo.js (window.TGN_RESUMO). A página resumo.html monta o texto.
@@ -14,8 +20,12 @@ O que entra:
     no diário, 4 h e 1 h, mais pressão, tamanho do dia e agenda das moedas do par.
 """
 import json
+import os
 import re
 import sys
+import time
+import urllib.parse
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -23,7 +33,27 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 BRT = timezone(timedelta(hours=-3))  # Brasília não tem horário de verão desde 2019
 START_HOUR = 6        # cria o resumo a partir desta hora (Brasília)
-KEEP_DAYS = 30        # quantos resumos antigos guardar
+EDITIONS = (("manha", 6, 0), ("tarde", 13, 30))  # edição, hora e minuto de Brasília
+KEEP_DAYS = 30        # quantos dias de edições guardar
+TD_KEY = os.environ.get("TWELVEDATA_KEY", "").strip()
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+# quadro de preços (o mesmo da página): ticker do TradingView
+BOARD = [
+    "TVC:DXY", "FX:EURUSD", "FX:GBPUSD", "FX:USDJPY", "FX:AUDUSD", "FX:USDCAD", "FX:USDCHF", "FX:NZDUSD", "FX_IDC:USDBRL",
+    "FX:EURGBP", "FX:EURJPY", "FX:GBPJPY", "FX:AUDJPY", "FX:EURCHF", "FX:USDMXN",
+    "OANDA:XAUUSD", "TVC:SILVER", "FX:USOIL", "FX:UKOIL", "OANDA:NATGASUSD", "OANDA:XCUUSD",
+    "CME_MINI:ES1!", "CME_MINI:NQ1!", "OANDA:US30USD", "OANDA:DE30EUR", "TVC:UKX", "TVC:NI225",
+    "TVC:HSI", "BMFBOVESPA:IBOV", "TVC:VIX",
+    "BITSTAMP:BTCUSD", "BITSTAMP:ETHUSD", "BINANCE:SOLUSDT",
+]
+# pares que podem ganhar gráfico com a notícia marcada (símbolo na Twelve Data, ticker do TradingView)
+CHART_SYM = {
+    "EURUSD": ("EUR/USD", "FX:EURUSD"), "GBPUSD": ("GBP/USD", "FX:GBPUSD"), "USDJPY": ("USD/JPY", "FX:USDJPY"),
+    "AUDUSD": ("AUD/USD", "FX:AUDUSD"), "USDCAD": ("USD/CAD", "FX:USDCAD"), "USDCHF": ("USD/CHF", "FX:USDCHF"),
+    "NZDUSD": ("NZD/USD", "FX:NZDUSD"), "USDBRL": ("USD/BRL", "FX_IDC:USDBRL"), "XAUUSD": ("XAU/USD", "OANDA:XAUUSD"),
+}
+CUR_CHART = {"USD": "EURUSD", "EUR": "EURUSD", "GBP": "GBPUSD", "JPY": "USDJPY", "AUD": "AUDUSD", "CAD": "USDCAD",
+             "CHF": "USDCHF", "NZD": "NZDUSD", "BRL": "USDBRL", "XAU": "XAUUSD"}
 MAX_NEWS = 8
 
 # ---------------------------------------------------------------- moedas citadas nas manchetes
@@ -206,53 +236,159 @@ def currency_strength(pairs):
     return {k: round(sum(v) / len(v), 2) for k, v in acc.items() if k != "XAU"}
 
 
+
+# ---------------------------------------------------------------- preços e gráficos
+def board_snapshot():
+    """Foto dos preços do quadro: fechamento, variação do dia, abertura, máxima e mínima."""
+    cols = ["close", "change", "open", "high", "low"]
+    body = json.dumps({"symbols": {"tickers": BOARD}, "columns": cols}).encode()
+    req = urllib.request.Request("https://scanner.tradingview.com/global/scan", data=body,
+                                 headers={"Content-Type": "text/plain", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            j = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"aviso: sem foto dos preços: {e}")
+        return None
+    out = {}
+    for x in j.get("data") or []:
+        d = x.get("d") or []
+        if len(d) == len(cols) and d[0] is not None:
+            out[x["s"]] = [None if v is None else round(float(v), 6) for v in d]
+    return out or None
+
+
+def td_m5(sym, size):
+    q = urllib.parse.urlencode({"symbol": sym, "interval": "5min", "outputsize": size, "timezone": "UTC", "order": "ASC", "apikey": TD_KEY})
+    req = urllib.request.Request("https://api.twelvedata.com/time_series?" + q, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        j = json.loads(r.read().decode("utf-8"))
+    if j.get("status") != "ok":
+        raise ValueError(str(j.get("message", "resposta inválida"))[:120])
+    out = []
+    for v in j.get("values", []):
+        t = int(datetime.strptime(v["datetime"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).timestamp())
+        o, h, l, c = (float(v[k]) for k in ("open", "high", "low", "close"))
+        out.append([t, o, h, l, c])
+    return out
+
+
+def news_charts(news, now, limit=2):
+    """Até `limit` gráficos de 5 min com a notícia marcada: notícias das últimas 6 h que citam uma moeda."""
+    if not TD_KEY:
+        return []
+    out, used = [], set()
+    cands = sorted(news, key=lambda n: (not n.get("breaking"), not n.get("top"), -(parse(n["date"]) or now).timestamp()))
+    for n in cands:
+        dt = parse(n["date"])
+        if not dt or (now - dt).total_seconds() > 6 * 3600 or (now - dt).total_seconds() < 600:
+            continue
+        pair = next((CUR_CHART[c] for c in n.get("curs") or [] if c in CUR_CHART and CUR_CHART[c] not in used), None)
+        if not pair:
+            continue
+        sym, tv = CHART_SYM[pair]
+        try:
+            if out:
+                time.sleep(8.5)  # plano grátis: até 8 consultas por minuto
+            candles = td_m5(sym, 60)
+        except Exception as e:  # noqa: BLE001
+            print(f"aviso: sem velas de {sym}: {e}")
+            continue
+        ts = int(dt.timestamp())
+        if len(candles) < 6 or candles[0][0] > ts:
+            continue
+        used.add(pair)
+        out.append({"pair": pair, "tv": tv, "title": n["title"], "link": n.get("link", ""), "source": n.get("source", ""),
+                    "t": n["date"], "c": candles})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def next24(events, now):
+    out = []
+    for e in events:
+        dt = parse(e.get("t"))
+        if dt and now <= dt < now + timedelta(hours=24) and e.get("imp") == 3:
+            out.append({k: e[k] for k in ("t", "cur", "en", "pt", "imp", "f", "p", "a", "allday") if e.get(k) not in (None, "")})
+    out.sort(key=lambda e: e["t"])
+    return out[:8]
+
+
 # ---------------------------------------------------------------- principal
+def due_edition(now_brt):
+    """Última edição cujo horário já passou hoje (ou None antes das 6 h)."""
+    due = None
+    for ed, h, m in EDITIONS:
+        if (now_brt.hour, now_brt.minute) >= (h, m):
+            due = ed
+    return due
+
+
 def main():
     force = "--force" in sys.argv
     now = datetime.now(timezone.utc)
-    today = now.astimezone(BRT).date()
+    now_brt = now.astimezone(BRT)
+    today = now_brt.date()
 
     old = load("resumo.json")
     days = [d for d in (old.get("days") or []) if isinstance(d, dict) and d.get("date")]
+    for d in days:
+        d.setdefault("ed", "manha")  # resumos antigos eram só da manhã
+    ed = due_edition(now_brt) or "manha"
+    have = {(d["date"], d["ed"]) for d in days}
     if not force:
         if today.weekday() >= 5:
-            print("fim de semana: sem resumo")
+            print("fim de semana: sem edição")
             return
-        if now.astimezone(BRT).hour < START_HOUR:
-            print("antes das 06:00 de Brasília: sem resumo")
+        if not due_edition(now_brt):
+            print("antes das 06:00 de Brasília: sem edição")
             return
-        if any(d["date"] == today.isoformat() for d in days):
-            print("resumo de hoje já existe")
+        if (today.isoformat(), ed) in have:
+            print(f"edição {ed} de hoje já existe")
             return
 
-    since = last_business_evening(today)
+    morning = next((d for d in days if d["date"] == today.isoformat() and d["ed"] == "manha"), None)
+    if ed == "tarde" and morning:
+        since = parse(morning["generated"]) or last_business_evening(today)
+    else:
+        since = last_business_evening(today)
     items = load("news.json").get("items") or []
     news, total, brk = pick_news(items, since, now)
-    if len(news) < 4:  # robô de notícias atrasado ou noite calma: olha mais 12 h para trás
-        since -= timedelta(hours=12)
+    if len(news) < 4:  # robô de notícias atrasado ou período calmo: olha mais para trás
+        since -= timedelta(hours=12 if ed == "manha" else 4)
         news, total, brk = pick_news(items, since, now)
-    events = pick_events(load("calendar.json").get("events") or [], today)
+    cal = load("calendar.json").get("events") or []
+    events = pick_events(cal, today)
     painel = load("painel.json")
     pairs = [b for b in (pair_bias(p, events) for p in painel.get("pairs") or []) if b]
 
     snap = {
         "date": today.isoformat(),
+        "ed": ed,
         "generated": now.isoformat(timespec="seconds"),
         "since": since.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "news": news, "news_total": total, "breaking_total": brk,
         "events": events,
+        "next24": next24(cal, now),
         "pairs": pairs,
         "strength": currency_strength(pairs),
+        "prices": board_snapshot(),
+        "charts": news_charts(news, now),
         "sources": {"news": load("news.json").get("updated"), "painel": painel.get("updated")},
     }
-    days = [d for d in days if d["date"] != today.isoformat()]
-    days.insert(0, snap)
-    days.sort(key=lambda d: d["date"], reverse=True)
-    out = {"updated": snap["generated"], "days": days[:KEEP_DAYS]}
+    days = [d for d in days if (d["date"], d["ed"]) != (today.isoformat(), ed)]
+    days.append(snap)
+    order = {e[0]: i for i, e in enumerate(EDITIONS)}
+    days.sort(key=lambda d: (d["date"], order.get(d["ed"], 0)), reverse=True)
+    keep = sorted({d["date"] for d in days}, reverse=True)[:KEEP_DAYS]
+    days = [d for d in days if d["date"] in keep]
+    out = {"updated": snap["generated"], "days": days}
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     (DATA / "resumo.json").write_text(js, encoding="utf-8")
     (DATA / "resumo.js").write_text("window.TGN_RESUMO = " + js + ";\n", encoding="utf-8")
-    print(f"resumo {today}: {len(news)} notícias de {total}, {len(events)} eventos, {len(pairs)} pares")
+    print(f"edição {ed} {today}: {len(news)} notícias de {total}, {len(events)} eventos, {len(pairs)} pares, "
+          f"{len(snap['prices'] or {})} preços, {len(snap['charts'])} gráficos")
 
 
 if __name__ == "__main__":
