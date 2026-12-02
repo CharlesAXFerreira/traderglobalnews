@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-01T12:19:27Z",
+"updated": "2026-12-02T11:00:25Z",
 "events": [
 {
 "t": "2026-11-26T12:00:00Z",
@@ -667,6 +667,19 @@
 "id": "GBP|mpc member breeden speaks|2026-12-01T12:50:00Z"
 },
 {
+"t": "2026-12-01T14:13:00Z",
+"cur": "NZD",
+"en": "GDT Price Index",
+"imp": 1,
+"f": "",
+"p": "0.0%",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "NZD|gdt price index",
+"id": "NZD|gdt price index|2026-12-01T14:13:00Z"
+},
+{
 "t": "2026-12-01T14:30:00Z",
 "cur": "CAD",
 "en": "Manufacturing PMI",
@@ -758,7 +771,7 @@
 "id": "USD|ism manufacturing prices|2026-12-01T15:00:00Z"
 },
 {
-"t": "2026-12-01T15:10:00Z",
+"t": "2026-12-01T15:02:00Z",
 "cur": "USD",
 "en": "RCM/TIPP Economic Optimism",
 "imp": 1,
@@ -768,7 +781,7 @@
 "src": "ff",
 "allday": false,
 "k": "USD|rcm tipp economic optimism",
-"id": "USD|rcm tipp economic optimism|2026-12-01T15:10:00Z"
+"id": "USD|rcm tipp economic optimism|2026-12-01T15:02:00Z"
 },
 {
 "t": "2026-12-01T15:15:00Z",
@@ -782,19 +795,6 @@
 "allday": false,
 "k": "USD|omdia total vehicle sales",
 "id": "USD|omdia total vehicle sales|2026-12-01T15:15:00Z"
-},
-{
-"t": "2026-12-01T15:50:00Z",
-"cur": "NZD",
-"en": "GDT Price Index",
-"imp": 1,
-"f": "",
-"p": "0.0%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|gdt price index",
-"id": "NZD|gdt price index|2026-12-01T15:50:00Z"
 },
 {
 "t": "2026-12-01T21:30:00Z",
@@ -855,7 +855,7 @@
 "imp": 3,
 "f": "0.5%",
 "p": "0.4%",
-"a": "",
+"a": "1.7%",
 "src": "ff",
 "allday": false,
 "k": "AUD|gdp qoq",
@@ -868,7 +868,7 @@
 "imp": 1,
 "f": "34.6",
 "p": "35.0",
-"a": "",
+"a": "34.5",
 "src": "ff",
 "allday": false,
 "k": "JPY|consumer confidence",
@@ -881,7 +881,7 @@
 "imp": 3,
 "f": "-0.2%",
 "p": "0.2%",
-"a": "",
+"a": "-0.3%",
 "src": "ff",
 "allday": false,
 "k": "CHF|cpi mom",
@@ -892,9 +892,9 @@
 "cur": "EUR",
 "en": "French Gov Budget Balance",
 "imp": 1,
-"f": "",
+"f": "€-142.0B",
 "p": "-159.2B",
-"a": "",
+"a": "€-134.2B",
 "src": "ff",
 "allday": false,
 "k": "EUR|french gov budget balance",
@@ -907,7 +907,7 @@
 "imp": 1,
 "f": "14.2K",
 "p": "43.1K",
-"a": "",
+"a": "-4.234K",
 "src": "ff",
 "allday": false,
 "k": "EUR|spanish unemployment change",
@@ -946,7 +946,7 @@
 "imp": 1,
 "f": "6.5%",
 "p": "6.5%",
-"a": "",
+"a": "6.6%",
 "src": "ff",
 "allday": false,
 "k": "EUR|unemployment rate",
@@ -996,7 +996,7 @@
 "cur": "USD",
 "en": "Crude Oil Inventories",
 "imp": 1,
-"f": "",
+"f": "1.0M",
 "p": "1.1M",
 "a": "",
 "src": "ff",
@@ -1217,7 +1217,7 @@
 "cur": "USD",
 "en": "Unemployment Claims",
 "imp": 1,
-"f": "190K",
+"f": "192K",
 "p": "189K",
 "a": "",
 "src": "ff",
@@ -1230,7 +1230,7 @@
 "cur": "USD",
 "en": "Final Services PMI",
 "imp": 1,
-"f": "54.8",
+"f": "54.7",
 "p": "54.7",
 "a": "",
 "src": "ff",
@@ -1269,7 +1269,7 @@
 "cur": "USD",
 "en": "Natural Gas Storage",
 "imp": 1,
-"f": "",
+"f": "-21B",
 "p": "-24B",
 "a": "",
 "src": "ff",
@@ -1373,7 +1373,7 @@
 "cur": "USD",
 "en": "Non-Farm Employment Change",
 "imp": 3,
-"f": "94K",
+"f": "92K",
 "p": "165K",
 "a": "",
 "src": "ff",
@@ -1511,6 +1511,20 @@
 "src": "ibge",
 "k": "BRL|inpc mensal",
 "id": "BRL|inpc mensal|2026-12-11T12:00:00Z"
+},
+{
+"t": "2026-12-23T12:00:00Z",
+"cur": "BRL",
+"en": "",
+"pt": "IPCA-15, prévia da inflação (mensal)",
+"imp": 2,
+"f": "",
+"p": "0.22%",
+"a": "",
+"src": "ibge",
+"ref": "12/2026",
+"k": "BRL|ipca 15 prévia da inflação mensal",
+"id": "BRL|ipca 15 prévia da inflação mensal|2026-12-23T12:00:00Z"
 }
 ],
 "hist": {
@@ -1855,6 +1869,106 @@
 "d": "2026-11-01",
 "a": "0.22%",
 "f": ""
+},
+{
+"d": "2025-04-01",
+"a": "0.43%",
+"f": ""
+},
+{
+"d": "2025-05-01",
+"a": "0.36%",
+"f": ""
+},
+{
+"d": "2025-06-01",
+"a": "0.26%",
+"f": ""
+},
+{
+"d": "2025-07-01",
+"a": "0.33%",
+"f": ""
+},
+{
+"d": "2025-08-01",
+"a": "-0.14%",
+"f": ""
+},
+{
+"d": "2025-09-01",
+"a": "0.48%",
+"f": ""
+},
+{
+"d": "2025-10-01",
+"a": "0.18%",
+"f": ""
+},
+{
+"d": "2025-11-01",
+"a": "0.20%",
+"f": ""
+},
+{
+"d": "2025-12-01",
+"a": "0.25%",
+"f": ""
+},
+{
+"d": "2026-01-01",
+"a": "0.20%",
+"f": ""
+},
+{
+"d": "2026-02-01",
+"a": "0.84%",
+"f": ""
+},
+{
+"d": "2026-03-01",
+"a": "0.44%",
+"f": ""
+},
+{
+"d": "2026-04-01",
+"a": "0.89%",
+"f": ""
+},
+{
+"d": "2026-05-01",
+"a": "0.62%",
+"f": ""
+},
+{
+"d": "2026-06-01",
+"a": "0.41%",
+"f": ""
+},
+{
+"d": "2026-07-01",
+"a": "0.06%",
+"f": ""
+},
+{
+"d": "2026-08-01",
+"a": "-0.40%",
+"f": ""
+},
+{
+"d": "2026-09-01",
+"a": "0.70%",
+"f": ""
+},
+{
+"d": "2026-10-01",
+"a": "0.32%",
+"f": ""
+},
+{
+"d": "2026-11-01",
+"a": "0.22%",
+"f": ""
 }
 ],
 "JPY|prelim industrial production mom": [
@@ -2086,6 +2200,48 @@
 "d": "2026-12-01",
 "a": "3.7%",
 "f": "3.8%"
+}
+],
+"AUD|gdp qoq": [
+{
+"d": "2026-12-02",
+"a": "1.7%",
+"f": "0.5%"
+}
+],
+"JPY|consumer confidence": [
+{
+"d": "2026-12-02",
+"a": "34.5",
+"f": "34.6"
+}
+],
+"CHF|cpi mom": [
+{
+"d": "2026-12-02",
+"a": "-0.3%",
+"f": "-0.2%"
+}
+],
+"EUR|french gov budget balance": [
+{
+"d": "2026-12-02",
+"a": "€-134.2B",
+"f": "€-142.0B"
+}
+],
+"EUR|spanish unemployment change": [
+{
+"d": "2026-12-02",
+"a": "-4.234K",
+"f": "14.2K"
+}
+],
+"EUR|unemployment rate": [
+{
+"d": "2026-12-02",
+"a": "6.6%",
+"f": "6.5%"
 }
 ]
 }
