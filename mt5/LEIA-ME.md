@@ -47,3 +47,16 @@ Não envia número da conta, nome do titular nem servidor.
 3. Tire o robô do gráfico e coloque de novo, com o mesmo código de conexão.
 
 A versão 1.03 manda também o relatório detalhado (horários, sessões, aberturas de mercado, notícias fortes do calendário do MT5, ativos e tempo das operações). Ele é refeito a cada 15 minutos e aparece em Escritório, aba Relatórios.
+
+## Atualizar o robô (versão 1.04, diário de trades)
+
+1. No Supabase, abra o SQL Editor, cole o conteúdo de `supabase/escritorio-v4.sql` e clique em Run (só uma vez). Se ainda não rodou a `escritorio-v3.sql`, rode ela antes.
+2. Troque o arquivo `TGN_Escritorio.mq5` na pasta `MQL5/Experts` pelo novo, abra no MetaEditor e compile (F7).
+3. Tire o robô do gráfico e coloque de novo, com o mesmo código de conexão.
+
+A versão 1.04 manda cada posição fechada (ativo, compra/venda, lotes, horário de entrada e saída, preços, stop, alvo, resultado líquido,
+pontos, como fechou e notícia forte por perto). Na primeira vez manda os últimos 12 meses; depois, a cada 15 minutos, só os últimos 3 dias.
+Mandar de novo não duplica nada. As operações aparecem em Escritório, aba Diário de trades.
+
+As anotações do diário são privadas: para ler e escrever, a página pede o código de conexão da conta (o mesmo do robô).
+Se aparecer no MT5 "o banco ainda não tem o diário", falta rodar o passo 1.
