@@ -12,7 +12,7 @@
 //+------------------------------------------------------------------+
 #property copyright "TraderGlobalNews"
 #property link      "https://www.traderglobalnews.com.br/escritorio.html"
-#property version   "1.03"
+#property version   "1.04"
 #property description "Envia os resultados da conta para o Escritório virtual do TraderGlobalNews. Só leitura: não opera e não usa senha."
 
 input string InpCodigo    = "";   // Código de conexão (você recebe do TraderGlobalNews)
@@ -209,16 +209,8 @@ void Enviar()
       + "}";
    string corpo = "{\"p_token\":\"" + InpCodigo + "\",\"p_dados\":" + dados + "}";
 
-   char envio[], resposta[];
-   StringToCharArray(corpo, envio, 0, WHOLE_ARRAY, CP_UTF8);
-   ArrayResize(envio, ArraySize(envio) - 1);   // tira o zero do final
-   string cab = "Content-Type: application/json\r\n"
-                + "apikey: " + CHAVE_ANON + "\r\n";
-   if(StringFind(CHAVE_ANON, "eyJ") == 0)      // chave antiga (JWT) também vai no Authorization
-      cab += "Authorization: Bearer " + CHAVE_ANON + "\r\n";
-   string cab_resp;
-   ResetLastError();
-   int st = WebRequest("POST", URL_BANCO + "/rest/v1/rpc/enviar_resultado", cab, 10000, envio, resposta, cab_resp);
+   char resposta[];
+   int st = Post("enviar_resultado", corpo, resposta);
 
    if(st == -1)
      {
@@ -237,6 +229,22 @@ void Enviar()
    if(g_falhas > 0) Print("TGN Escritório: conexão voltou.");
    g_falhas = 0;
    Comment("TGN Escritório: enviado às ", TimeToString(TimeLocal(), TIME_MINUTES));
+   EnviarOperacoes();
+  }
+
+// POST para uma função do banco; devolve o código HTTP (-1 = sem conexão)
+int Post(string funcao, string corpo, char &resposta[])
+  {
+   char envio[];
+   StringToCharArray(corpo, envio, 0, WHOLE_ARRAY, CP_UTF8);
+   ArrayResize(envio, ArraySize(envio) - 1);   // tira o zero do final
+   string cab = "Content-Type: application/json\r\n"
+                + "apikey: " + CHAVE_ANON + "\r\n";
+   if(StringFind(CHAVE_ANON, "eyJ") == 0)      // chave antiga (JWT) também vai no Authorization
+      cab += "Authorization: Bearer " + CHAVE_ANON + "\r\n";
+   string cab_resp;
+   ResetLastError();
+   return WebRequest("POST", URL_BANCO + "/rest/v1/rpc/" + funcao, cab, 15000, envio, resposta, cab_resp);
   }
 
 //+------------------------------------------------------------------+
@@ -482,5 +490,121 @@ string Relatorio()
    g_rel = "{\"v\":1,\"fuso\":\"America/Sao_Paulo\",\"fuso_servidor\":" + Num(g_fuso / 3600.0, 2) + ",\"calendario\":" + (c_ok ? "true" : "false")
            + ",\"d30\":" + g_b30.Json() + ",\"d365\":" + g_b365.Json() + "}";
    return g_rel;
+  }
+//+------------------------------------------------------------------+
+
+//+------------------------------------------------------------------+
+//| DIÁRIO DE TRADES (versão 1.04)                                   |
+//| Manda cada posição fechada: ativo, compra/venda, lotes, horário  |
+//| de entrada e saída (UTC), preços, stop, alvo, resultado líquido, |
+//| pontos, motivo do fechamento e notícia forte por perto.          |
+//| Na primeira vez manda os últimos 12 meses; depois, a cada 15 min,|
+//| só os últimos 3 dias. Repetir não duplica nada no banco.         |
+//+------------------------------------------------------------------+
+datetime g_ops_t = 0;
+bool     g_ops_completo = false;
+bool     g_ops_aviso = false;
+
+string Preco(double p, string sym)
+  {
+   long d = SymbolInfoInteger(sym, SYMBOL_DIGITS);
+   return DoubleToString(p, (int)(d > 0 && d < 9 ? d : 5));
+  }
+
+void EnviarOperacoes()
+  {
+   datetime agora = TimeCurrent();
+   if(g_ops_t > 0 && agora - g_ops_t < 900) return;
+   g_ops_t = agora;
+   datetime de = g_ops_completo ? agora - 3 * 86400 : agora - 365 * 86400;
+   if(!HistorySelect(de - 60 * 86400, agora + 86400)) return;
+
+   ulong    pId[]; string pSym[], pCom[]; int pDir[], pMot[];
+   double   pVin[], pVout[], pPin[], pPout[], pRes[], pSl[], pTp[];
+   datetime pTin[], pTout[];
+   int np = 0;
+   int total = HistoryDealsTotal();
+   for(int i = 0; i < total; i++)
+     {
+      ulong tk = HistoryDealGetTicket(i); if(tk == 0) continue;
+      long tipo = HistoryDealGetInteger(tk, DEAL_TYPE);
+      if(tipo != DEAL_TYPE_BUY && tipo != DEAL_TYPE_SELL) continue;
+      long entry  = HistoryDealGetInteger(tk, DEAL_ENTRY);
+      ulong pid   = (ulong)HistoryDealGetInteger(tk, DEAL_POSITION_ID);
+      datetime t  = (datetime)HistoryDealGetInteger(tk, DEAL_TIME);
+      double vol  = HistoryDealGetDouble(tk, DEAL_VOLUME);
+      double pr   = HistoryDealGetDouble(tk, DEAL_PRICE);
+      double v    = HistoryDealGetDouble(tk, DEAL_PROFIT) + HistoryDealGetDouble(tk, DEAL_SWAP)
+                    + HistoryDealGetDouble(tk, DEAL_COMMISSION) + HistoryDealGetDouble(tk, DEAL_FEE);
+      double sl   = HistoryDealGetDouble(tk, DEAL_SL), tp = HistoryDealGetDouble(tk, DEAL_TP);
+
+      int k = -1;
+      for(int j = np - 1; j >= 0 && j >= np - 400; j--) if(pId[j] == pid) { k = j; break; }
+      if(k < 0) for(int j = np - 401; j >= 0; j--) if(pId[j] == pid) { k = j; break; }
+      if(k < 0)
+        {
+         if(entry != DEAL_ENTRY_IN) continue;     // entrada antes do período lido
+         k = np++;
+         ArrayResize(pId, np, 4096); ArrayResize(pSym, np, 4096); ArrayResize(pCom, np, 4096); ArrayResize(pDir, np, 4096); ArrayResize(pMot, np, 4096);
+         ArrayResize(pVin, np, 4096); ArrayResize(pVout, np, 4096); ArrayResize(pPin, np, 4096); ArrayResize(pPout, np, 4096);
+         ArrayResize(pRes, np, 4096); ArrayResize(pSl, np, 4096); ArrayResize(pTp, np, 4096); ArrayResize(pTin, np, 4096); ArrayResize(pTout, np, 4096);
+         pId[k] = pid; pSym[k] = HistoryDealGetString(tk, DEAL_SYMBOL); pCom[k] = HistoryDealGetString(tk, DEAL_COMMENT);
+         pDir[k] = tipo == DEAL_TYPE_BUY ? 0 : 1; pMot[k] = -1;
+         pVin[k] = 0; pVout[k] = 0; pPin[k] = 0; pPout[k] = 0; pRes[k] = 0; pSl[k] = 0; pTp[k] = 0; pTin[k] = t; pTout[k] = 0;
+        }
+      pRes[k] += v;
+      if(sl > 0) pSl[k] = sl;
+      if(tp > 0) pTp[k] = tp;
+      if(entry == DEAL_ENTRY_IN) { pVin[k] += vol; pPin[k] += pr * vol; }
+      else { pVout[k] += vol; pPout[k] += pr * vol; pTout[k] = t; pMot[k] = (int)HistoryDealGetInteger(tk, DEAL_REASON); }
+     }
+
+   // monta e manda em lotes de 300
+   string lote = ""; int n = 0, enviadas = 0; bool ok = true;
+   for(int k = 0; k < np && ok; k++)
+     {
+      if(pVin[k] <= 0 || pVout[k] < pVin[k] - 1e-8 || pTout[k] < de) continue;   // ainda aberta ou fora do período
+      string sym = pSym[k];
+      double pin = pPin[k] / pVin[k], pout = pPout[k] / pVout[k];
+      double pt = SymbolInfoDouble(sym, SYMBOL_POINT);
+      string pontos = pt > 0 ? Num((pout - pin) / pt * (pDir[k] == 0 ? 1 : -1), 0) : "null";
+      string base = SymbolInfoString(sym, SYMBOL_CURRENCY_BASE), lucro = SymbolInfoString(sym, SYMBOL_CURRENCY_PROFIT);
+      int ev = NoticiaPerto(pTin[k], base, lucro);
+      if(ev < 0) ev = NoticiaPerto(pTout[k], base, lucro);
+      string noticia = ev >= 0 ? c_nome[ev] + " (" + c_moeda[ev] + ")" : "";
+      lote += (n ? "," : "") + "{\"ticket\":" + IntegerToString((long)pId[k])
+              + ",\"simbolo\":\"" + Esc(sym) + "\",\"direcao\":" + IntegerToString(pDir[k])
+              + ",\"volume\":" + Num(pVin[k], 2)
+              + ",\"entrada\":" + IntegerToString((long)(pTin[k] - FusoServidor(pTin[k])))
+              + ",\"saida\":" + IntegerToString((long)(pTout[k] - FusoServidor(pTout[k])))
+              + ",\"preco_in\":" + Preco(pin, sym) + ",\"preco_out\":" + Preco(pout, sym)
+              + ",\"sl\":" + Preco(pSl[k], sym) + ",\"tp\":" + Preco(pTp[k], sym)
+              + ",\"resultado\":" + Num(pRes[k]) + ",\"pontos\":" + pontos
+              + ",\"motivo\":" + IntegerToString(pMot[k])
+              + ",\"noticia\":\"" + Esc(noticia) + "\",\"comentario\":\"" + Esc(pCom[k]) + "\"}";
+      n++;
+      if(n == 300) { ok = MandarLote(lote); enviadas += ok ? n : 0; lote = ""; n = 0; }
+     }
+   if(ok && n > 0) { ok = MandarLote(lote); enviadas += ok ? n : 0; }
+   if(ok)
+     {
+      if(!g_ops_completo) Print("TGN Escritório: diário de trades sincronizado (", enviadas, " operações).");
+      g_ops_completo = true;
+     }
+   else g_ops_t = agora - 600;   // tenta de novo em ~5 minutos
+  }
+
+bool MandarLote(string lote)
+  {
+   char resposta[];
+   int st = Post("enviar_operacoes", "{\"p_token\":\"" + InpCodigo + "\",\"p_ops\":[" + lote + "]}", resposta);
+   if(st == 200) return true;
+   if(!g_ops_aviso)
+     {
+      g_ops_aviso = true;
+      if(st == 404) Print("TGN Escritório: o banco ainda não tem o diário. Rode supabase/escritorio-v4.sql no Supabase.");
+      else Print("TGN Escritório: diário não enviado (", st, "): ", CharArrayToString(resposta, 0, WHOLE_ARRAY, CP_UTF8));
+     }
+   return false;
   }
 //+------------------------------------------------------------------+

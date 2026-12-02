@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diário de trades | TraderGlobalNews</title>
+  <meta name="description" content="Diário de trades das contas do escritório virtual: cada operação fechada no MT5, estatísticas, calendário de resultados e anotações.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261129q">
+  <link rel="stylesheet" href="assets/escritorio.css?v=20261130a">
+  <link rel="stylesheet" href="assets/diario.css?v=20261202a">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1 class="hl">Diário de trades <span class="of-badge" id="dj-modo" hidden>exemplo</span></h1>
+    <p>Cada operação fechada nas contas do escritório, com as estatísticas que importam: acerto, fator de lucro, expectativa, sequências e rebaixamento. Clique numa operação para anotar o que aconteceu.</p>
+  </div>
+
+  <nav class="of-abas" aria-label="Escritório">
+    <a href="escritorio.html">Escritório 3D</a>
+    <a href="escritorio-relatorio.html">Relatórios</a>
+    <a href="escritorio-diario.html" aria-current="page">Diário de trades</a>
+  </nav>
+
+  <div class="of-filtros" role="group" aria-label="Filtros do diário">
+    <label>Conta <select id="dj-conta" class="of-select"></select></label>
+    <label>Período <select id="dj-per" class="of-select">
+      <option value="7">Últimos 7 dias</option>
+      <option value="30" selected>Últimos 30 dias</option>
+      <option value="90">Últimos 90 dias</option>
+      <option value="365">Últimos 12 meses</option>
+      <option value="0">Tudo</option>
+    </select></label>
+    <label>Ativo <select id="dj-ativo" class="of-select"></select></label>
+    <label>Direção <select id="dj-dir" class="of-select"><option value="">Compras e vendas</option><option value="0">Só compras</option><option value="1">Só vendas</option></select></label>
+    <label>Resultado <select id="dj-res" class="of-select"><option value="">Todos</option><option value="g">Só ganhos</option><option value="p">Só perdas</option></select></label>
+    <label id="dj-tag-wrap" hidden>Etiqueta <select id="dj-tag" class="of-select"></select></label>
+    <span id="dj-dia"></span>
+  </div>
+  <p class="small muted" id="dj-nota"></p>
+
+  <div id="dj-corpo"></div>
+
+  <p class="small muted" style="margin-top:18px">Resultados passados não garantem resultados futuros. Nada aqui é recomendação de compra ou venda. Os números vêm do próprio MT5 de cada trader e não são auditados pelo TraderGlobalNews.</p>
+</div></main>
+
+<dialog id="dj-chave" class="dj-dialog">
+  <form method="dialog" id="dj-chave-form">
+    <h2 class="hl">Destravar anotações</h2>
+    <p>As anotações são privadas. Cole o <strong>código de conexão</strong> da conta (o mesmo que está no robô do MT5). Ele fica só neste navegador, e só se você marcar a opção abaixo.</p>
+    <input id="dj-chave-in" class="dj-input" autocomplete="off" spellcheck="false" placeholder="64 letras e números" maxlength="64">
+    <label class="small"><input type="checkbox" id="dj-chave-lembrar" checked> Lembrar neste aparelho</label>
+    <p class="small down" id="dj-chave-erro" hidden></p>
+    <div class="dj-acoes"><button type="submit" value="ok" class="dj-btn">Destravar</button><button type="button" class="dj-btn dj-sec" id="dj-chave-cancelar">Cancelar</button></div>
+  </form>
+</dialog>
+
+<script src="assets/common.js?v=20261202b"></script>
+<script src="assets/diario.js?v=20261202a"></script>
+</body>
+</html>
