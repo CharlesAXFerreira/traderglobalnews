@@ -3,7 +3,12 @@ name: Atualizar notícias
 on:
   schedule:
     - cron: "*/15 * * * *"   # a cada 15 minutos (grátis em repositório público)
-  workflow_dispatch: {}       # botão "Run workflow" para rodar na hora
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+    inputs:
+      refazer_resumo:
+        description: "Refazer o resumo de hoje agora"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,6 +37,9 @@ jobs:
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
       - name: Monitor de impacto (usa os candles acima)
         run: python3 scripts/fetch_impact.py
+        continue-on-error: true
+      - name: Resumo diário (só a primeira rodada depois das 6 h de Brasília, seg a sex)
+        run: python3 scripts/build_resumo.py ${{ github.event_name == 'workflow_dispatch' && inputs.refazer_resumo && '--force' || '' }}
         continue-on-error: true
       - name: Vídeos dos canais da TV Trader
         run: python3 scripts/fetch_tv_videos.py
