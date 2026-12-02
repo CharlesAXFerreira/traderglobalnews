@@ -44,6 +44,12 @@ jobs:
       - name: Vídeos dos canais da TV Trader
         run: python3 scripts/fetch_tv_videos.py
         continue-on-error: true
+      - name: Sentimento do varejo (Myfxbook, só com os segredos)
+        run: python3 scripts/fetch_sentiment.py
+        continue-on-error: true
+        env:
+          MYFXBOOK_EMAIL: ${{ secrets.MYFXBOOK_EMAIL }}
+          MYFXBOOK_PASSWORD: ${{ secrets.MYFXBOOK_PASSWORD }}
       - name: Salvar se mudou
         run: |
           git config user.name "tgn-bot"

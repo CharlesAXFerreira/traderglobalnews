@@ -1,0 +1,63 @@
+/* Diário de trades (escritorio-diario.html) */
+.dj-curva { width: 100%; height: auto; display: block; }
+
+.dj-cal-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.dj-cal-nome { min-width: 150px; text-align: center; font-size: 16px; }
+.dj-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.dj-cal-h { font-size: 12px; font-weight: 650; color: var(--ink-2); text-align: center; padding-bottom: 2px; }
+.dj-cal-d { min-height: 64px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 5px 6px; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font: inherit; color: var(--ink); text-align: left; min-width: 0; }
+.dj-cal-d span { font-size: 12px; color: var(--ink-2); }
+.dj-cal-d strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.dj-cal-d em { font-style: normal; font-size: 11px; color: var(--ink-2); }
+.dj-cal-d.forte, .dj-cal-d.forte span, .dj-cal-d.forte em { color: #fff; }
+:root[data-theme="dark"] .dj-cal-d.forte, :root[data-theme="dark"] .dj-cal-d.forte span, :root[data-theme="dark"] .dj-cal-d.forte em { color: #06140f; }
+button.dj-cal-d { cursor: pointer; }
+button.dj-cal-d:hover { outline: 2px solid var(--ink-2); outline-offset: -1px; }
+.dj-cal-d.sel { outline: 2px solid var(--ink); outline-offset: -1px; }
+.dj-cal-d.vazio { opacity: .55; }
+@media (max-width: 620px) {
+  .dj-cal-d { min-height: 46px; padding: 3px; }
+  .dj-cal-d strong { font-size: 10px; }
+  .dj-cal-d em { display: none; }
+}
+
+.dj-cab-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.dj-lista tbody tr.dj-linha { cursor: pointer; }
+.dj-lista tbody tr.dj-linha:hover td, .dj-lista tbody tr.dj-linha.aberto td { background: var(--cedula-soft); }
+.dj-lista tbody tr.dj-linha:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.dj-lista td { white-space: nowrap; }
+.dj-tem-nota { margin-left: 6px; color: var(--brass); font-weight: 700; }
+.dj-det-row > td { background: var(--surface); padding: 14px 12px 16px; white-space: normal; }
+.dj-det { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px 28px; }
+@media (max-width: 860px) {
+  .dj-det { grid-template-columns: minmax(0, 1fr); }
+  .dj-esconde { display: none; }
+}
+.dj-kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 14px; }
+.dj-kv dt { color: var(--ink-2); }
+.dj-kv dd { margin: 0; }
+
+.dj-nota { display: flex; flex-direction: column; gap: 8px; }
+.dj-nota textarea, .dj-input { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); width: 100%; }
+.dj-nota textarea { resize: vertical; min-height: 70px; }
+.dj-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dj-tags .chip { font-size: 13px; padding: 4px 10px; }
+.dj-nova { width: 130px; padding: 5px 10px; border-radius: 999px; font-size: 13px; }
+.dj-estrelas { font-size: 14px; color: var(--ink-2); display: flex; align-items: center; gap: 2px; }
+.dj-estrelas button { background: none; border: 0; font-size: 22px; line-height: 1; cursor: pointer; color: var(--rule); padding: 0 2px; }
+.dj-estrelas button[aria-pressed="true"] { color: var(--brass); }
+.dj-acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dj-btn { background: var(--cedula); color: #fff; border: 0; padding: 9px 16px; border-radius: 6px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+:root[data-theme="dark"] .dj-btn { color: #06231b; }
+.dj-btn.dj-sec { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+.dj-link { background: none; border: 0; padding: 0; font: inherit; color: var(--cedula); text-decoration: underline; cursor: pointer; }
+
+.dj-pag { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.dj-pag .chip[disabled] { opacity: .4; cursor: default; }
+
+.dj-dialog { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 20px; max-width: min(460px, calc(100vw - 32px)); }
+.dj-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.dj-dialog h2 { margin: 0 0 8px; font-size: 20px; }
+.dj-dialog p { font-size: 14px; margin: 0 0 10px; }
+.dj-dialog form { display: flex; flex-direction: column; gap: 10px; }
+.dj-dialog .dj-input { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
