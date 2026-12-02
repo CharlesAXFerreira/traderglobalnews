@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor de impacto das notícias | TraderGlobalNews</title>
+  <meta name="description" content="Monitor de impacto: os eventos de alto impacto do dia com análise automática, quanto cada notícia mexeu nos pares em pips, candles da divulgação, eventos simultâneos e histórico do indicador.">
+  <meta property="og:title" content="Monitor de impacto das notícias | TraderGlobalNews">
+  <meta property="og:description" content="Os eventos de alto impacto do dia com análise automática e quanto cada notícia mexeu nos pares, em pips.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261202a">
+  <link rel="stylesheet" href="assets/calendario.css?v=20261202a">
+  <link rel="stylesheet" href="assets/impacto.css?v=20261202a">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1 class="hl">Monitor de impacto</h1>
+    <p>As notícias que mais mexem com o câmbio, com análise automática de cada resultado e quanto o mercado andou de verdade, em pips, nos minutos depois da divulgação.</p>
+  </div>
+
+  <div class="imp-toolbar">
+    <div class="seg" id="imp-days" role="group" aria-label="Dia"></div>
+    <label class="imp-datepick"><span class="sr">Escolher data</span><input type="date" id="imp-date"></label>
+    <div class="seg" id="imp-lvl" role="group" aria-label="Nível de impacto"></div>
+    <div class="cal-row-f" id="imp-cur" aria-label="Moedas"></div>
+  </div>
+  <div class="imp-next" id="imp-next"></div>
+
+  <div class="imp-grid">
+    <section class="tool imp-daybox">
+      <h2 class="hl" id="imp-day-title">Eventos do dia</h2>
+      <div class="imp-list" id="imp-day"><p class="empty">Carregando…</p></div>
+      <p class="small muted" id="imp-upd" style="margin:10px 0 0"></p>
+    </section>
+    <div id="imp-detail" hidden>
+      <section class="tool imp-sel"><div id="imp-sel"></div>
+        <h3 class="imp-h3">Análise</h3><div class="imp-an" id="imp-an"></div>
+        <p class="small muted">Análise gerada automaticamente a partir do resultado, da projeção e do movimento medido. Não é recomendação de investimento.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="dash two imp-charts">
+    <section class="tool">
+      <div class="imp-sec-head"><h2 class="hl">Impacto em pips nos pares</h2><div class="seg" id="imp-metric" role="group" aria-label="Janela de tempo"></div></div>
+      <div id="imp-bars"></div>
+    </section>
+    <section class="tool">
+      <div class="imp-sec-head"><h2 class="hl">Candles na janela do evento</h2><div class="seg" id="imp-pairs" role="group" aria-label="Par"></div></div>
+      <div id="imp-candles"></div>
+    </section>
+  </div>
+  <div class="dash two imp-charts">
+    <section class="tool"><h2 class="hl">Eventos simultâneos</h2><div id="imp-sim"></div></section>
+    <section class="tool"><h2 class="hl">Histórico do indicador</h2><div id="imp-hist"></div></section>
+  </div>
+  <section class="tool imp-newsbox">
+    <h2 class="hl">Manchetes que mexem com o mercado</h2>
+    <p>Breaking news do site com as moedas e ativos afetados e o efeito que costuma ter.</p>
+    <div id="imp-news"></div>
+  </section>
+</div></main>
+<script src="assets/common.js?v=20261202a"></script>
+<script src="assets/calbase.js?v=20261202a"></script>
+<script src="assets/impacto.js?v=20261202a"></script>
+</body>
+</html>
