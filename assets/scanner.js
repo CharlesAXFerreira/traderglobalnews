@@ -261,6 +261,9 @@
     const X = (v) => L + (Math.max(-15, Math.min(15, v)) + 15) / 30 * iw;
     const Y = (z) => T + (1 - (Math.max(-3.5, Math.min(3.5, z)) + 3.5) / 7) * ih;
     const pts = ALL.map((s) => { const r = st.R[s.tk]; if (!r || r.z == null) return null; return { s, r, x: X(r.net), y: Y(r.z) }; }).filter(Boolean);
+    // afasta rótulos que ficariam um em cima do outro
+    const placed = [];
+    pts.sort((a, b) => a.y - b.y).forEach((p) => { p.ly = p.y + 3.5; let k = 0; while (k++ < 6 && placed.some((o) => Math.abs(o.x - p.x) < 70 && Math.abs(o.ly - p.ly) < 11)) p.ly += 11; placed.push(p); });
     const lbl = (s) => s.nm.replace("Petróleo ", "").replace("Dólar/Real", "USD/BRL").replace("Nasdaq 100", "Nasdaq").replace("Dow Jones", "Dow").replace("Bitcoin", "BTC").replace("Ethereum", "ETH").replace("Solana", "SOL");
     return `<svg viewBox="0 0 ${W} ${H}" class="sc-map" role="img" aria-label="Mapa de força x esticamento">
       <rect x="${X(6)}" y="${Y(0.9)}" width="${X(15) - X(6)}" height="${Y(-0.7) - Y(0.9)}" class="zone up"/>
@@ -270,7 +273,7 @@
       ${[-3, -2, -1, 0, 1, 2, 3].map((z) => `<line x1="${L}" x2="${L + iw}" y1="${Y(z)}" y2="${Y(z)}" class="${z ? "grid" : "axis"}"/><text x="${L - 6}" y="${Y(z) + 4}" class="tick" text-anchor="end">${z > 0 ? "+" : ""}${z}</text>`).join("")}
       <text x="${L + iw}" y="${H - 1}" class="cap" text-anchor="end">força dos sinais →</text><text x="${L}" y="${H - 1}" class="cap">← vendedores</text>
       <text x="${L + 4}" y="${T + 11}" class="cap">esticado para cima</text><text x="${L + 4}" y="${T + ih - 4}" class="cap">esticado para baixo</text>
-      ${pts.map(({ s, r, x, y }) => `<g class="pt d-${dir(r)} k-${r.k}" data-go="${esc(s.tk)}" tabindex="0"><title>${esc(s.nm)}: ${esc(r.t)} (força ${r.net > 0 ? "+" : ""}${r.net}, ${r.z > 0 ? "+" : ""}${r.z.toFixed(1)} ATR)</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.k === "entry" ? 6.5 : 5}"/><text x="${(x + 8).toFixed(1)}" y="${(y + 3.5).toFixed(1)}">${esc(lbl(s))}</text></g>`).join("")}
+      ${pts.map((p) => { const { s, r, x, y } = p; return  `<g class="pt d-${dir(r)} k-${r.k}" data-go="${esc(s.tk)}" tabindex="0"><title>${esc(s.nm)}: ${esc(r.t)} (força ${r.net > 0 ? "+" : ""}${r.net}, ${r.z > 0 ? "+" : ""}${r.z.toFixed(1)} ATR)</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.k === "entry" ? 6.5 : 5}"/><text x="${(x > W - 90 ? x - 8 : x + 8).toFixed(1)}" y="${p.ly.toFixed(1)}" text-anchor="${x > W - 90 ? "end" : "start"}">${esc(lbl(s))}</text></g>`; }).join("")}
     </svg>`;
   }
 
