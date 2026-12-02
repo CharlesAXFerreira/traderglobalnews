@@ -4,6 +4,7 @@
   const NAV = [
     ["index.html", "Início"],
     ["painel.html", "Painel"],
+    ["resumo.html", "Resumo"],
     ["noticias.html", "Notícias"],
     ["tv.html", "TV Trader"],
     ["escritorio.html", "Escritório"],

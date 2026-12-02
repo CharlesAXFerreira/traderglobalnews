@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumo do dia para traders de forex | TraderGlobalNews</title>
+  <meta name="description" content="Resumo diário automático: as notícias da noite, a agenda econômica do dia e o viés de cada par de moedas, pronto às 6 h de Brasília.">
+  <meta property="og:title" content="Resumo do dia | TraderGlobalNews">
+  <meta property="og:description" content="Notícias da noite, agenda do dia e viés de cada par, em poucas linhas, toda manhã.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261202r">
+  <link rel="stylesheet" href="assets/calendario.css?v=20261202r">
+  <link rel="stylesheet" href="assets/resumo.css?v=20261202r">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head rs-head">
+    <div>
+      <h1 class="hl">Resumo do dia</h1>
+      <p id="rs-sub">Toda manhã, às 6 h de Brasília, juntamos as notícias da noite, a agenda do dia e o viés de cada par.</p>
+    </div>
+    <label class="rs-pick"><span class="small muted">Dia</span> <select id="rs-day" aria-label="Escolher o dia do resumo"></select></label>
+  </div>
+
+  <section class="tool rs-brief">
+    <div class="rs-brief-head">
+      <h2 class="hl">Em poucas palavras</h2>
+      <div class="rs-share">
+        <button type="button" class="chip" id="rs-copy">Copiar texto</button>
+        <a class="chip" id="rs-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div id="rs-text"><p class="empty">Carregando…</p></div>
+  </section>
+
+  <section class="tool rs-sec">
+    <h2 class="hl">Viés de cada par</h2>
+    <p>Soma dos sinais do radar (RSI, ADX, CCI, MACD e Williams %R) no diário, no 4 h e no 1 h. As barrinhas mostram cada tempo gráfico.</p>
+    <div class="rs-pairs" id="rs-pairs"></div>
+  </section>
+
+  <div class="dash two rs-two">
+    <section class="tool rs-sec">
+      <h2 class="hl">Notícias da noite</h2>
+      <p id="rs-news-sub"></p>
+      <ol class="rs-news" id="rs-news"></ol>
+    </section>
+    <section class="tool rs-sec">
+      <h2 class="hl">Agenda de hoje</h2>
+      <p>Eventos de impacto médio e alto. Horários no fuso escolhido no topo do site.</p>
+      <div id="rs-events"></div>
+      <p class="small"><a href="calendario.html">Calendário completo</a> · <a href="impacto.html">Monitor de impacto</a></p>
+    </section>
+  </div>
+
+  <p class="small muted" style="margin-top:18px">Resumo montado por regras automáticas a partir das notícias, do calendário e dos indicadores do Painel. Não é recomendação de compra ou venda.</p>
+</div></main>
+<script src="data/resumo.js?v=20261202r"></script>
+<script src="assets/common.js?v=20261202b"></script>
+<script src="assets/calbase.js?v=20261202b"></script>
+<script src="assets/resumo.js?v=20261202r"></script>
+</body>
+</html>
