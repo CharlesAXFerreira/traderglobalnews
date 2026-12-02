@@ -37,13 +37,13 @@
       ["FX:AUDJPY", "AUDJPY", "Dólar australiano/Iene", 2, "m"], ["FX:EURCHF", "EURCHF", "Euro/Franco suíço", 4, "m"], ["FX:USDMXN", "USDMXN", "Dólar/Peso mexicano", 3, "m"],
     ]],
     commodities: ["Commodities", [
-      ["OANDA:XAUUSD", "XAUUSD", "Ouro", 2, "m"], ["TVC:SILVER", "XAGUSD", "Prata", 2, "f"], ["TVC:USOIL", "WTI", "Petróleo WTI", 2, "m"],
-      ["TVC:UKOIL", "BRENT", "Petróleo Brent", 2, "m"], ["FOREXCOM:NATURALGAS", "NATGAS", "Gás natural", 3, "m"], ["FOREXCOM:COPPER", "COBRE", "Cobre", 3, "m"],
+      ["OANDA:XAUUSD", "XAUUSD", "Ouro", 2, "m"], ["TVC:SILVER", "XAGUSD", "Prata", 2, "f"], ["FX:USOIL", "WTI", "Petróleo WTI", 2, "m"],
+      ["FX:UKOIL", "BRENT", "Petróleo Brent", 2, "m"], ["OANDA:NATGASUSD", "NATGAS", "Gás natural", 3, "m"], ["OANDA:XCUUSD", "COBRE", "Cobre", 3, "m"],
     ]],
     indices: ["Índices", [
-      ["FOREXCOM:SPXUSD", "US500", "S&P 500", 1, "m", " pontos"], ["FOREXCOM:NAS100", "US100", "Nasdaq 100", 1, "m", " pontos"], ["FOREXCOM:US30", "US30", "Dow Jones", 1, "m", " pontos"],
-      ["FOREXCOM:GER40", "GER40", "DAX (Alemanha)", 1, "m", " pontos"], ["FOREXCOM:UK100", "UK100", "FTSE 100 (Reino Unido)", 1, "m", " pontos"], ["FOREXCOM:JP225", "JP225", "Nikkei (Japão)", 1, "m", " pontos"],
-      ["FOREXCOM:HK50", "HK50", "Hang Seng (Hong Kong)", 1, "m", " pontos"], ["BMFBOVESPA:IBOV", "IBOV", "Ibovespa", 0, "m", " pontos"], ["TVC:VIX", "VIX", "VIX (índice do medo)", 2, "m"],
+      ["CME_MINI:ES1!", "US500", "S&P 500 (futuro)", 2, "m", " pontos"], ["CME_MINI:NQ1!", "US100", "Nasdaq 100 (futuro)", 2, "m", " pontos"], ["OANDA:US30USD", "US30", "Dow Jones", 1, "m", " pontos"],
+      ["OANDA:DE30EUR", "GER40", "DAX (Alemanha)", 1, "m", " pontos"], ["TVC:UKX", "UK100", "FTSE 100 (Reino Unido)", 1, "m", " pontos"], ["TVC:NI225", "JP225", "Nikkei (Japão)", 1, "m", " pontos"],
+      ["TVC:HSI", "HK50", "Hang Seng (Hong Kong)", 1, "m", " pontos"], ["BMFBOVESPA:IBOV", "IBOV", "Ibovespa", 0, "m", " pontos"], ["TVC:VIX", "VIX", "VIX (índice do medo)", 2, "m"],
     ]],
     cripto: ["Cripto", [
       ["BITSTAMP:BTCUSD", "BTCUSD", "Bitcoin", 0, "m"], ["BITSTAMP:ETHUSD", "ETHUSD", "Ethereum", 2, "m"], ["BINANCE:SOLUSDT", "SOLUSD", "Solana", 2, "f"],
@@ -103,12 +103,14 @@
     const q = g(P, tk); if (!q || q.ch == null) return null;
     const [, , name, dg, gen, unit] = INFO[tk];
     const verb = Math.abs(q.ch) < 0.05 ? "fica estável" : q.ch > 0 ? "sobe" : "recua";
-    return `${gen === "f" ? "a" : "o"} ${name.replace(/ \(.*\)$/, "")} ${verb}${Math.abs(q.ch) < 0.05 ? "" : " " + nf(Math.abs(q.ch), 2) + "%"} a ${nf(q.c, dg)}${unit || ""}`;
+    let nm = name.replace(/ \(.*\)$/, "");
+    if (/^(Ouro|Prata|Petróleo|Gás|Cobre|Índice)/.test(nm)) nm = nm.charAt(0).toLowerCase() + nm.slice(1);
+    return `${gen === "f" ? "a" : "o"} ${nm} ${verb}${Math.abs(q.ch) < 0.05 ? "" : " " + nf(Math.abs(q.ch), 2) + "%"} a ${nf(q.c, dg)}${unit || ""}`;
   }
   const moves = (P, L) => L.map((tk) => moveTxt(P, tk)).filter(Boolean);
   function mood(P) {
     const ch = (tk) => { const q = g(P, tk); return q && q.ch != null ? q.ch : null; };
-    const spx = ch("FOREXCOM:SPXUSD"), vix = ch("TVC:VIX"), aj = ch("FX:AUDJPY"), gold = ch("OANDA:XAUUSD"), btc = ch("BITSTAMP:BTCUSD");
+    const spx = ch("CME_MINI:ES1!"), vix = ch("TVC:VIX"), aj = ch("FX:AUDJPY"), gold = ch("OANDA:XAUUSD"), btc = ch("BITSTAMP:BTCUSD");
     const known = [spx, vix, aj].filter((x) => x != null);
     if (known.length < 2) return null;
     let s = 0;
@@ -152,13 +154,13 @@
 
     if (P) {
       const chartsFor = (f) => (d.charts || []).filter(f).map((c) => c.pair);
-      const idx = moves(P, ["FOREXCOM:SPXUSD", "FOREXCOM:NAS100", "FOREXCOM:US30"]);
+      const idx = moves(P, ["CME_MINI:ES1!", "CME_MINI:NQ1!", "OANDA:US30USD"]);
       if (idx.length) out.push([`Nos índices dos EUA, ${list(idx)}.`, []]);
-      const com = moves(P, ["TVC:UKOIL", "TVC:USOIL", "OANDA:XAUUSD", "TVC:SILVER"]), dxy = moveTxt(P, "TVC:DXY");
+      const com = moves(P, ["FX:UKOIL", "FX:USOIL", "OANDA:XAUUSD", "TVC:SILVER"]), dxy = moveTxt(P, "TVC:DXY");
       if (com.length) out.push([`Em commodities, ${list(com)}${dxy ? `, enquanto ${dxy}` : ""}.`, chartsFor((c) => c.pair === "XAUUSD")]);
       const fx = moves(P, ["FX:EURUSD", "FX:GBPUSD", "FX:USDJPY", "FX_IDC:USDBRL"]), ibov = g(P, "BMFBOVESPA:IBOV");
       if (fx.length) out.push([`No câmbio, ${list(fx)}${ibov && ibov.ch != null ? `. O Ibovespa ${ibov.ch >= 0 ? "subiu" : "caiu"} ${nf(Math.abs(ibov.ch), 2)}% no último pregão, a ${nf(ibov.c, 0)} pontos` : ""}.`, chartsFor((c) => c.pair !== "XAUUSD")]);
-      const world = moves(P, ["FOREXCOM:JP225", "FOREXCOM:HK50", "FOREXCOM:GER40", "FOREXCOM:UK100"]);
+      const world = moves(P, ["TVC:NI225", "TVC:HSI", "OANDA:DE30EUR", "TVC:UKX"]);
       if (world.length) out.push([`Na Ásia e na Europa, ${list(world)}.`, []]);
     }
     // gráficos que não ficaram presos a nenhum parágrafo vão no primeiro
