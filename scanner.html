@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scanner de tendência ao vivo | TraderGlobalNews</title>
+  <meta name="description" content="Scanner de tendência ao vivo: 15 sinais técnicos por mercado em 15 min, 1 h e 4 h, com volume, contrato futuro e agenda, e um veredito só quando os tempos gráficos concordam. Forex, ouro, petróleo, índices e cripto.">
+  <meta property="og:title" content="Scanner de tendência ao vivo | TraderGlobalNews">
+  <meta property="og:description" content="Quem está para compra, quem está para venda e quem é melhor deixar quieto, em forex, metais, índices e cripto.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261202b">
+  <link rel="stylesheet" href="assets/calendario.css?v=20261202b">
+  <link rel="stylesheet" href="assets/scanner.css?v=20261202b">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head sc-head">
+    <div>
+      <h1 class="hl">Scanner de tendência</h1>
+      <p>Lemos 15 sinais técnicos em cada mercado (5 no gráfico de 4 h, 5 no de 1 h e 5 no de 15 min), junto com volume, contrato futuro e agenda econômica. O veredito só aparece quando os tempos gráficos concordam. Verde é compra, vermelho é venda, cinza é ficar de fora.</p>
+    </div>
+    <p class="sc-st" id="sc-st"><i></i>Conectando aos dados…</p>
+  </div>
+
+  <p class="sc-sum" id="sc-sum"></p>
+
+  <div class="sc-top">
+    <section class="tool">
+      <div class="sc-sec-head"><h2 class="hl">Mapa de oportunidades</h2><span class="small muted">clique num ponto para ver o mercado</span></div>
+      <div id="sc-map"></div>
+      <p class="small muted sc-legend">Para a direita, mais sinais de compra; para a esquerda, de venda. Para cima ou para baixo, mais longe da média de 1 h. As faixas verdes e vermelhas são a zona de entrada: tendência forte e preço perto da média. As faixas de cima e de baixo são preço esticado demais.</p>
+    </section>
+    <section class="tool">
+      <h2 class="hl">Força das moedas hoje</h2>
+      <div id="sc-fx"><p class="empty">Carregando…</p></div>
+    </section>
+  </div>
+
+  <section class="tool sc-lanes-box">
+    <h2 class="hl">Vereditos agora</h2>
+    <div class="sc-lanes" id="sc-lanes"></div>
+  </section>
+
+  <div class="sc-toolbar">
+    <div class="seg sc-tabs" id="sc-tabs" role="group" aria-label="Mercados"></div>
+    <div class="seg" id="sc-view" role="group" aria-label="Exibição"><button type="button" data-v="cards">Cartões</button><button type="button" data-v="table">Tabela</button></div>
+    <label class="sc-check"><input type="checkbox" id="sc-hide"> Esconder laterais</label>
+    <label class="sc-check"><input type="checkbox" id="sc-alerts"> Avisos na tela</label>
+  </div>
+
+  <div id="sc-box"></div>
+
+  <section class="tool sc-how">
+    <h2 class="hl">Como o scanner decide</h2>
+    <div class="sc-how-grid">
+      <div>
+        <h3>Os 15 sinais</h3>
+        <p>Em cada tempo gráfico (4 h, 1 h e 15 min) olhamos cinco coisas: se o DI+ está acima do DI− (ADX), se a média de 20 está acima da de 50, se o preço está acima da média de 20, se o MACD está acima da linha de sinal e o resumo técnico do TradingView. Cada um vota alta, baixa ou neutro. Três votos ou mais para um lado definem a direção daquele tempo.</p>
+      </div>
+      <div>
+        <h3>Os vereditos</h3>
+        <ul>
+          <li><b class="up">Entrada a favor:</b> 4 h e 1 h na mesma direção e o preço perto da média de 1 h. Quando o 15 min também vira a favor, o gatilho fica armado.</li>
+          <li><b>Esperar recuo:</b> a tendência existe, mas o preço está longe da média.</li>
+          <li><b>Atrasado:</b> mais de 2 ATRs da média, ou o dia já gastou o ADR inteiro.</li>
+          <li><b>Exaustão:</b> três ou mais sinais de cansaço (RSI virando, estocástico cruzando, fora da Bollinger, momento fraco, candle de reversão, ADR completo).</li>
+          <li><b>Fora do mercado:</b> lateral, ou 4 h e 1 h apontando para lados opostos.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Confirmações</h3>
+        <p><b>Volume:</b> volume dos últimos 5 minutos comparado com o normal daquele horário. <b>Futuro:</b> o contrato da bolsa (CME, Eurex ou B3, com 10 a 15 min de atraso) mostra se o dinheiro grande vai para o mesmo lado. <b>Agenda:</b> notícias de alto impacto do nosso <a href="calendario.html">calendário</a> nos próximos 45 minutos acendem um aviso. <b>ADR:</b> quanto da variação média diária o mercado já usou hoje.</p>
+      </div>
+    </div>
+    <p class="small muted">Dados técnicos calculados pelo <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a> e lidos a cada 15 segundos enquanto a página está aberta. Forex, metais e cripto em tempo real; S&amp;P 500, Nasdaq e Ibovespa com o atraso da bolsa. Leitura automática de indicadores, não é recomendação de compra ou venda.</p>
+  </section>
+</div></main>
+<div class="sc-toasts" id="sc-toasts" aria-live="polite"></div>
+<script src="assets/common.js?v=20261202b"></script>
+<script>document.write('<script src="data/calendar.js?t='+Math.floor(Date.now()/300000)+'"><\/script>')</script>
+<script src="assets/calbase.js?v=20261202b"></script>
+<script src="assets/scanner.js?v=20261202b"></script>
+</body>
+</html>
