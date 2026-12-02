@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sessões do mercado ao vivo | TraderGlobalNews</title>
+  <meta name="description" content="Sessões do forex ao vivo: Sydney, Tóquio, Londres e Nova York abertas ou fechadas, contagem regressiva, sobreposições e os horários de maior volume no seu fuso.">
+  <meta property="og:title" content="Sessões do mercado ao vivo | TraderGlobalNews">
+  <meta property="og:description" content="Sydney, Tóquio, Londres e Nova York ao vivo, com sobreposições e os horários de maior volume no seu fuso.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261202c">
+  <link rel="stylesheet" href="assets/sessoes.css?v=20261202c">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1 class="hl">Sessões do mercado</h1>
+    <p>O câmbio funciona 24 horas, mas passa por quatro centros ao longo do dia. Veja quais estão abertos agora, quanto falta para o próximo abrir ou fechar e em que horas o mercado costuma andar mais. Horários no fuso <b id="ss-tzname">de Brasília</b>, que você troca no topo do site.</p>
+  </div>
+
+  <section class="ss-now" id="ss-now" aria-live="polite"></section>
+
+  <div class="ss-cards" id="ss-cards"></div>
+
+  <section class="tool ss-day">
+    <div class="ss-sec-head">
+      <h2 class="hl" id="ss-day-title">O dia de hoje</h2>
+      <label class="ss-pair"><span class="small muted">Volume de</span><select id="ss-pair"></select></label>
+    </div>
+    <div id="ss-timeline"></div>
+    <p class="small muted" id="ss-vol-note"></p>
+  </section>
+
+  <div class="dash two">
+    <section class="tool">
+      <h2 class="hl">Horários de maior volume hoje</h2>
+      <div id="ss-best"></div>
+    </section>
+    <section class="tool">
+      <h2 class="hl">Sobreposições</h2>
+      <p>Quando dois centros funcionam ao mesmo tempo, entra mais dinheiro, o spread diminui e o preço anda mais.</p>
+      <div id="ss-overlaps"></div>
+    </section>
+  </div>
+
+  <section class="tool ss-week">
+    <h2 class="hl">A semana</h2>
+    <p>Volume relativo de cada dia da semana para o par escolhido. Segunda e sexta à tarde costumam ser mais fracas.</p>
+    <div id="ss-week"></div>
+  </section>
+
+  <p class="small muted" style="margin-top:18px">Horários de verão de cada país são ajustados automaticamente. O volume é estimado pelo tamanho médio dos candles de 1 hora das últimas semanas (fonte: Twelve Data), porque o forex não tem volume centralizado. Não é recomendação de investimento.</p>
+</div></main>
+<script src="data/painel.js?v=20261202c"></script>
+<script src="assets/common.js?v=20261202b"></script>
+<script src="assets/sessoes.js?v=20261202c"></script>
+</body>
+</html>
