@@ -1,0 +1,22 @@
+/* Sentimento do varejo */
+.se-box { margin-bottom: 18px; }
+.se-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.se-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+.se-card { border: 1px solid var(--rule); border-radius: 8px; padding: 12px; background: var(--paper); }
+.se-card h3 { margin: 0; font-size: 17px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.se-card h3 small { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.se-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 10px 0 6px; background: var(--rule); }
+.se-bar i { display: block; height: 100%; }
+.se-bar .l { background: var(--up); }
+.se-bar .s { background: var(--down); }
+.se-nums { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.se-nums .l { color: var(--up); } .se-nums .s { color: var(--down); }
+.se-sig { margin-top: 8px; font-size: 13px; font-weight: 700; padding: 4px 8px; border-radius: 4px; display: inline-block; background: var(--cedula-soft); color: var(--ink-2); }
+.se-sig.buy { background: color-mix(in srgb, var(--up) 16%, transparent); color: var(--up); }
+.se-sig.sell { background: color-mix(in srgb, var(--down) 16%, transparent); color: var(--down); }
+.se-meta { margin-top: 6px; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.se-widget { min-height: 520px; margin-top: 10px; }
+.se-widget iframe { max-width: 100%; }
+.se-how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.se-how-grid h3 { font-size: 16px; margin: 10px 0 4px; }
+.se-how-grid p { margin: 0; font-size: 14px; color: var(--ink-2); }

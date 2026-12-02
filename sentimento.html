@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentimento do varejo | TraderGlobalNews</title>
+  <meta name="description" content="Sentimento do varejo no forex: quantos traders estão comprados e vendidos em cada par, e o sinal contrário quando a maioria fica de um lado só.">
+  <meta property="og:title" content="Sentimento do varejo | TraderGlobalNews">
+  <meta property="og:description" content="Percentual de traders comprados e vendidos em cada par, lido como sinal contrário.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261202s">
+  <link rel="stylesheet" href="assets/sentimento.css?v=20261202s">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1 class="hl">Sentimento do varejo</h1>
+    <p>Quantos traders comuns estão comprados e quantos estão vendidos em cada par. O varejo costuma errar nos extremos: quando quase todo mundo está de um lado, o preço tende a ir para o outro. Por isso lemos o sentimento como <b>sinal contrário</b>.</p>
+  </div>
+
+  <section class="tool se-box" id="se-own" hidden>
+    <div class="se-head">
+      <h2 class="hl">Sinal contrário por par</h2>
+      <div class="seg" id="se-filter" role="group" aria-label="Filtro">
+        <button type="button" data-f="all" aria-pressed="true">Todos</button>
+        <button type="button" data-f="ext">Só extremos</button>
+      </div>
+    </div>
+    <p class="small muted" id="se-upd"></p>
+    <div class="se-grid" id="se-grid"></div>
+  </section>
+
+  <section class="tool se-box">
+    <h2 class="hl">Índice de sentimento ao vivo</h2>
+    <p>Dados da Dukascopy (SWFX). Em <b>Consumers</b> estão traders, corretoras e fundos que tomam liquidez, o mais perto do varejo. Em <b>Providers</b> estão os bancos e mesas que fornecem liquidez.</p>
+    <div class="se-widget" id="se-widget"><script>document.write('<script src="https://widgets.dukascopy.com/embed/embed.js" async>'+JSON.stringify({type:"sentiment",theme:document.documentElement.dataset.theme==="dark"?"dark":"light",border:false,lang:"en",params:{modeSelector:true,mode:"current"}})+'<\/script>')</script></div>
+  </section>
+
+  <section class="tool se-how">
+    <h2 class="hl">Como usar o sentimento</h2>
+    <div class="se-how-grid">
+      <div>
+        <h3>Sinal contrário</h3>
+        <p>Com <b>60% ou mais</b> de um lado, o par tem viés contrário. Com <b>70% ou mais</b>, o sinal é forte. Exemplo: 75% comprados em EUR/USD sugere viés de venda, porque esse varejo vai precisar vender para sair da posição.</p>
+      </div>
+      <div>
+        <h3>Use como filtro, não como gatilho</h3>
+        <p>O varejo pode ficar do lado errado por dias em tendência forte. Combine o sentimento com o <a href="scanner.html">Scanner</a>: a melhor situação é a tendência a favor e a multidão contra.</p>
+      </div>
+      <div>
+        <h3>Preço médio da multidão</h3>
+        <p>Quando o preço está abaixo do preço médio dos comprados, a maioria está no prejuízo. Stops dessa turma viram combustível para o movimento continuar.</p>
+      </div>
+    </div>
+    <p class="small muted">Sentimento é uma leitura do posicionamento de clientes de corretoras, não recomendação de compra ou venda.</p>
+  </section>
+</div></main>
+<script src="assets/common.js?v=20261202s"></script>
+<script>document.write('<script src="data/sentiment.js?t='+Math.floor(Date.now()/600000)+'"><\/script>')</script>
+<script src="assets/sentimento.js?v=20261202s"></script>
+</body>
+</html>
