@@ -8,6 +8,7 @@ Site de notícias e ferramentas para traders de forex. Custo: **R$ 0** (só o do
 |---|---|
 | `index.html` | Faixa "Agora", manchete e destaques, assuntos do momento, editorias (Forex, Mercados, Geopolítica, Bancos centrais), tempo real, indicadores do Brasil, dólar e euro hoje, agenda do dia, posição dos grandes |
 | `noticias.html` | Todas as notícias com busca, filtros por editoria e assunto, só em português, notícias salvas |
+| `resumo.html` | Jornal do trader (assets/resumo.js): edições das 6 h e das 13h30 (fechamento de Londres) gravadas por `scripts/build_resumo.py`, com manchete e clima do mercado, texto corrido com os preços, gráficos de 5 min com o minuto da notícia (velas da Twelve Data, 2 consultas por edição), próximas 24 h de alto impacto, lembrete do dia, quadro "Desde a abertura" ao vivo, viés de cada par, notícias e agenda. Tudo por regras, sem IA |
 | `cotacoes.html` | Moedas, emergentes, cruzadas, índices, commodities, juros e cripto; força das moedas; cruzamentos |
 | `graficos.html` | Gráfico profissional e mini gráficos |
 | `calendario.html` | Calendário econômico próprio (assets/calendario.js), com dados de `scripts/fetch_calendar.py`: agenda Forex Factory + IBGE/Copom, resultados via BCB, Myfxbook e FinancialJuice |
