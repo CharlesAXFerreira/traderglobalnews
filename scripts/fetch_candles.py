@@ -33,6 +33,8 @@ PAIRS = [
 ]
 KEY = os.environ.get("TWELVEDATA_KEY", "").strip()
 EVERY_MIN = 110  # recalcula no máximo a cada ~2 horas para caber no plano grátis
+CACHE = ROOT / ".cache" / "m5.json"  # candles de 5 min para o Monitor de impacto (não vai para o site)
+M5 = {}
 SESSIONS = [("Tóquio", "Asia/Tokyo", 9, 18), ("Europa", "Europe/London", 8, 17), ("EUA", "America/New_York", 8, 17)]
 
 
@@ -230,6 +232,7 @@ def heatmap(h1, pip):
 
 def analyse(name, sym, pip):
     m5 = chart(sym, "5min", 1500)
+    M5[name] = {"pip": pip, "c": m5}
     h1 = chart(sym, "1h", 1440)
     if len(m5) < 100 or len(h1) < 200:
         raise ValueError("poucos candles")
@@ -301,6 +304,9 @@ def main():
     (OUT / "painel.json").write_text(js, encoding="utf-8")
     (OUT / "painel.js").write_text("window.TGN_PAINEL = " + js + ";\n", encoding="utf-8")
     print(f"{ok}/{len(PAIRS)} pares atualizados")
+    if M5:
+        CACHE.parent.mkdir(exist_ok=True)
+        CACHE.write_text(json.dumps({"saved": data["updated"], "pairs": M5}), encoding="utf-8")
 
 
 if __name__ == "__main__":

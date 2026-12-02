@@ -30,6 +30,9 @@ jobs:
         continue-on-error: true
         env:
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+      - name: Monitor de impacto (usa os candles acima)
+        run: python3 scripts/fetch_impact.py
+        continue-on-error: true
       - name: Vídeos dos canais da TV Trader
         run: python3 scripts/fetch_tv_videos.py
         continue-on-error: true
