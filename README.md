@@ -11,6 +11,7 @@ Site de notícias e ferramentas para traders de forex. Custo: **R$ 0** (só o do
 | `cotacoes.html` | Moedas, emergentes, cruzadas, índices, commodities, juros e cripto; força das moedas; cruzamentos |
 | `graficos.html` | Gráfico profissional e mini gráficos |
 | `calendario.html` | Calendário econômico próprio (assets/calendario.js), com dados de `scripts/fetch_calendar.py`: agenda Forex Factory + IBGE/Copom, resultados via BCB, Myfxbook e FinancialJuice |
+| `juros.html` | Juros dos bancos centrais (assets/juros.js): taxa atual, próxima reunião, expectativa e diferencial por par. Dados de `scripts/fetch_rates.py` (BIS + Focus do BCB, robô `atualizar-juros.yml` a cada 3 h) cruzados com o calendário |
 | `impacto.html` | Monitor de impacto (assets/impacto.js): eventos de impacto alto/médio com análise automática, pips que cada notícia mexeu nos pares (15 min, 1 h, máx./mín.), candles da janela, eventos simultâneos, histórico e manchetes classificadas. Medições de `scripts/fetch_impact.py`, que reaproveita os candles de 5 min do `fetch_candles.py` (sem consultas extras à Twelve Data) |
 | `analise.html` | Sinais técnicos por par, relatório COT (posição dos grandes), rastreador de forex |
 | `ferramentas.html` | Lote, pip, lucro/prejuízo, margem, risco/retorno, crescimento da banca, recuperação de perdas, pivôs, Fibonacci, conversor |

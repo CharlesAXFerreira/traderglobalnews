@@ -11,6 +11,7 @@
     ["cotacoes.html", "Cotações"],
     ["graficos.html", "Gráficos"],
     ["calendario.html", "Calendário"],
+    ["juros.html", "Juros"],
     ["impacto.html", "Impacto"],
     ["scanner.html", "Scanner"],
     ["sessoes.html", "Sessões"],
