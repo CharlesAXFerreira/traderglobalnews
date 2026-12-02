@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Correlação entre pares | TraderGlobalNews</title>
+  <meta name="description" content="Correlação entre os principais pares de forex e o ouro em 1 semana, 1 mês e 3 meses. Veja quais ativos andam juntos e confira se as suas posições estão dobrando o risco sem você perceber.">
+  <meta property="og:title" content="Correlação entre pares | TraderGlobalNews">
+  <meta property="og:description" content="Quais pares andam juntos, quais andam ao contrário e se as suas posições estão dobrando o risco.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261202b">
+  <link rel="stylesheet" href="assets/correlacao.css?v=20261202a">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head co-head">
+    <div>
+      <h1 class="hl">Correlação entre pares</h1>
+      <p>Quais ativos andam juntos e quais andam ao contrário. Antes de abrir duas operações, confira aqui se você não está fazendo a mesma aposta duas vezes. Verde é andar junto, vermelho é andar em sentido contrário; quanto mais forte a cor, mais forte a ligação.</p>
+    </div>
+    <p class="co-st" id="co-st"><i></i>Carregando…</p>
+  </div>
+
+  <div class="co-toolbar">
+    <div class="seg" id="co-win" role="group" aria-label="Período"></div>
+    <span class="small muted" id="co-win-note"></span>
+  </div>
+
+  <div class="co-top">
+    <section class="tool">
+      <div class="co-sec-head"><h2 class="hl">Matriz de correlação</h2><span class="small muted">toque numa casa para ver a dupla</span></div>
+      <div id="co-matrix"></div>
+    </section>
+    <div class="co-side">
+      <section class="tool co-pair-box">
+        <h2 class="hl">A dupla</h2>
+        <div id="co-pair"><p class="empty">Escolha uma casa da matriz.</p></div>
+      </section>
+      <section class="tool">
+        <h2 class="hl">Mais ligados</h2>
+        <div id="co-top"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="tool co-risk-box">
+    <div class="co-sec-head"><h2 class="hl">Confira as suas posições</h2><span class="small muted">fica salvo só neste navegador</span></div>
+    <p>Coloque as operações abertas (ou as que pretende abrir). Mostramos onde o risco se repete, onde uma posição anula a outra e quanto você está exposto em cada moeda.</p>
+    <div class="co-risk-grid">
+      <div>
+        <div id="co-pos"></div>
+        <button type="button" class="co-add" id="co-add">+ Adicionar posição</button>
+      </div>
+      <div>
+        <h3>Sobreposição de risco</h3>
+        <div id="co-risk"></div>
+      </div>
+      <div>
+        <h3>Exposição por moeda <small class="muted">(em lotes)</small></h3>
+        <div id="co-exp"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="co-two">
+    <section class="tool">
+      <h2 class="hl">Fora do padrão hoje</h2>
+      <p>Duplas muito ligadas que hoje andaram em sentido contrário ao de costume, as duas com mais de 0,15% de variação.</p>
+      <div id="co-live"><p class="empty">Lendo a variação de hoje…</p></div>
+    </section>
+    <section class="tool">
+      <h2 class="hl">Correlações que mudaram</h2>
+      <p>Comparação do período escolhido com <span id="co-chg-ref">3 meses</span>. Quando a relação muda, a regra antiga deixa de valer.</p>
+      <div id="co-chg"></div>
+    </section>
+  </div>
+
+  <section class="tool co-how">
+    <h2 class="hl">Como ler</h2>
+    <div class="co-how-grid">
+      <div>
+        <h3>O número</h3>
+        <p>Vai de <b class="up">+1</b> (sobem e descem juntos, sempre) a <b class="dn">−1</b> (um sobe quando o outro desce). Perto de 0, um não diz nada sobre o outro. Acima de 0,8 ou abaixo de −0,8 é muito forte; entre 0,6 e 0,8 é forte; entre 0,4 e 0,6 é moderada.</p>
+      </div>
+      <div>
+        <h3>Por que importa</h3>
+        <ul>
+          <li><b>Comprar EUR/USD e GBP/USD</b> costuma ser quase a mesma aposta contra o dólar: se der errado, as duas perdem juntas.</li>
+          <li><b>Comprar EUR/USD e comprar USD/CHF</b> costuma se anular: você paga dois spreads para ficar quase parado.</li>
+          <li>Com risco de 1% por operação, duas posições muito ligadas são um risco perto de 2% numa ideia só.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Os períodos</h3>
+        <p><b>1 semana</b> e <b>1 mês</b> usam a variação de cada hora e mostram a relação de agora. <b>3 meses</b> usa a variação diária e mostra a relação de fundo. Quando a semana discorda dos 3 meses, alguma notícia está mexendo com um dos lados.</p>
+      </div>
+    </div>
+    <p class="small muted">Correlação de Pearson dos retornos, calculada com candles da <a href="https://twelvedata.com/" target="_blank" rel="noopener">Twelve Data</a> e recalculada a cada 2 horas. Variação do dia lida do <a href="https://br.tradingview.com/" target="_blank" rel="noopener">TradingView</a> a cada minuto. Correlação passada não garante o comportamento futuro; não é recomendação de compra ou venda.</p>
+  </section>
+</div></main>
+<script src="assets/common.js?v=20261202b"></script>
+<script>document.write('<script src="data/correl.js?t='+Math.floor(Date.now()/600000)+'"><\/script>')</script>
+<script src="assets/correlacao.js?v=20261202a"></script>
+</body>
+</html>

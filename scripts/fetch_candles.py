@@ -35,6 +35,7 @@ KEY = os.environ.get("TWELVEDATA_KEY", "").strip()
 EVERY_MIN = 110  # recalcula no máximo a cada ~2 horas para caber no plano grátis
 CACHE = ROOT / ".cache" / "m5.json"  # candles de 5 min para o Monitor de impacto (não vai para o site)
 M5 = {}
+H1 = {}  # candles de 1 h de cada par, para a correlação (data/correl.js)
 SESSIONS = [("Tóquio", "Asia/Tokyo", 9, 18), ("Europa", "Europe/London", 8, 17), ("EUA", "America/New_York", 8, 17)]
 
 
@@ -236,6 +237,7 @@ def analyse(name, sym, pip):
     h1 = chart(sym, "1h", 1440)
     if len(m5) < 100 or len(h1) < 200:
         raise ValueError("poucos candles")
+    H1[name] = h1
     m15, h4, d1 = resample(m5, 900), resample(h1, 14400), daily(h1)
     last = h1[-1]
     d = datetime.fromtimestamp(last[0], timezone.utc)
@@ -271,6 +273,52 @@ def clean(o):
     return o
 
 
+def pearson(a, b):
+    n = len(a)
+    if n < 10:
+        return None
+    ma, mb = sum(a) / n, sum(b) / n
+    sab = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    saa = sum((x - ma) ** 2 for x in a)
+    sbb = sum((y - mb) ** 2 for y in b)
+    return None if saa == 0 or sbb == 0 else round(sab / math.sqrt(saa * sbb), 3)
+
+
+def returns(candles):
+    """Retorno log de cada candle, indexado pelo horário de abertura."""
+    out = {}
+    for prev, cur in zip(candles, candles[1:]):
+        if prev[4] > 0 and cur[4] > 0:
+            out[cur[0]] = math.log(cur[4] / prev[4])
+    return out
+
+
+def correlation(series):
+    """Correlação de Pearson dos retornos em três janelas: 1 semana e 1 mês de
+    candles de 1 h, e cerca de 3 meses de candles diários. Só entram os horários
+    que existem nos dois pares."""
+    names = [n for n, _, _ in PAIRS if n in series]
+    out = {"pairs": names, "windows": {}}
+    h1r = {n: returns(series[n]) for n in names}
+    d1r = {n: returns(daily(series[n])[:-1]) for n in names}  # sem o dia em andamento
+    for key, rets, size in (("1s", h1r, 120), ("1m", h1r, 480), ("3m", d1r, 70)):
+        m, cnt = [], []
+        for a in names:
+            row, crow = [], []
+            for b in names:
+                if a == b:
+                    row.append(1.0)
+                    crow.append(None)
+                    continue
+                common = sorted(set(rets[a]) & set(rets[b]))[-size:]
+                row.append(pearson([rets[a][t] for t in common], [rets[b][t] for t in common]))
+                crow.append(len(common))
+            m.append(row)
+            cnt.append(crow)
+        out["windows"][key] = {"m": m, "n": max((c for r in cnt for c in r if c), default=0)}
+    return out
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     if not KEY:
@@ -304,6 +352,13 @@ def main():
     (OUT / "painel.json").write_text(js, encoding="utf-8")
     (OUT / "painel.js").write_text("window.TGN_PAINEL = " + js + ";\n", encoding="utf-8")
     print(f"{ok}/{len(PAIRS)} pares atualizados")
+    if len(H1) >= 4:
+        corr = correlation(H1)
+        corr["updated"] = data["updated"]
+        cj = json.dumps(corr, ensure_ascii=False, separators=(",", ":"))
+        (OUT / "correl.json").write_text(cj, encoding="utf-8")
+        (OUT / "correl.js").write_text("window.TGN_CORREL = " + cj + ";\n", encoding="utf-8")
+        print(f"Correlação: {len(H1)} pares")
     if M5:
         CACHE.parent.mkdir(exist_ok=True)
         CACHE.write_text(json.dumps({"saved": data["updated"], "pairs": M5}), encoding="utf-8")

@@ -14,6 +14,7 @@
     ["impacto.html", "Impacto"],
     ["scanner.html", "Scanner"],
     ["sessoes.html", "Sessões"],
+    ["correlacao.html", "Correlação"],
     ["analise.html", "Análise"],
     ["ferramentas.html", "Ferramentas"],
     ["glossario.html", "Glossário"],
