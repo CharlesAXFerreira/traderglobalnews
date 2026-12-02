@@ -13,6 +13,7 @@
     ["calendario.html", "Calendário"],
     ["impacto.html", "Impacto"],
     ["scanner.html", "Scanner"],
+    ["correlacao.html", "Correlação"],
     ["analise.html", "Análise"],
     ["ferramentas.html", "Ferramentas"],
     ["glossario.html", "Glossário"],
