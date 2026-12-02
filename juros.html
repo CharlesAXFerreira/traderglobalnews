@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juros dos bancos centrais | TraderGlobalNews</title>
+  <meta name="description" content="Taxa de juros atual do Fed, BCE, Banco da Inglaterra, Banco do Japão, SNB, Banco do Canadá, RBA, RBNZ e Copom, com a próxima reunião, o que o mercado espera e o diferencial de juros de cada par.">
+  <meta property="og:title" content="Juros dos bancos centrais | TraderGlobalNews">
+  <meta property="og:description" content="Taxa atual, próxima reunião e o que o mercado espera de cada banco central, com o diferencial de juros dos pares.">
+  <meta name="theme-color" content="#0f4d3f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f4d3f'/><path d='M6 22l6-7 5 4 9-11' stroke='%23edf0ec' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=20261202a">
+  <link rel="stylesheet" href="assets/calendario.css?v=20261202a">
+  <link rel="stylesheet" href="assets/juros.css?v=20261202a">
+  <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1 class="hl">Juros dos bancos centrais</h1>
+    <p>A taxa de cada banco central por trás dos pares de forex, quando ele decide de novo e o que o mercado espera. Juro mais alto atrai dinheiro para a moeda; por isso a diferença entre dois bancos move o par.</p>
+  </div>
+
+  <section class="tool jr-next" aria-labelledby="jr-next-t">
+    <h2 class="hl" id="jr-next-t">Próximas decisões</h2>
+    <div class="jr-agenda" id="jr-agenda"><p class="empty">Carregando…</p></div>
+  </section>
+
+  <div class="jr-grid" id="jr-cards"></div>
+
+  <div class="dash two">
+    <section class="tool">
+      <h2 class="hl">Histórico das taxas</h2>
+      <p>Toque nas moedas para comparar. Passe o dedo ou o mouse no gráfico para ver a taxa em cada data.</p>
+      <div class="jr-ctrl">
+        <div class="cal-row-f" id="jr-pick" aria-label="Moedas no gráfico"></div>
+        <div class="seg" id="jr-range" role="group" aria-label="Período"></div>
+      </div>
+      <div class="jr-chart" id="jr-chart"></div>
+    </section>
+    <section class="tool">
+      <h2 class="hl">Diferencial de juros por par</h2>
+      <p>Taxa da moeda base menos a da moeda cotada. Positivo: quem fica comprado no par está do lado do juro maior.</p>
+      <div class="table-scroll"><table class="data jr-diff" id="jr-diff"></table></div>
+      <p class="small muted">É a diferença entre as taxas oficiais, não o swap que a corretora cobra, que também inclui a margem dela.</p>
+    </section>
+  </div>
+
+  <section class="tool jr-how">
+    <h2 class="hl">Como usar no trade</h2>
+    <ul>
+      <li><b>O que move o preço é a surpresa.</b> Se o banco faz o que o consenso esperava, o par costuma andar pouco; o movimento forte vem quando a decisão ou o discurso foge do esperado.</li>
+      <li><b>Leia o comunicado, não só o número.</b> Sinais sobre as próximas reuniões ("mais altas pela frente", "pausa") mexem mais do que a decisão do dia.</li>
+      <li><b>Juro em alta tende a fortalecer a moeda</b>, juro em queda tende a enfraquecer. Compare sempre os dois lados do par.</li>
+      <li><b>Carry trade:</b> comprar a moeda de juro alto contra a de juro baixo rende o diferencial, mas desmonta rápido quando o mercado entra em pânico.</li>
+    </ul>
+  </section>
+
+  <p class="small muted jr-src" id="jr-src"></p>
+</div></main>
+<script src="data/juros.js"></script>
+<script src="data/calendar.js"></script>
+<script src="data/news.js"></script>
+<script src="assets/common.js?v=20261202b"></script>
+<script src="assets/calbase.js?v=20261202a"></script>
+<script src="assets/juros.js?v=20261202a"></script>
+</body>
+</html>
