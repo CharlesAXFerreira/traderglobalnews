@@ -1,0 +1,35 @@
+{
+  "_ajuda": "Configuração dos alertas no Telegram. Troque true/false para ligar ou desligar cada tipo. Depois de salvar, vale no próximo ciclo (a cada 5 min).",
+
+  "noticias_fortes": true,
+  "_palavras_ajuda": "Manchete urgente (FinancialJuice, InvestingLive) só vira alerta se tiver uma destas palavras (vale plural; maiúsculas e minúsculas tanto faz). Os números da agenda (CPI, Payroll...) já chegam pelo aviso da agenda, por isso não estão aqui.",
+  "palavras": [
+    "rate decision", "rate cut", "rate hike", "cuts rates", "raises rates", "holds rates", "leaves rates", "interest rate",
+    "fed", "fomc", "powell", "ecb", "lagarde", "boe", "bailey", "boj", "ueda", "snb", "rba", "boc", "rbnz", "pboc", "copom", "galípolo",
+    "war", "missile", "attack", "strike", "invasion", "ceasefire", "troops", "nuclear", "sanction", "explosion", "drone",
+    "tariff", "trade war", "opec", "default", "intervention", "emergency", "bank run", "downgrade",
+    "guerra", "míssil", "ataque", "juros", "selic", "tarifa", "intervenção"
+  ],
+  "_ignorar_ajuda": "Manchetes com estas palavras nunca viram alerta.",
+  "ignorar": ["$amzn", "$aapl", "$tsla", "$nvda", "$msft", "$meta", "$googl", "earnings call", "weekly"],
+  "max_noticias_por_ciclo": 4,
+
+  "agenda_aviso": true,
+  "_agenda_aviso_ajuda": "Avisa X minutos antes de cada notícia de impacto alto do calendário do site.",
+  "agenda_minutos_antes": 15,
+  "agenda_resultado": true,
+  "_agenda_resultado_ajuda": "Manda o número que saiu (atual x previsão x anterior) quando o calendário do site recebe o resultado.",
+  "agenda_moedas": ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "CNY", "BRL", "ALL"],
+
+  "scanner_entrada": true,
+  "_scanner_entrada_ajuda": "Avisa quando o Scanner mostra 'Entrada a favor' com o gatilho do 15 min armado (compra ou venda).",
+  "scanner_exaustao": true,
+  "_scanner_exaustao_ajuda": "Avisa quando um mercado em tendência entra em 'Exaustão' (hora de proteger lucro).",
+  "_scanner_mercados_ajuda": "Deixe a lista vazia para todos os 22 mercados do Scanner, ou escreva só os que quer, com o nome como aparece no Scanner (ex.: \"EUR/USD\", \"Ouro\").",
+  "scanner_mercados": [],
+  "scanner_espera_min": 60,
+  "_scanner_espera_ajuda": "Depois de avisar um mercado, espera estes minutos antes de avisar o mesmo mercado de novo (evita repetir quando o sinal pisca).",
+
+  "_silencio_ajuda": "Horário de Brasília em que não manda nada (ex.: [23, 7] = das 23h às 7h). Deixe [] para mandar a qualquer hora.",
+  "silencio": []
+}

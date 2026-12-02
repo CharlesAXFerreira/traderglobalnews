@@ -43,6 +43,28 @@ O GitHub Actions roda esse script **a cada 30 minutos de graça** (`.github/work
 
 Para adicionar ou tirar uma fonte, edite `scripts/feeds.json` (nome, categoria `forex|mercados|geopolitica|bancos`, idioma, url).
 
+## Alertas no Telegram
+
+O robô `scripts/telegram_alerts.py` roda a cada 5 minutos (`.github/workflows/alertas-telegram.yml`) e manda para o seu Telegram:
+
+- **Notícia forte**: manchete urgente (FinancialJuice, InvestingLive) que fale de banco central, guerra, ataque, tarifa etc.
+- **Agenda**: aviso 15 min antes de cada notícia de impacto alto e o número quando sai (atual x previsão x anterior).
+- **Scanner**: mesma leitura do `scanner.html`. Avisa "entrada a favor" (compra ou venda, com o gatilho do 15 min armado) e "exaustão".
+
+Tudo se ajusta em `scripts/alertas.json` (ligar/desligar cada tipo, palavras, moedas, mercados do Scanner, horário de silêncio).
+O que já foi avisado fica no cache do GitHub Actions, sem commit no site. Teste sem enviar nada: `python3 scripts/telegram_alerts.py --seco`.
+
+### Como ligar (uma vez só)
+
+1. No Telegram, procure **@BotFather**, mande `/newbot`, escolha um nome (ex.: *TGN Alertas*) e um usuário terminado em `bot` (ex.: `tgn_alertas_charles_bot`). Ele responde com o **token** (algo como `123456789:AAH...`).
+2. Abra a conversa com o seu robô novo e toque em **Começar** (`/start`). Sem isso ele não pode falar com você.
+3. Descubra o número da sua conversa: procure **@userinfobot** no Telegram e mande qualquer mensagem; ele responde com o seu **Id** (só números).
+   Para receber num grupo ou canal: adicione o robô lá (no canal, como administrador) e use o id do grupo, que começa com `-100`.
+4. No GitHub: repositório > **Settings** > **Secrets and variables** > **Actions** > **New repository secret**. Crie dois:
+   - `TELEGRAM_TOKEN` = o token do passo 1
+   - `TELEGRAM_CHAT_ID` = o número do passo 3
+5. Aba **Actions** > **Alertas no Telegram** > **Run workflow**. Em menos de um minuto chega "✅ Alertas do TraderGlobalNews ligados". Daí em diante é automático.
+
 ## Hospedagem grátis (sugestão)
 
 1. **GitHub Pages** (recomendado): repositório público grátis, o robô de notícias roda no mesmo lugar, aceita domínio próprio com HTTPS grátis.
