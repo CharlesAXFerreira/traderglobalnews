@@ -274,7 +274,29 @@
   }
 
   /* ---------- montagem da página ---------- */
-  const navLinks = NAV.map(([h, t]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("");
+  /* Menu em grupos: cada página do NAV entra no grupo indicado aqui. Página nova sem grupo cai em "Mercado". */
+  const SOLO = ["index.html", "painel.html", "escritorio.html"];
+  const GROUPS = [
+    ["Notícias", ["noticias.html", "resumo.html", "calendario.html", "impacto.html", "tv.html"]],
+    ["Mercado", ["cotacoes.html", "graficos.html", "scanner.html", "sessoes.html", "sentimento.html", "correlacao.html", "juros.html", "analise.html"]],
+    ["Ferramentas", ["ferramentas.html", "glossario.html", "jogo.html"]],
+  ];
+  const groupOf = (h) => SOLO.includes(h) ? null : (GROUPS.find(([, hs]) => hs.includes(h)) || GROUPS[1])[0];
+  const pagesOf = (g) => NAV.filter(([h]) => groupOf(h) === g).sort((a, b) => {
+    const hs = GROUPS.find(([n]) => n === g)[1], ia = hs.indexOf(a[0]), ib = hs.indexOf(b[0]);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  const SUB = { "noticias.html": "Todas as notícias", "ferramentas.html": "Calculadoras" };
+  const cur = (h) => (h === here ? ' aria-current="page"' : "");
+  /* Ordem do topo: Início, Painel, os grupos e, por último, o Escritório. */
+  const solo = (h) => NAV.filter((n) => n[0] === h).map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`);
+  const navItems = [...solo("index.html"), ...solo("painel.html"), ...GROUPS.map(([g]) => g).filter((g) => pagesOf(g).length), ...solo("escritorio.html")];
+  const navLinks = navItems.map((it) => {
+    if (it.startsWith("<a")) return it;
+    const pages = pagesOf(it), on = pages.some(([h]) => h === here), id = "menu-" + it.normalize("NFD").replace(/[^a-z]/gi, "").toLowerCase();
+    return `<div class="dd${on ? " on" : ""}"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="${id}">${it}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` +
+      `<div class="dd-menu" id="${id}">${pages.map(([h, t]) => `<a href="${h}"${cur(h)}>${SUB[h] || t}</a>`).join("")}</div></div>`;
+  }).join("");
   const themeBtn = () => `<button class="icon-btn theme" type="button" aria-label="Trocar tema">${TGN.theme() === "dark" ? icon.sun : icon.moon}</button>`;
   const header = `
   <a class="sr" href="#conteudo">Pular para o conteúdo</a>
@@ -297,7 +319,11 @@
     ${bottom.map(([h, t, i]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ""}>${i}${t}</a>`).join("")}
     <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-sheet">${icon.more}Mais</button>
   </nav>
-  <div class="more-sheet" id="more-sheet">${NAV.filter(([h]) => !bottom.some((b) => b[0] === h)).map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="noticias.html#salvas">Notícias salvas</a></div>`;
+  <div class="more-sheet" id="more-sheet">${[[null, NAV.filter(([h]) => !groupOf(h))], ...GROUPS.map(([g]) => [g, pagesOf(g)])].map(([g, ps]) => {
+    const list = ps.filter(([h]) => !bottom.some((b) => b[0] === h)).map(([h, t]) => `<a href="${h}"${cur(h)}>${SUB[h] || t}</a>`);
+    if (g === "Notícias") list.push(`<a href="noticias.html#salvas">Notícias salvas</a>`);
+    return list.length ? `${g ? `<h5>${g}</h5>` : ""}${list.join("")}` : "";
+  }).join("")}</div>`;
 
   const footer = `
   <footer class="site"><div class="wrap cols">
@@ -466,6 +492,22 @@
   document.querySelectorAll(".theme").forEach((b) => b.addEventListener("click", () => setTheme(TGN.theme() === "dark" ? "light" : "dark")));
   const mb = document.getElementById("more-btn");
   mb.addEventListener("click", () => { const s = document.getElementById("more-sheet"); const o = s.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+  /* Submenus do topo: abrem no clique (e ao passar o mouse, pelo CSS); fecham com Esc ou clique fora. */
+  const dds = [...document.querySelectorAll("nav.main .dd")];
+  const ddClose = (except) => dds.forEach((d) => { if (d !== except) { d.classList.remove("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); } });
+  dds.forEach((d) => {
+    const b = d.querySelector(".dd-btn");
+    b.addEventListener("click", (e) => { e.stopPropagation(); const o = d.classList.toggle("open"); b.setAttribute("aria-expanded", o); ddClose(d); });
+    d.addEventListener("mouseleave", () => { if (d.classList.contains("open") && !d.contains(document.activeElement)) ddClose(); });
+    d.addEventListener("focusout", (e) => { if (!d.contains(e.relatedTarget)) ddClose(); });
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest("nav.main .dd")) ddClose(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const d = dds.find((x) => x.classList.contains("open")); ddClose();
+    if (d) d.querySelector(".dd-btn").focus();
+    const s = document.getElementById("more-sheet"); if (s.classList.contains("open")) { s.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); }
+  });
   renderRail();
   setInterval(renderRail, 30000);
   /* Faixa de cotações própria: AwesomeAPI (grátis, sem chave), atualiza a cada minuto. */
