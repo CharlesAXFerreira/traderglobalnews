@@ -4,6 +4,8 @@ name: Notícias ao vivo
 # InvestingLive). O agendamento "a cada 15 minutos" do GitHub é só "quando der":
 # na prática rodava 1 ou 2 vezes por dia. Aqui cada turno dura ~5h40 e, ao
 # começar, já deixa o próximo turno na fila, então o robô não para.
+# Também manda os alertas do Telegram a cada 2 minutos (antes dependiam do
+# alertas-telegram.yml, que sofria do mesmo atraso do agendamento).
 # Para desligar: aba Actions > Notícias ao vivo > "..." > Disable workflow.
 
 on:
@@ -32,7 +34,22 @@ jobs:
         run: gh workflow run noticias-ao-vivo.yml --ref "${{ github.ref_name }}" || true
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Ler os feeds a cada minuto e publicar no branch ao-vivo
+      # O que já foi avisado no Telegram fica no cache do Actions (mesma chave do alertas-telegram.yml).
+      - name: Lembrar o que já foi enviado no Telegram
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/alertas-estado.json
+          key: alertas-${{ github.run_id }}
+          restore-keys: alertas-
+      - name: Ler os feeds a cada minuto, publicar no branch ao-vivo e mandar os alertas
         run: python3 -u scripts/live_news.py
         env:
           LIVE_MINUTES: "340"
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Guardar o que foi enviado no Telegram
+        if: always() && hashFiles('.cache/alertas-estado.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/alertas-estado.json
+          key: alertas-${{ github.run_id }}-${{ github.run_attempt }}

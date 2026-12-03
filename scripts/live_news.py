@@ -13,6 +13,10 @@ pela API do GitHub, que responde sem o cache de 5 a 10 minutos do Pages.
 Variáveis de ambiente:
   LIVE_MINUTES  quanto tempo o laço fica rodando (padrão 340)
   LIVE_DRY=1    só testa: lê os feeds uma vez e grava live.json na pasta atual
+
+Alertas no Telegram: se TELEGRAM_TOKEN e TELEGRAM_CHAT_ID existirem, roda
+scripts/telegram_alerts.py a cada 2 minutos, entregando as manchetes que
+acabou de ler em .cache/live-breaking.json.
 """
 import json
 import os
@@ -29,6 +33,9 @@ BRANCH = "ao-vivo"
 FAST_EVERY = 60          # segundos entre leituras dos feeds rápidos
 SLOW_EVERY = 300         # segundos entre leituras de todos os outros feeds
 WEEKEND_FAST_EVERY = 180  # fim de semana: mercado fechado, menos pressa
+ALERT_EVERY = 120        # segundos entre rodadas dos alertas do Telegram
+SYNC_EVERY = 300         # segundos entre cópias de data/ do main (calendário, scanner) para os alertas
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def is_fast(feed):
@@ -61,6 +68,26 @@ def publish(payload):
     return False
 
 
+def sync_data():
+    """Traz o data/ mais novo do main (calendário, scanner) para os alertas não lerem arquivo velho."""
+    try:
+        git("fetch", "-q", "origin", "main")
+        git("checkout", "FETCH_HEAD", "--", "data", "scripts/alertas.json")
+    except subprocess.CalledProcessError as e:
+        print(f"sync do main falhou: {e.stderr.strip()[:200]}", file=sys.stderr)
+
+
+def run_alerts():
+    try:
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "telegram_alerts.py")],
+                           capture_output=True, text=True, timeout=240)
+        out = (r.stdout + r.stderr).strip()
+        if out:
+            print("[alertas] " + out.replace("\n", "\n[alertas] "))
+    except Exception as e:  # alerta com problema não derruba as notícias
+        print(f"[alertas] falhou: {e}", file=sys.stderr)
+
+
 def main():
     dry = os.environ.get("LIVE_DRY") == "1"
     minutes = float(os.environ.get("LIVE_MINUTES", "340"))
@@ -69,7 +96,10 @@ def main():
     slow = [f for f in fn.FEEDS if not is_fast(f)]
     cache = {}            # nome do feed -> últimos itens lidos (se um feed falhar, fica o anterior)
     status = {}
-    last_fast = last_slow = 0
+    last_fast = last_slow = last_alert = last_sync = 0
+    alerts = bool(os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")) and not dry
+    if not alerts and not dry:
+        print("Sem TELEGRAM_TOKEN/TELEGRAM_CHAT_ID: só notícias, sem alertas.")
     last_sig = None
     pushes = 0
     while True:
@@ -90,6 +120,10 @@ def main():
         all_items = [it for f in fn.FEEDS for it in cache.get(f["name"], [])]
         if all_items:
             data, brk = fn.build(all_items, [status[f["name"]] for f in fn.FEEDS if f["name"] in status])
+            if alerts:
+                live_brk = ROOT / ".cache" / "live-breaking.json"
+                live_brk.parent.mkdir(exist_ok=True)
+                live_brk.write_text(json.dumps(brk, ensure_ascii=False), encoding="utf-8")
             sig = [(it["link"], it["title"]) for it in data["items"][:120]]
             if sig != last_sig:
                 payload = json.dumps({"updated": data["updated"], "news": data, "breaking": brk},
@@ -102,6 +136,13 @@ def main():
                     last_sig = sig
                     pushes += 1
                     print(f"{data['updated'][11:19]} publicado ({len(data['items'])} notícias, topo: {data['items'][0]['title'][:70]})")
+        if alerts:
+            if time.time() - last_sync >= SYNC_EVERY:
+                sync_data()
+                last_sync = time.time()
+            if time.time() - last_alert >= ALERT_EVERY:
+                run_alerts()
+                last_alert = time.time()
         if time.time() > end:
             break
         time.sleep(15)

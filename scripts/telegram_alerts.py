@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Alertas no Telegram: notícia forte, agenda de impacto alto e sinais do Scanner.
 
-Roda no GitHub Actions a cada 5 minutos (.github/workflows/alertas-telegram.yml).
+Roda a cada 2 minutos dentro do robô ao vivo (.github/workflows/noticias-ao-vivo.yml).
+O alertas-telegram.yml ficou só com o botão Run workflow, para testar.
 Precisa de dois segredos do repositório:
   TELEGRAM_TOKEN    token do robô (o BotFather entrega)
   TELEGRAM_CHAT_ID  número da conversa, grupo ou canal que recebe os avisos
@@ -104,8 +105,17 @@ def _kw_re(words):
 
 
 def headlines():
-    """Manchetes urgentes direto dos feeds (mais fresco); se falhar, usa data/breaking.js."""
+    """Manchetes urgentes direto dos feeds (mais fresco); se falhar, usa data/breaking.js.
+    Dentro do robô ao vivo (live_news.py) usa as manchetes que ele acabou de ler, sem ler os feeds de novo."""
     items = []
+    live = ROOT / ".cache" / "live-breaking.json"
+    try:
+        if live.exists() and time.time() - live.stat().st_mtime < 600:
+            items = json.loads(live.read_text(encoding="utf-8")).get("items", [])
+    except Exception as e:
+        print(f"Não deu para ler {live.name}: {e}", file=sys.stderr)
+    if items:
+        return items
     try:
         import fetch_news
         for feed in fetch_news.FEEDS:
