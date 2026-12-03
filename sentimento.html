@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261202s">
-  <link rel="stylesheet" href="assets/sentimento.css?v=20261202s">
+  <link rel="stylesheet" href="assets/sentimento.css?v=20261203a">
   <script>try{var t=localStorage.getItem("tgnTheme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
   <section class="tool se-box">
     <h2 class="hl">Índice de sentimento ao vivo</h2>
     <p>Dados da Dukascopy (SWFX). Em <b>Consumers</b> estão traders, corretoras e fundos que tomam liquidez, o mais perto do varejo. Em <b>Providers</b> estão os bancos e mesas que fornecem liquidez.</p>
-    <div class="se-widget" id="se-widget"><script>document.write('<script src="https://widgets.dukascopy.com/embed/embed.js" async>'+JSON.stringify({type:"sentiment",theme:document.documentElement.dataset.theme==="dark"?"dark":"light",border:false,lang:"en",params:{modeSelector:true,mode:"current"}})+'<\/script>')</script></div>
+    <div class="se-widget" id="se-widget"><script>(function(){var t=document.documentElement.dataset.theme==="dark"?"dark":"light",i=encodeURIComponent(JSON.stringify({theme:t,border:false,modeSelector:true,mode:"current"}));document.write('<iframe title="Índice de sentimento da Dukascopy" src="https://widgets.dukascopy.com/en/sentiment?init='+i+'" frameborder="0" allowtransparency="true" loading="lazy"></iframe>')})()</script></div>
   </section>
 
   <section class="tool se-how">
