@@ -1,0 +1,38 @@
+name: Notícias ao vivo
+
+# Um robô que fica ligado e lê os feeds rápidos a cada minuto (FinancialJuice,
+# InvestingLive). O agendamento "a cada 15 minutos" do GitHub é só "quando der":
+# na prática rodava 1 ou 2 vezes por dia. Aqui cada turno dura ~5h40 e, ao
+# começar, já deixa o próximo turno na fila, então o robô não para.
+# Para desligar: aba Actions > Notícias ao vivo > "..." > Disable workflow.
+
+on:
+  workflow_dispatch: {}      # o próprio robô se chama para o próximo turno
+  schedule:
+    - cron: "7,37 * * * *"   # reserva: se a corrente parar, o GitHub religa
+
+permissions:
+  contents: write            # grava o branch ao-vivo
+  actions: write             # agenda o próximo turno
+
+concurrency:
+  group: noticias-ao-vivo
+  cancel-in-progress: false  # um turno rodando e no máximo um esperando
+
+jobs:
+  ao-vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Deixar o próximo turno na fila
+        run: gh workflow run noticias-ao-vivo.yml --ref "${{ github.ref_name }}" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Ler os feeds a cada minuto e publicar no branch ao-vivo
+        run: python3 -u scripts/live_news.py
+        env:
+          LIVE_MINUTES: "340"

@@ -372,21 +372,60 @@
     };
     clearInterval(brkTimer); show(); brkTimer = setInterval(show, 7000);
   }
+  function brkApply(d, first) {
+    if (!d || !d.items) return;
+    if (BRK.updated && d.updated && d.updated < BRK.updated) return; // nunca volta para um arquivo mais velho
+    const top = d.items[0] && d.items[0].link;
+    if (first || top !== BRK.seen) {
+      BRK.items = d.items; BRK.seen = top; BRK.updated = d.updated;
+      brkBar(); BRK.listeners.forEach((f) => f());
+      if (!first) document.dispatchEvent(new CustomEvent("tgn:breaking"));
+    } else BRK.updated = d.updated;
+  }
   function brkLoad(first) {
     const s = document.createElement("script");
     s.src = "data/breaking.js?t=" + Math.floor(Date.now() / 120000);
-    s.onload = () => {
-      const d = window.TGN_BREAKING || { items: [] };
-      const top = d.items[0] && d.items[0].link;
-      if (first || top !== BRK.seen) {
-        BRK.items = d.items || []; BRK.seen = top; BRK.updated = d.updated;
-        brkBar(); BRK.listeners.forEach((f) => f());
-        if (!first) document.dispatchEvent(new CustomEvent("tgn:breaking"));
-      }
-      s.remove();
-    };
+    s.onload = () => { brkApply(window.TGN_BREAKING || { items: [] }, first); s.remove(); };
     s.onerror = () => s.remove();
     document.head.appendChild(s);
+  }
+
+  /* Notícias ao vivo: o robô "Notícias ao vivo" (scripts/live_news.py) lê os feeds rápidos a cada minuto
+     e grava live.json no branch ao-vivo. Lemos pela API do GitHub, que entrega a versão nova na hora
+     (o GitHub Pages e o raw.githubusercontent guardam cópia por 5 a 10 minutos). Sem login, a API aceita
+     60 leituras por hora por internet; por isso as abas abertas dividem a mesma leitura (localStorage)
+     e a página só lê quando está visível. Se a API recusar, o site segue com os arquivos do Pages. */
+  const LIVE_URL = "https://api.github.com/repos/CharlesAXFerreira/traderglobalnews/contents/live.json?ref=ao-vivo";
+  const LIVE = { data: null };
+  TGN.live = LIVE;
+  function liveUse(d) {
+    if (!d || !d.updated || (LIVE.data && LIVE.data.updated >= d.updated)) return;
+    LIVE.data = d;
+    brkApply(d.breaking, false);
+    document.dispatchEvent(new CustomEvent("tgn:live", { detail: d }));
+  }
+  let liveBusy = false;
+  async function livePoll() {
+    if (document.hidden || liveBusy) return;
+    const now = Date.now();
+    const block = store.get("tgnLiveBlock", 0);
+    if (block > now) return;
+    let c = null;
+    try { c = JSON.parse(localStorage.getItem("tgnLive") || "null"); } catch (e) {}
+    if (c && now - c.at < 75e3) { liveUse(c.d); return; }
+    liveBusy = true;
+    try { localStorage.setItem("tgnLive", JSON.stringify({ at: now, d: c && c.d })); } catch (e) {} // avisa as outras abas que esta vai ler
+    try {
+      const r = await fetch(LIVE_URL, { headers: { Accept: "application/vnd.github.raw+json" } });
+      if (r.ok) {
+        const d = await r.json();
+        try { localStorage.setItem("tgnLive", JSON.stringify({ at: Date.now(), d })); } catch (e) {}
+        liveUse(d);
+      } else if (r.status === 403 || r.status === 429) {
+        const reset = Number(r.headers.get("x-ratelimit-reset")) * 1000;
+        store.set("tgnLiveBlock", reset > now ? reset : now + 10 * 60e3);
+      }
+    } catch (e) {} finally { liveBusy = false; }
   }
 
   /* Mini TV: quando a TV Trader estava tocando e a pessoa vai para outra página,
@@ -489,6 +528,9 @@
   })();
   brkLoad(true);
   setInterval(() => brkLoad(false), 120000);
+  setTimeout(livePoll, 300);
+  setInterval(livePoll, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) livePoll(); });
   document.querySelectorAll(".theme").forEach((b) => b.addEventListener("click", () => setTheme(TGN.theme() === "dark" ? "light" : "dark")));
   const mb = document.getElementById("more-btn");
   mb.addEventListener("click", () => { const s = document.getElementById("more-sheet"); const o = s.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });

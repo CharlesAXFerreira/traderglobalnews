@@ -1,6 +1,6 @@
 /* Página de notícias: filtros, busca, assuntos e notícias salvas. */
 (function () {
-  const data = window.TGN_NEWS || { items: [] };
+  let data = window.TGN_NEWS || { items: [] };
   const { esc } = TGN;
   TGN.indexNews(data.items);
   const qs = new URLSearchParams(location.search);
@@ -40,8 +40,11 @@
     const c = e.target.closest(".chip"); if (!c) return;
     state.cat = c.dataset.cat; state.shown = 25; render();
   });
-  const topics = TGN.topicCounts(data.items).slice(0, 14);
-  document.getElementById("topics").innerHTML = topics.map((t) => `<button class="topic" type="button" data-topic="${esc(t.name)}">${esc(t.name)}<small>${t.n}</small></button>`).join("");
+  function drawTopics() {
+    const topics = TGN.topicCounts(data.items).slice(0, 14);
+    document.getElementById("topics").innerHTML = topics.map((t) => `<button class="topic" type="button" data-topic="${esc(t.name)}">${esc(t.name)}<small>${t.n}</small></button>`).join("");
+  }
+  drawTopics();
   document.getElementById("topics").addEventListener("click", (e) => {
     const c = e.target.closest(".topic"); if (!c) return;
     state.topic = state.topic === c.dataset.topic ? "" : c.dataset.topic;
@@ -56,6 +59,21 @@
   document.addEventListener("tgn:saved", () => { if (state.cat === "salvas") render(); });
   if (location.hash === "#busca") setTimeout(() => q.focus(), 50);
   window.addEventListener("hashchange", () => { if (location.hash === "#salvas") { state.cat = "salvas"; render(); } if (location.hash === "#busca") q.focus(); });
-  if (data.updated) document.getElementById("updated").textContent = `Atualizado ${TGN.ago(data.updated)}. Fontes: ${(data.feeds || []).filter((f) => f.ok).length} veículos.`;
+  let live = false;
+  function drawUpdated() {
+    if (data.updated) document.getElementById("updated").textContent = `${live ? "Ao vivo · " : ""}Atualizado ${TGN.ago(data.updated)}. Fontes: ${(data.feeds || []).filter((f) => f.ok).length} veículos.`;
+  }
+  drawUpdated();
+  setInterval(drawUpdated, 30000);
   render();
+  /* Notícias ao vivo (ver TGN.live em common.js): troca a lista quando chega uma versão mais nova. */
+  document.addEventListener("tgn:live", (e) => {
+    const d = e.detail && e.detail.news;
+    if (!d || !d.items || !d.items.length || (data.updated && d.updated <= data.updated)) return;
+    data = d; live = true;
+    TGN.indexNews(data.items); drawTopics(); drawUpdated();
+    const reading = document.activeElement === q;
+    render();
+    if (reading) q.focus();
+  });
 })();

@@ -2,7 +2,8 @@
 """Busca os feeds RSS gratuitos e gera data/news.js (e data/news.json).
 
 Roda sem dependências externas (só biblioteca padrão do Python 3.9+).
-No GitHub Actions ele roda sozinho a cada 30 minutos (ver .github/workflows).
+No GitHub Actions ele roda a cada 15 minutos (atualizar-noticias.yml), e o robô
+ao vivo (live_news.py) usa as mesmas funções a cada minuto.
 Para rodar no seu computador:  python3 scripts/fetch_news.py
 
 Só guardamos título, link, data, fonte e um resumo curto. O leitor clica
@@ -130,9 +131,10 @@ def fetch(feed):
     return out
 
 
-def main():
+def collect(feeds):
+    """Lê uma lista de feeds; devolve (itens, situação de cada feed)."""
     all_items, status = [], []
-    for feed in FEEDS:
+    for feed in feeds:
         try:
             items = fetch(feed)
             all_items.extend(items)
@@ -141,35 +143,44 @@ def main():
         except Exception as e:  # um feed fora do ar não derruba os outros
             status.append({"name": feed["name"], "ok": False, "error": str(e)[:120]})
             print(f"ERRO      {feed['name']}: {e}", file=sys.stderr)
+    return all_items, status
 
+
+def build(all_items, status):
+    """Tira repetidas, ordena e monta o pacote de notícias e o do Breaking news."""
     seen, unique = set(), []
-    for it in all_items:
+    for it in sorted(all_items, key=lambda x: x["date"] or "", reverse=True):
         key = re.sub(r"\W+", "", it["title"].lower())[:80]
         if key in seen:
             continue
         seen.add(key)
         unique.append(it)
-    unique.sort(key=lambda x: x["date"] or "", reverse=True)
     breaking = [it for it in unique if it.get("breaking")][:MAX_BREAKING]
     unique = unique[:MAX_TOTAL]
-
     data = {
         "updated": datetime.now(timezone.utc).isoformat(),
         "items": unique,
         "feeds": status,
     }
+    keep = ("title", "link", "date", "source", "lang")
+    brk = {"updated": data["updated"], "items": [{k: it[k] for k in keep} for it in breaking]}
+    return data, brk
+
+
+def main():
+    all_items, status = collect(FEEDS)
+    data, brk = build(all_items, status)
     out_dir = ROOT / "data"
     out_dir.mkdir(exist_ok=True)
     js = json.dumps(data, ensure_ascii=False)
     (out_dir / "news.json").write_text(js, encoding="utf-8")
     (out_dir / "news.js").write_text("window.TGN_NEWS = " + js + ";\n", encoding="utf-8")
     # Arquivo pequeno só com o Breaking news, carregado em todas as páginas.
-    keep = ("title", "link", "date", "source", "lang")
-    bjs = json.dumps({"updated": data["updated"], "items": [{k: it[k] for k in keep} for it in breaking]}, ensure_ascii=False)
+    bjs = json.dumps(brk, ensure_ascii=False)
     (out_dir / "breaking.js").write_text("window.TGN_BREAKING = " + bjs + ";\n", encoding="utf-8")
-    print(f"{len(breaking)} no Breaking news.")
+    print(f"{len(brk['items'])} no Breaking news.")
     ok = sum(1 for s in status if s["ok"])
-    print(f"\n{len(unique)} notícias de {ok}/{len(status)} feeds.")
+    print(f"\n{len(data['items'])} notícias de {ok}/{len(status)} feeds.")
     if ok == 0:
         sys.exit(1)
 
