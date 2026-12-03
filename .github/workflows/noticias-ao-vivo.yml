@@ -4,8 +4,9 @@ name: Notícias ao vivo
 # InvestingLive). O agendamento "a cada 15 minutos" do GitHub é só "quando der":
 # na prática rodava 1 ou 2 vezes por dia. Aqui cada turno dura ~5h40 e, ao
 # começar, já deixa o próximo turno na fila, então o robô não para.
-# Também manda os alertas do Telegram a cada 2 minutos (antes dependiam do
-# alertas-telegram.yml, que sofria do mesmo atraso do agendamento).
+# Também atualiza o calendário econômico a cada 5 minutos (commit no main só
+# quando muda) e manda os alertas do Telegram a cada 2 minutos (antes dependiam do
+# atualizar-calendario.yml e do alertas-telegram.yml, com o mesmo atraso).
 # Para desligar: aba Actions > Notícias ao vivo > "..." > Disable workflow.
 
 on:
@@ -41,7 +42,7 @@ jobs:
           path: .cache/alertas-estado.json
           key: alertas-${{ github.run_id }}
           restore-keys: alertas-
-      - name: Ler os feeds a cada minuto, publicar no branch ao-vivo e mandar os alertas
+      - name: Notícias a cada minuto, calendário a cada 5 min e alertas a cada 2 min
         run: python3 -u scripts/live_news.py
         env:
           LIVE_MINUTES: "340"
