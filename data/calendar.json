@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-04T10:03:56Z",
+"updated": "2026-12-04T13:32:27Z",
 "events": [
 {
 "t": "2026-11-26T12:00:00Z",
@@ -1323,7 +1323,7 @@
 "imp": 3,
 "f": "19.2K",
 "p": "-4.7K",
-"a": "",
+"a": "23.9K",
 "src": "ff",
 "allday": false,
 "k": "CAD|employment change",
@@ -1336,7 +1336,7 @@
 "imp": 3,
 "f": "6.7%",
 "p": "6.7%",
-"a": "",
+"a": "6.4%",
 "src": "ff",
 "allday": false,
 "k": "CAD|unemployment rate",
@@ -1349,7 +1349,7 @@
 "imp": 3,
 "f": "0.3%",
 "p": "0.4%",
-"a": "",
+"a": "0.2%",
 "src": "ff",
 "allday": false,
 "k": "USD|average hourly earnings mom",
@@ -1375,7 +1375,7 @@
 "imp": 3,
 "f": "4.1%",
 "p": "4.1%",
-"a": "",
+"a": "4.0%",
 "src": "ff",
 "allday": false,
 "k": "USD|unemployment rate",
@@ -2348,6 +2348,34 @@
 "d": "2026-12-04",
 "a": "0.4%",
 "f": "0.3%"
+}
+],
+"CAD|employment change": [
+{
+"d": "2026-12-04",
+"a": "23.9K",
+"f": "19.2K"
+}
+],
+"CAD|unemployment rate": [
+{
+"d": "2026-12-04",
+"a": "6.4%",
+"f": "6.7%"
+}
+],
+"USD|average hourly earnings mom": [
+{
+"d": "2026-12-04",
+"a": "0.2%",
+"f": "0.3%"
+}
+],
+"USD|unemployment rate": [
+{
+"d": "2026-12-04",
+"a": "4.0%",
+"f": "4.1%"
 }
 ]
 }
