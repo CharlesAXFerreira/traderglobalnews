@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-04T02:05:07Z",
+"updated": "2026-12-04T07:46:57Z",
 "events": [
 {
 "t": "2026-11-26T12:00:00Z",
@@ -1271,7 +1271,7 @@
 "imp": 1,
 "f": "0.2%",
 "p": "-0.5%",
-"a": "",
+"a": "1.7%",
 "src": "ff",
 "allday": false,
 "k": "EUR|french industrial production mom",
@@ -2320,6 +2320,13 @@
 "d": "2026-10-01",
 "a": "5.10%",
 "f": ""
+}
+],
+"EUR|french industrial production mom": [
+{
+"d": "2026-12-04",
+"a": "1.7%",
+"f": "0.2%"
 }
 ]
 }
