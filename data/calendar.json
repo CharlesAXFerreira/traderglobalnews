@@ -1,20 +1,6 @@
 {
-"updated": "2026-12-06T09:25:47Z",
+"updated": "2026-12-06T12:03:42Z",
 "events": [
-{
-"t": "2026-11-26T12:00:00Z",
-"cur": "BRL",
-"en": "",
-"pt": "IPCA-15, prévia da inflação (mensal)",
-"imp": 2,
-"f": "",
-"p": "0.32%",
-"a": "0.22%",
-"src": "ibge",
-"ref": "11/2026",
-"k": "BRL|ipca 15 prévia da inflação mensal",
-"id": "BRL|ipca 15 prévia da inflação mensal|2026-11-26T12:00:00Z"
-},
 {
 "t": "2026-11-27T12:00:00Z",
 "cur": "BRL",
