@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T00:38:07Z",
+"updated": "2026-12-07T00:43:24Z",
 "events": [
 {
 "t": "2026-11-27T12:00:00Z",
@@ -1420,30 +1420,30 @@
 "id": "CAD|ivey pmi|2026-12-04T15:00:00Z"
 },
 {
-"t": "2026-12-07T00:35:00Z",
+"t": "2026-12-07T00:29:00Z",
 "cur": "AUD",
 "en": "ANZ Job Advertisements m/m",
 "imp": 1,
 "f": "-0.7",
-"p": "",
+"p": "2.2%",
 "a": "3.2",
 "src": "ff",
 "allday": false,
 "k": "AUD|anz job advertisements mom",
-"id": "AUD|anz job advertisements mom|2026-12-07T00:35:00Z"
+"id": "AUD|anz job advertisements mom|2026-12-07T00:29:00Z"
 },
 {
-"t": "2026-12-07T00:40:00Z",
+"t": "2026-12-07T00:30:00Z",
 "cur": "AUD",
 "en": "ANZ Job Advertisements m/m",
 "imp": 1,
 "f": "",
-"p": "2.2%",
+"p": "4.1%",
 "a": "",
 "src": "ff",
 "allday": false,
 "k": "AUD|anz job advertisements mom",
-"id": "AUD|anz job advertisements mom|2026-12-07T00:40:00Z"
+"id": "AUD|anz job advertisements mom|2026-12-07T00:30:00Z"
 },
 {
 "t": "2026-12-07T05:00:00Z",
