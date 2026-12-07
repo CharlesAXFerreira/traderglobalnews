@@ -1,20 +1,6 @@
 {
-"updated": "2026-12-07T10:02:57Z",
+"updated": "2026-12-07T12:03:43Z",
 "events": [
-{
-"t": "2026-11-27T12:00:00Z",
-"cur": "BRL",
-"en": "",
-"pt": "Taxa de desemprego (PNAD Contínua)",
-"imp": 2,
-"f": "",
-"p": "5.20%",
-"a": "5.10%",
-"src": "ibge",
-"ref": "10/2026",
-"k": "BRL|taxa de desemprego pnad contínua",
-"id": "BRL|taxa de desemprego pnad contínua|2026-11-27T12:00:00Z"
-},
 {
 "t": "2026-11-29T10:15:00Z",
 "cur": "ALL",
