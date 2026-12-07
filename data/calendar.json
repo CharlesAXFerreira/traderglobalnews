@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T20:04:29Z",
+"updated": "2026-12-07T21:55:00Z",
 "events": [
 {
 "t": "2026-11-29T10:15:00Z",
@@ -1605,9 +1605,9 @@
 "cur": "NZD",
 "en": "Manufacturing Sales q/q",
 "imp": 1,
-"f": "",
+"f": "-",
 "p": "3.1%",
-"a": "",
+"a": "0%",
 "src": "ff",
 "allday": false,
 "k": "NZD|manufacturing sales qoq",
@@ -3663,6 +3663,13 @@
 "d": "2026-12-07",
 "a": "$6.15B",
 "f": "12.6B"
+}
+],
+"NZD|manufacturing sales qoq": [
+{
+"d": "2026-12-07",
+"a": "0%",
+"f": "-"
 }
 ]
 }
