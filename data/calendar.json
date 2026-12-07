@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T07:00:59Z",
+"updated": "2026-12-07T07:46:05Z",
 "events": [
 {
 "t": "2026-11-27T12:00:00Z",
@@ -1472,7 +1472,7 @@
 "id": "EUR|german factory orders mom|2026-12-07T07:00:00Z"
 },
 {
-"t": "2026-12-07T07:00:00Z",
+"t": "2026-12-07T07:04:00Z",
 "cur": "GBP",
 "en": "Lloyds HPI m/m",
 "imp": 1,
@@ -1482,7 +1482,7 @@
 "src": "ff",
 "allday": false,
 "k": "GBP|lloyds hpi mom",
-"id": "GBP|lloyds hpi mom|2026-12-07T07:00:00Z"
+"id": "GBP|lloyds hpi mom|2026-12-07T07:04:00Z"
 },
 {
 "t": "2026-12-07T08:00:00Z",
