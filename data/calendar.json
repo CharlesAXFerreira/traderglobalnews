@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T13:21:56Z",
+"updated": "2026-12-08T13:27:15Z",
 "events": [
 {
 "t": "2026-11-29T10:15:00Z",
@@ -1906,7 +1906,7 @@
 "imp": 1,
 "f": "",
 "p": "21.0K",
-"a": "",
+"a": "9.0K",
 "src": "ff",
 "allday": false,
 "k": "USD|adp weekly employment change",
