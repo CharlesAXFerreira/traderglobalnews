@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T13:48:19Z",
+"updated": "2026-12-08T14:45:51Z",
 "events": [
 {
 "t": "2026-11-29T10:15:00Z",
@@ -1963,6 +1963,19 @@
 "allday": false,
 "k": "USD|trade balance",
 "id": "USD|trade balance|2026-12-08T13:30:00Z"
+},
+{
+"t": "2026-12-08T14:30:00Z",
+"cur": "USD",
+"en": "Treasury Sec Bessent Speaks",
+"imp": 2,
+"f": "",
+"p": "",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "USD|treasury sec bessent speaks",
+"id": "USD|treasury sec bessent speaks|2026-12-08T14:30:00Z"
 },
 {
 "t": "2026-12-08T18:01:00Z",
