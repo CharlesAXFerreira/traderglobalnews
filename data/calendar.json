@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T13:11:20Z",
+"updated": "2026-12-08T13:21:56Z",
 "events": [
 {
 "t": "2026-11-29T10:15:00Z",
@@ -1892,8 +1892,8 @@
 "en": "ADP Weekly Employment Change",
 "imp": 1,
 "f": "",
-"p": "",
-"a": "",
+"p": "21.0K",
+"a": "9.0K",
 "src": "ff",
 "allday": false,
 "k": "USD|adp weekly employment change",
@@ -3781,6 +3781,13 @@
 {
 "d": "2026-10-01",
 "a": "0.14%",
+"f": ""
+}
+],
+"USD|adp weekly employment change": [
+{
+"d": "2026-12-08",
+"a": "9.0K",
 "f": ""
 }
 ]
