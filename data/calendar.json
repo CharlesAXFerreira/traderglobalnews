@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T00:01:31Z",
+"updated": "2026-12-08T00:33:34Z",
 "events": [
 {
 "t": "2026-11-29T10:15:00Z",
@@ -1709,9 +1709,9 @@
 "cur": "AUD",
 "en": "NAB Business Confidence",
 "imp": 1,
-"f": "",
+"f": "-14.0",
 "p": "-15",
-"a": "",
+"a": "-19.0",
 "src": "ff",
 "allday": false,
 "k": "AUD|nab business confidence",
@@ -3733,6 +3733,13 @@
 "d": "2026-12-08",
 "a": "0.2%",
 "f": "1.3%"
+}
+],
+"AUD|nab business confidence": [
+{
+"d": "2026-12-08",
+"a": "-19.0",
+"f": "-14.0"
 }
 ]
 }
