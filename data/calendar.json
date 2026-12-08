@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T13:27:15Z",
+"updated": "2026-12-08T13:32:25Z",
 "events": [
 {
 "t": "2026-11-29T10:15:00Z",
@@ -1919,7 +1919,7 @@
 "imp": 1,
 "f": "4.9B",
 "p": "5.4B",
-"a": "",
+"a": "C$4.55B",
 "src": "ff",
 "allday": false,
 "k": "CAD|trade balance",
@@ -1932,7 +1932,7 @@
 "imp": 1,
 "f": "4.5%",
 "p": "3.6%",
-"a": "",
+"a": "4.9%",
 "src": "ff",
 "allday": false,
 "k": "USD|revised nonfarm productivity qoq",
@@ -1945,7 +1945,7 @@
 "imp": 1,
 "f": "-1.4%",
 "p": "-0.7%",
-"a": "",
+"a": "-2.0%",
 "src": "ff",
 "allday": false,
 "k": "USD|revised unit labor costs qoq",
@@ -1958,7 +1958,7 @@
 "imp": 1,
 "f": "-119.3B",
 "p": "-105.0B",
-"a": "",
+"a": "$-120.3B",
 "src": "ff",
 "allday": false,
 "k": "USD|trade balance",
@@ -3789,6 +3789,34 @@
 "d": "2026-12-08",
 "a": "9.0K",
 "f": ""
+}
+],
+"CAD|trade balance": [
+{
+"d": "2026-12-08",
+"a": "C$4.55B",
+"f": "4.9B"
+}
+],
+"USD|revised nonfarm productivity qoq": [
+{
+"d": "2026-12-08",
+"a": "4.9%",
+"f": "4.5%"
+}
+],
+"USD|revised unit labor costs qoq": [
+{
+"d": "2026-12-08",
+"a": "-2.0%",
+"f": "-1.4%"
+}
+],
+"USD|trade balance": [
+{
+"d": "2026-12-08",
+"a": "$-120.3B",
+"f": "-119.3B"
 }
 ]
 }
