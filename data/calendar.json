@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T02:37:22Z",
+"updated": "2026-12-08T02:47:50Z",
 "events": [
 {
 "t": "2026-11-29T10:15:00Z",
@@ -1718,30 +1718,30 @@
 "id": "AUD|nab business confidence|2026-12-08T00:30:00Z"
 },
 {
-"t": "2026-12-08T03:03:00Z",
+"t": "2026-12-08T02:30:00Z",
 "cur": "CNY",
 "en": "Trade Balance",
 "imp": 1,
 "f": "810B",
 "p": "713B",
-"a": "$117.54B",
+"a": "",
 "src": "ff",
 "allday": false,
 "k": "CNY|trade balance",
-"id": "CNY|trade balance|2026-12-08T03:03:00Z"
+"id": "CNY|trade balance|2026-12-08T02:30:00Z"
 },
 {
-"t": "2026-12-08T03:04:00Z",
+"t": "2026-12-08T02:30:00Z",
 "cur": "CNY",
 "en": "USD-Denominated Trade Balance",
 "imp": 1,
 "f": "120.4B",
 "p": "105.3B",
-"a": "$117.54B",
+"a": "",
 "src": "ff",
 "allday": false,
 "k": "CNY|usd denominated trade balance",
-"id": "CNY|usd denominated trade balance|2026-12-08T03:04:00Z"
+"id": "CNY|usd denominated trade balance|2026-12-08T02:30:00Z"
 },
 {
 "t": "2026-12-08T03:30:00Z",
