@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-09T21:49:22Z",
+"updated": "2026-12-09T23:54:51Z",
 "events": [
-{
-"t": "2026-11-29T23:50:00Z",
-"cur": "JPY",
-"en": "Prelim Industrial Production m/m",
-"imp": 1,
-"f": "2.0%",
-"p": "2.2%",
-"a": "-1.6%",
-"src": "ff",
-"allday": false,
-"k": "JPY|prelim industrial production mom",
-"id": "JPY|prelim industrial production mom|2026-11-29T23:50:00Z"
-},
-{
-"t": "2026-11-29T23:50:00Z",
-"cur": "JPY",
-"en": "Retail Sales y/y",
-"imp": 1,
-"f": "2.7%",
-"p": "2.3%",
-"a": "3.6%",
-"src": "ff",
-"allday": false,
-"k": "JPY|retail sales yoy",
-"id": "JPY|retail sales yoy|2026-11-29T23:50:00Z"
-},
 {
 "t": "2026-11-30T00:00:00Z",
 "cur": "AUD",
@@ -2283,7 +2257,7 @@
 "imp": 1,
 "f": "8.2",
 "p": "7.6",
-"a": "",
+"a": "7.5%",
 "src": "ff",
 "allday": false,
 "k": "JPY|bsi manufacturing index",
@@ -2296,7 +2270,7 @@
 "imp": 1,
 "f": "7.1%",
 "p": "7.1%",
-"a": "",
+"a": "7.7%",
 "src": "ff",
 "allday": false,
 "k": "JPY|ppi yoy",
@@ -3854,6 +3828,20 @@
 "d": "2026-12-09",
 "a": "2,810",
 "f": "-"
+}
+],
+"JPY|bsi manufacturing index": [
+{
+"d": "2026-12-09",
+"a": "7.5%",
+"f": "8.2"
+}
+],
+"JPY|ppi yoy": [
+{
+"d": "2026-12-09",
+"a": "7.7%",
+"f": "7.1%"
 }
 ]
 }
