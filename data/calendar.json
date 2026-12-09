@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-09T07:03:56Z",
+"updated": "2026-12-09T10:19:37Z",
 "events": [
-{
-"t": "2026-11-29T10:15:00Z",
-"cur": "ALL",
-"en": "OPEC-JMMC Meetings",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "ALL|opec jmmc meetings",
-"id": "ALL|opec jmmc meetings|2026-11-29T10:15:00Z"
-},
 {
 "t": "2026-11-29T11:15:00Z",
 "cur": "ALL",
