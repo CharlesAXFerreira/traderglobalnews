@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-09T11:15:31Z",
+"updated": "2026-12-09T15:01:55Z",
 "events": [
 {
 "t": "2026-11-29T23:50:00Z",
@@ -2140,7 +2140,7 @@
 "imp": 1,
 "f": "3.65B",
 "p": "3.75M",
-"a": "",
+"a": "-6.2%",
 "src": "ff",
 "allday": false,
 "k": "USD|existing home sales",
@@ -2153,7 +2153,7 @@
 "imp": 1,
 "f": "0.8%",
 "p": "0.9%",
-"a": "",
+"a": "1.0%",
 "src": "ff",
 "allday": false,
 "k": "USD|final wholesale inventories mom",
@@ -3833,6 +3833,20 @@
 "d": "2026-12-09",
 "a": "€11.9B",
 "f": "16.7B"
+}
+],
+"USD|existing home sales": [
+{
+"d": "2026-12-09",
+"a": "-6.2%",
+"f": "3.65B"
+}
+],
+"USD|final wholesale inventories mom": [
+{
+"d": "2026-12-09",
+"a": "1.0%",
+"f": "0.8%"
 }
 ]
 }
