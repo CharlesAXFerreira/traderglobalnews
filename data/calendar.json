@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-09T10:19:37Z",
+"updated": "2026-12-09T11:15:31Z",
 "events": [
-{
-"t": "2026-11-29T11:15:00Z",
-"cur": "ALL",
-"en": "OPEC Meetings",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "ALL|opec meetings",
-"id": "ALL|opec meetings|2026-11-29T11:15:00Z"
-},
-{
-"t": "2026-11-29T11:15:00Z",
-"cur": "EUR",
-"en": "Spanish Parliamentary Election",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|spanish parliamentary election",
-"id": "EUR|spanish parliamentary election|2026-11-29T11:15:00Z"
-},
 {
 "t": "2026-11-29T23:50:00Z",
 "cur": "JPY",
