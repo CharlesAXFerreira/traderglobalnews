@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-10T23:45:40Z",
+"updated": "2026-12-10T23:50:58Z",
 "events": [
-{
-"t": "2026-11-30T23:50:00Z",
-"cur": "JPY",
-"en": "Capital Spending q/y",
-"imp": 1,
-"f": "4.2%",
-"p": "1.6%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "JPY|capital spending q y",
-"id": "JPY|capital spending q y|2026-11-30T23:50:00Z"
-},
 {
 "t": "2026-12-01T00:01:00Z",
 "cur": "GBP",
