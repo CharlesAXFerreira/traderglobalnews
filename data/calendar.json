@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-10T08:02:42Z",
+"updated": "2026-12-10T09:30:32Z",
 "events": [
-{
-"t": "2026-11-30T09:30:00Z",
-"cur": "GBP",
-"en": "M4 Money Supply m/m",
-"imp": 1,
-"f": "0.2%",
-"p": "0.1%",
-"a": "0.2%",
-"src": "ff",
-"allday": false,
-"k": "GBP|m4 money supply mom",
-"id": "GBP|m4 money supply mom|2026-11-30T09:30:00Z"
-},
-{
-"t": "2026-11-30T09:30:00Z",
-"cur": "GBP",
-"en": "Mortgage Approvals",
-"imp": 1,
-"f": "53K",
-"p": "53K",
-"a": "54.42K",
-"src": "ff",
-"allday": false,
-"k": "GBP|mortgage approvals",
-"id": "GBP|mortgage approvals|2026-11-30T09:30:00Z"
-},
 {
 "t": "2026-11-30T09:32:00Z",
 "cur": "GBP",
