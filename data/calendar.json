@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-10T01:08:45Z",
+"updated": "2026-12-10T01:34:59Z",
 "events": [
-{
-"t": "2026-11-30T01:30:00Z",
-"cur": "CNY",
-"en": "Manufacturing PMI",
-"imp": 1,
-"f": "49.4",
-"p": "49.3",
-"a": "49.4",
-"src": "ff",
-"allday": false,
-"k": "CNY|manufacturing pmi",
-"id": "CNY|manufacturing pmi|2026-11-30T01:30:00Z"
-},
-{
-"t": "2026-11-30T01:30:00Z",
-"cur": "CNY",
-"en": "Non-Manufacturing PMI",
-"imp": 1,
-"f": "49.6",
-"p": "49.7",
-"a": "49.7",
-"src": "ff",
-"allday": false,
-"k": "CNY|non manufacturing pmi",
-"id": "CNY|non manufacturing pmi|2026-11-30T01:30:00Z"
-},
 {
 "t": "2026-11-30T05:00:00Z",
 "cur": "JPY",
