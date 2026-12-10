@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-10T15:26:30Z",
+"updated": "2026-12-10T16:34:56Z",
 "events": [
-{
-"t": "2026-11-30T16:30:00Z",
-"cur": "EUR",
-"en": "ECB President Lagarde Speaks",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|ecb president lagarde speaks",
-"id": "EUR|ecb president lagarde speaks|2026-11-30T16:30:00Z"
-},
 {
 "t": "2026-11-30T23:30:00Z",
 "cur": "JPY",
