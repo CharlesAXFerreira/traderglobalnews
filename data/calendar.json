@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-10T09:30:32Z",
+"updated": "2026-12-10T09:35:52Z",
 "events": [
-{
-"t": "2026-11-30T09:32:00Z",
-"cur": "GBP",
-"en": "Net Lending to Individuals m/m",
-"imp": 1,
-"f": "5.6B",
-"p": "5.8B",
-"a": "£5.9B",
-"src": "ff",
-"allday": false,
-"k": "GBP|net lending to individuals mom",
-"id": "GBP|net lending to individuals mom|2026-11-30T09:32:00Z"
-},
 {
 "t": "2026-11-30T10:00:00Z",
 "cur": "EUR",
