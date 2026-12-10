@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-10T14:30:32Z",
+"updated": "2026-12-10T14:46:30Z",
 "events": [
-{
-"t": "2026-11-30T14:45:00Z",
-"cur": "USD",
-"en": "Chicago PMI",
-"imp": 1,
-"f": "54.2",
-"p": "55.3",
-"a": "57.4",
-"src": "ff",
-"allday": false,
-"k": "USD|chicago pmi",
-"id": "USD|chicago pmi|2026-11-30T14:45:00Z"
-},
 {
 "t": "2026-11-30T16:30:00Z",
 "cur": "EUR",
