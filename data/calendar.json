@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-09T23:54:51Z",
+"updated": "2026-12-10T00:00:09Z",
 "events": [
-{
-"t": "2026-11-30T00:00:00Z",
-"cur": "AUD",
-"en": "MI Inflation Gauge m/m",
-"imp": 1,
-"f": "0.4%",
-"p": "0.5%",
-"a": "-0.3%",
-"src": "ff",
-"allday": false,
-"k": "AUD|mi inflation gauge mom",
-"id": "AUD|mi inflation gauge mom|2026-11-30T00:00:00Z"
-},
-{
-"t": "2026-11-30T00:00:00Z",
-"cur": "NZD",
-"en": "ANZ Business Confidence",
-"imp": 1,
-"f": "52.9",
-"p": "52.5",
-"a": "57.0",
-"src": "ff",
-"allday": false,
-"k": "NZD|anz business confidence",
-"id": "NZD|anz business confidence|2026-11-30T00:00:00Z"
-},
 {
 "t": "2026-11-30T00:30:00Z",
 "cur": "AUD",
@@ -2232,7 +2206,7 @@
 "imp": 3,
 "f": "",
 "p": "13.75%",
-"a": "",
+"a": "13.75%",
 "src": "bcb",
 "k": "BRL|decisão de juros do copom selic",
 "id": "BRL|decisão de juros do copom selic|2026-12-09T21:30:00Z"
@@ -2834,6 +2808,11 @@
 },
 {
 "d": "2026-11-04",
+"a": "13.75%",
+"f": ""
+},
+{
+"d": "2026-12-09",
 "a": "13.75%",
 "f": ""
 }
