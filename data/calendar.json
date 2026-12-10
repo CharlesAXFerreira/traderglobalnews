@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-10T07:31:06Z",
+"updated": "2026-12-10T08:02:42Z",
 "events": [
-{
-"t": "2026-11-30T08:00:00Z",
-"cur": "CHF",
-"en": "GDP q/q",
-"imp": 1,
-"f": "0.2%",
-"p": "1.9%",
-"a": "0.2%",
-"src": "ff",
-"allday": false,
-"k": "CHF|gdp qoq",
-"id": "CHF|gdp qoq|2026-11-30T08:00:00Z"
-},
-{
-"t": "2026-11-30T08:00:00Z",
-"cur": "CHF",
-"en": "KOF Economic Barometer",
-"imp": 1,
-"f": "107.9",
-"p": "107.6",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CHF|kof economic barometer",
-"id": "CHF|kof economic barometer|2026-11-30T08:00:00Z"
-},
 {
 "t": "2026-11-30T09:30:00Z",
 "cur": "GBP",
