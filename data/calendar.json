@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-10T19:45:23Z",
+"updated": "2026-12-10T23:35:03Z",
 "events": [
-{
-"t": "2026-11-30T23:30:00Z",
-"cur": "JPY",
-"en": "Unemployment Rate",
-"imp": 1,
-"f": "2.4%",
-"p": "2.4%",
-"a": "2.4%",
-"src": "ff",
-"allday": false,
-"k": "JPY|unemployment rate",
-"id": "JPY|unemployment rate|2026-11-30T23:30:00Z"
-},
 {
 "t": "2026-11-30T23:50:00Z",
 "cur": "JPY",
