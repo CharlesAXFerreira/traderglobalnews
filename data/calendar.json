@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-11T08:53:56Z",
+"updated": "2026-12-11T08:59:10Z",
 "events": [
-{
-"t": "2026-12-01T08:55:00Z",
-"cur": "EUR",
-"en": "German Final Manufacturing PMI",
-"imp": 1,
-"f": "55.0",
-"p": "55.0",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|german final manufacturing pmi",
-"id": "EUR|german final manufacturing pmi|2026-12-01T08:55:00Z"
-},
-{
-"t": "2026-12-01T08:55:00Z",
-"cur": "GBP",
-"en": "MPC Member Pill Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|mpc member pill speaks",
-"id": "GBP|mpc member pill speaks|2026-12-01T08:55:00Z"
-},
 {
 "t": "2026-12-01T09:00:00Z",
 "cur": "EUR",
