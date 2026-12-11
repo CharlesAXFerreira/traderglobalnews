@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-10T23:50:58Z",
+"updated": "2026-12-11T00:01:34Z",
 "events": [
-{
-"t": "2026-12-01T00:01:00Z",
-"cur": "GBP",
-"en": "BRC Shop Price Index y/y",
-"imp": 1,
-"f": "2.3%",
-"p": "2.1%",
-"a": "2.2%",
-"src": "ff",
-"allday": false,
-"k": "GBP|brc shop price index yoy",
-"id": "GBP|brc shop price index yoy|2026-12-01T00:01:00Z"
-},
 {
 "t": "2026-12-01T00:30:00Z",
 "cur": "AUD",
