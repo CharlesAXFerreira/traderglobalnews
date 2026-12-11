@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-11T21:33:20Z",
+"updated": "2026-12-11T21:49:02Z",
 "events": [
-{
-"t": "2026-12-01T21:45:00Z",
-"cur": "NZD",
-"en": "Building Consents m/m",
-"imp": 1,
-"f": "",
-"p": "-7.9%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|building consents mom",
-"id": "NZD|building consents mom|2026-12-01T21:45:00Z"
-},
-{
-"t": "2026-12-01T21:45:00Z",
-"cur": "NZD",
-"en": "Overseas Trade Index q/q",
-"imp": 1,
-"f": "3.1%",
-"p": "-9.0%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|overseas trade index qoq",
-"id": "NZD|overseas trade index qoq|2026-12-01T21:45:00Z"
-},
 {
 "t": "2026-12-01T23:50:00Z",
 "cur": "JPY",
