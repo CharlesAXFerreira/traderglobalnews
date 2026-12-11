@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T14:18:02Z",
+"updated": "2026-12-11T14:33:50Z",
 "events": [
-{
-"t": "2026-12-01T14:30:00Z",
-"cur": "CAD",
-"en": "Manufacturing PMI",
-"imp": 1,
-"f": "",
-"p": "49.6",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CAD|manufacturing pmi",
-"id": "CAD|manufacturing pmi|2026-12-01T14:30:00Z"
-},
 {
 "t": "2026-12-01T14:45:00Z",
 "cur": "USD",
