@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T07:05:40Z",
+"updated": "2026-12-11T07:31:59Z",
 "events": [
-{
-"t": "2026-12-01T07:30:00Z",
-"cur": "CHF",
-"en": "Retail Sales y/y",
-"imp": 1,
-"f": "1.8%",
-"p": "1.6%",
-"a": "3.8%",
-"src": "ff",
-"allday": false,
-"k": "CHF|retail sales yoy",
-"id": "CHF|retail sales yoy|2026-12-01T07:30:00Z"
-},
 {
 "t": "2026-12-01T08:15:00Z",
 "cur": "AUD",
