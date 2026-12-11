@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-11T09:31:38Z",
+"updated": "2026-12-11T09:47:28Z",
 "events": [
 {
 "t": "2026-12-01T10:00:00Z",
@@ -2067,32 +2067,6 @@
 "allday": false,
 "k": "EUR|italian industrial production mom",
 "id": "EUR|italian industrial production mom|2026-12-11T09:00:00Z"
-},
-{
-"t": "2026-12-11T09:03:00Z",
-"cur": "CNY",
-"en": "M2 Money Supply y/y",
-"imp": 1,
-"f": "7.1%",
-"p": "7.1%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CNY|m2 money supply yoy",
-"id": "CNY|m2 money supply yoy|2026-12-11T09:03:00Z"
-},
-{
-"t": "2026-12-11T09:03:00Z",
-"cur": "CNY",
-"en": "New Loans",
-"imp": 1,
-"f": "220B",
-"p": "-100B",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CNY|new loans",
-"id": "CNY|new loans|2026-12-11T09:03:00Z"
 },
 {
 "t": "2026-12-11T09:30:00Z",
