@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T01:46:56Z",
+"updated": "2026-12-11T05:30:35Z",
 "events": [
-{
-"t": "2026-12-01T05:30:00Z",
-"cur": "AUD",
-"en": "Commodity Prices y/y",
-"imp": 1,
-"f": "11.6%",
-"p": "12.5%",
-"a": "8.1%",
-"src": "ff",
-"allday": false,
-"k": "AUD|commodity prices yoy",
-"id": "AUD|commodity prices yoy|2026-12-01T05:30:00Z"
-},
 {
 "t": "2026-12-01T07:00:00Z",
 "cur": "GBP",
