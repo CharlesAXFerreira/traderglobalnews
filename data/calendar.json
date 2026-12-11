@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T11:53:08Z",
+"updated": "2026-12-11T12:51:12Z",
 "events": [
-{
-"t": "2026-12-01T12:50:00Z",
-"cur": "GBP",
-"en": "MPC Member Breeden Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|mpc member breeden speaks",
-"id": "GBP|mpc member breeden speaks|2026-12-01T12:50:00Z"
-},
 {
 "t": "2026-12-01T14:13:00Z",
 "cur": "NZD",
