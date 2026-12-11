@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T08:59:10Z",
+"updated": "2026-12-11T09:04:28Z",
 "events": [
-{
-"t": "2026-12-01T09:00:00Z",
-"cur": "EUR",
-"en": "Final Manufacturing PMI",
-"imp": 1,
-"f": "52.9",
-"p": "52.9",
-"a": "53",
-"src": "ff",
-"allday": false,
-"k": "EUR|final manufacturing pmi",
-"id": "EUR|final manufacturing pmi|2026-12-01T09:00:00Z"
-},
 {
 "t": "2026-12-01T09:30:00Z",
 "cur": "GBP",
@@ -2088,7 +2075,7 @@
 "imp": 1,
 "f": "-0.2%",
 "p": "1.2%",
-"a": "",
+"a": "0.2%",
 "src": "ff",
 "allday": false,
 "k": "EUR|italian industrial production mom",
@@ -3438,6 +3425,13 @@
 "d": "2026-12-11",
 "a": "-0.7%",
 "f": "-0.7%"
+}
+],
+"EUR|italian industrial production mom": [
+{
+"d": "2026-12-11",
+"a": "0.2%",
+"f": "-0.2%"
 }
 ]
 }
