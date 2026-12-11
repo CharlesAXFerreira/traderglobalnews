@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T00:33:17Z",
+"updated": "2026-12-11T01:46:56Z",
 "events": [
-{
-"t": "2026-12-01T01:45:00Z",
-"cur": "CNY",
-"en": "RatingDog Manufacturing PMI",
-"imp": 1,
-"f": "51.4",
-"p": "52.0",
-"a": "51.6",
-"src": "ff",
-"allday": false,
-"k": "CNY|ratingdog manufacturing pmi",
-"id": "CNY|ratingdog manufacturing pmi|2026-12-01T01:45:00Z"
-},
 {
 "t": "2026-12-01T05:30:00Z",
 "cur": "AUD",
