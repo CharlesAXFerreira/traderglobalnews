@@ -1,45 +1,6 @@
 {
-"updated": "2026-12-11T00:01:34Z",
+"updated": "2026-12-11T00:33:17Z",
 "events": [
-{
-"t": "2026-12-01T00:30:00Z",
-"cur": "AUD",
-"en": "Building Approvals m/m",
-"imp": 1,
-"f": "-3.8%",
-"p": "5.1%",
-"a": "-1.1%",
-"src": "ff",
-"allday": false,
-"k": "AUD|building approvals mom",
-"id": "AUD|building approvals mom|2026-12-01T00:30:00Z"
-},
-{
-"t": "2026-12-01T00:30:00Z",
-"cur": "AUD",
-"en": "Current Account",
-"imp": 1,
-"f": "-25.5B",
-"p": "-27.2B",
-"a": "A$-37.7B",
-"src": "ff",
-"allday": false,
-"k": "AUD|current account",
-"id": "AUD|current account|2026-12-01T00:30:00Z"
-},
-{
-"t": "2026-12-01T00:30:00Z",
-"cur": "JPY",
-"en": "Final Manufacturing PMI",
-"imp": 1,
-"f": "53.7",
-"p": "53.7",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "JPY|final manufacturing pmi",
-"id": "JPY|final manufacturing pmi|2026-12-01T00:30:00Z"
-},
 {
 "t": "2026-12-01T01:45:00Z",
 "cur": "CNY",
