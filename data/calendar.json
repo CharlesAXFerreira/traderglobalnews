@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-11T09:47:28Z",
+"updated": "2026-12-11T10:03:08Z",
 "events": [
-{
-"t": "2026-12-01T10:00:00Z",
-"cur": "EUR",
-"en": "Core CPI Flash Estimate y/y",
-"imp": 2,
-"f": "2.6%",
-"p": "2.5%",
-"a": "2.4%",
-"src": "ff",
-"allday": false,
-"k": "EUR|core cpi flash estimate yoy",
-"id": "EUR|core cpi flash estimate yoy|2026-12-01T10:00:00Z"
-},
-{
-"t": "2026-12-01T10:00:00Z",
-"cur": "EUR",
-"en": "CPI Flash Estimate y/y",
-"imp": 2,
-"f": "3.8%",
-"p": "4.0%",
-"a": "3.7%",
-"src": "ff",
-"allday": false,
-"k": "EUR|cpi flash estimate yoy",
-"id": "EUR|cpi flash estimate yoy|2026-12-01T10:00:00Z"
-},
 {
 "t": "2026-12-01T12:50:00Z",
 "cur": "GBP",
