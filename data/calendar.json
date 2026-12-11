@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-11T07:53:02Z",
+"updated": "2026-12-11T08:17:03Z",
 "events": [
-{
-"t": "2026-12-01T08:15:00Z",
-"cur": "AUD",
-"en": "RBA Gov Bullock Speaks",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "AUD|rba gov bullock speaks",
-"id": "AUD|rba gov bullock speaks|2026-12-01T08:15:00Z"
-},
-{
-"t": "2026-12-01T08:15:00Z",
-"cur": "EUR",
-"en": "Spanish Manufacturing PMI",
-"imp": 1,
-"f": "52.5",
-"p": "52.2",
-"a": "55.1",
-"src": "ff",
-"allday": false,
-"k": "EUR|spanish manufacturing pmi",
-"id": "EUR|spanish manufacturing pmi|2026-12-01T08:15:00Z"
-},
 {
 "t": "2026-12-01T08:30:00Z",
 "cur": "CHF",
