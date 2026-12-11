@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T15:05:14Z",
+"updated": "2026-12-11T15:15:45Z",
 "events": [
-{
-"t": "2026-12-01T15:15:00Z",
-"cur": "USD",
-"en": "Omdia Total Vehicle Sales",
-"imp": 1,
-"f": "15.8M",
-"p": "15.5M",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|omdia total vehicle sales",
-"id": "USD|omdia total vehicle sales|2026-12-01T15:15:00Z"
-},
 {
 "t": "2026-12-01T21:30:00Z",
 "cur": "USD",
