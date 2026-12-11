@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T08:17:03Z",
+"updated": "2026-12-11T08:32:54Z",
 "events": [
-{
-"t": "2026-12-01T08:30:00Z",
-"cur": "CHF",
-"en": "Manufacturing PMI",
-"imp": 1,
-"f": "56.2",
-"p": "56.7",
-"a": "56.7",
-"src": "ff",
-"allday": false,
-"k": "CHF|manufacturing pmi",
-"id": "CHF|manufacturing pmi|2026-12-01T08:30:00Z"
-},
 {
 "t": "2026-12-01T08:45:00Z",
 "cur": "EUR",
