@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-11T21:49:02Z",
+"updated": "2026-12-11T23:50:10Z",
 "events": [
-{
-"t": "2026-12-01T23:50:00Z",
-"cur": "JPY",
-"en": "Monetary Base y/y",
-"imp": 1,
-"f": "-11.2%",
-"p": "-13.6%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "JPY|monetary base yoy",
-"id": "JPY|monetary base yoy|2026-12-01T23:50:00Z"
-},
 {
 "t": "2026-12-02T00:30:00Z",
 "cur": "AUD",
