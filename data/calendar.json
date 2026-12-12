@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-12T00:32:22Z",
+"updated": "2026-12-12T05:02:14Z",
 "events": [
-{
-"t": "2026-12-02T05:00:00Z",
-"cur": "JPY",
-"en": "Consumer Confidence",
-"imp": 1,
-"f": "34.6",
-"p": "35.0",
-"a": "34.5",
-"src": "ff",
-"allday": false,
-"k": "JPY|consumer confidence",
-"id": "JPY|consumer confidence|2026-12-02T05:00:00Z"
-},
 {
 "t": "2026-12-02T07:30:00Z",
 "cur": "CHF",
