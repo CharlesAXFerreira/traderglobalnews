@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-12T07:30:43Z",
+"updated": "2026-12-12T07:46:22Z",
 "events": [
-{
-"t": "2026-12-02T07:45:00Z",
-"cur": "EUR",
-"en": "French Gov Budget Balance",
-"imp": 1,
-"f": "€-142.0B",
-"p": "-159.2B",
-"a": "€-134.2B",
-"src": "ff",
-"allday": false,
-"k": "EUR|french gov budget balance",
-"id": "EUR|french gov budget balance|2026-12-02T07:45:00Z"
-},
 {
 "t": "2026-12-02T08:00:00Z",
 "cur": "EUR",
