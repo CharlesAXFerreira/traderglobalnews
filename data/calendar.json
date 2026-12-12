@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-12T07:46:22Z",
+"updated": "2026-12-12T08:02:04Z",
 "events": [
-{
-"t": "2026-12-02T08:00:00Z",
-"cur": "EUR",
-"en": "Spanish Unemployment Change",
-"imp": 1,
-"f": "14.2K",
-"p": "43.1K",
-"a": "-4.234K",
-"src": "ff",
-"allday": false,
-"k": "EUR|spanish unemployment change",
-"id": "EUR|spanish unemployment change|2026-12-02T08:00:00Z"
-},
 {
 "t": "2026-12-02T08:40:00Z",
 "cur": "EUR",
