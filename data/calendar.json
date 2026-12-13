@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-13T03:29:49Z",
+"updated": "2026-12-13T03:35:07Z",
 "events": [
-{
-"t": "2026-12-03T03:35:00Z",
-"cur": "JPY",
-"en": "10-y Bond Auction",
-"imp": 1,
-"f": "",
-"p": "2.77|3.2",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "JPY|10 y bond auction",
-"id": "JPY|10 y bond auction|2026-12-03T03:35:00Z"
-},
 {
 "t": "2026-12-03T08:15:00Z",
 "cur": "EUR",
