@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-13T08:51:04Z",
+"updated": "2026-12-13T08:56:21Z",
 "events": [
-{
-"t": "2026-12-03T08:55:00Z",
-"cur": "EUR",
-"en": "German Final Services PMI",
-"imp": 1,
-"f": "54.0",
-"p": "54.0",
-"a": "55.1",
-"src": "ff",
-"allday": false,
-"k": "EUR|german final services pmi",
-"id": "EUR|german final services pmi|2026-12-03T08:55:00Z"
-},
 {
 "t": "2026-12-03T09:00:00Z",
 "cur": "EUR",
