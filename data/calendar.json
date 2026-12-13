@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-13T13:24:45Z",
+"updated": "2026-12-13T13:30:01Z",
 "events": [
-{
-"t": "2026-12-03T13:30:00Z",
-"cur": "CAD",
-"en": "Labor Productivity q/q",
-"imp": 1,
-"f": "-0.3%",
-"p": "1.0%",
-"a": "-0.6%",
-"src": "ff",
-"allday": false,
-"k": "CAD|labor productivity qoq",
-"id": "CAD|labor productivity qoq|2026-12-03T13:30:00Z"
-},
-{
-"t": "2026-12-03T13:30:00Z",
-"cur": "USD",
-"en": "Unemployment Claims",
-"imp": 1,
-"f": "192K",
-"p": "189K",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|unemployment claims",
-"id": "USD|unemployment claims|2026-12-03T13:30:00Z"
-},
 {
 "t": "2026-12-03T14:45:00Z",
 "cur": "USD",
