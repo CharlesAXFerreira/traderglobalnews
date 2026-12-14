@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T13:31:09Z",
+"updated": "2026-12-14T13:48:37Z",
 "events": [
 {
 "t": "2026-12-04T14:30:00Z",
@@ -1599,19 +1599,6 @@
 "allday": false,
 "k": "CAD|trimmed cpi yoy",
 "id": "CAD|trimmed cpi yoy|2026-12-14T13:30:00Z"
-},
-{
-"t": "2026-12-14T13:30:00Z",
-"cur": "CAD",
-"en": "Common CPI y/y",
-"imp": 2,
-"f": "2.6%",
-"p": "2.5%",
-"a": "2.4%",
-"src": "ff",
-"allday": false,
-"k": "CAD|common cpi yoy",
-"id": "CAD|common cpi yoy|2026-12-14T13:30:00Z"
 },
 {
 "t": "2026-12-14T13:30:00Z",
