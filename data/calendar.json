@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T09:40:22Z",
+"updated": "2026-12-14T09:45:33Z",
 "events": [
 {
 "t": "2026-12-04T10:00:00Z",
@@ -1628,7 +1628,7 @@
 "id": "CHF|seco consumer climate|2026-12-14T08:00:00Z"
 },
 {
-"t": "2026-12-14T09:03:00Z",
+"t": "2026-12-14T09:02:00Z",
 "cur": "CNY",
 "en": "M2 Money Supply y/y",
 "imp": 1,
@@ -1638,10 +1638,10 @@
 "src": "ff",
 "allday": false,
 "k": "CNY|m2 money supply yoy",
-"id": "CNY|m2 money supply yoy|2026-12-14T09:03:00Z"
+"id": "CNY|m2 money supply yoy|2026-12-14T09:02:00Z"
 },
 {
-"t": "2026-12-14T09:03:00Z",
+"t": "2026-12-14T09:02:00Z",
 "cur": "CNY",
 "en": "New Loans",
 "imp": 1,
@@ -1651,7 +1651,7 @@
 "src": "ff",
 "allday": false,
 "k": "CNY|new loans",
-"id": "CNY|new loans|2026-12-14T09:03:00Z"
+"id": "CNY|new loans|2026-12-14T09:02:00Z"
 },
 {
 "t": "2026-12-14T13:30:00Z",
