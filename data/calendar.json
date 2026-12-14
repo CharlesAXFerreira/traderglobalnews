@@ -1,45 +1,6 @@
 {
-"updated": "2026-12-14T14:30:53Z",
+"updated": "2026-12-14T15:02:34Z",
 "events": [
-{
-"t": "2026-12-04T15:00:00Z",
-"cur": "USD",
-"en": "Prelim UoM Consumer Sentiment",
-"imp": 2,
-"f": "53.4",
-"p": "51.0",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|prelim uom consumer sentiment",
-"id": "USD|prelim uom consumer sentiment|2026-12-04T15:00:00Z"
-},
-{
-"t": "2026-12-04T15:00:00Z",
-"cur": "USD",
-"en": "Prelim UoM Inflation Expectations",
-"imp": 2,
-"f": "",
-"p": "4.3%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|prelim uom inflation expectations",
-"id": "USD|prelim uom inflation expectations|2026-12-04T15:00:00Z"
-},
-{
-"t": "2026-12-04T15:00:00Z",
-"cur": "CAD",
-"en": "Ivey PMI",
-"imp": 1,
-"f": "57.5",
-"p": "58.3",
-"a": "55.8",
-"src": "ff",
-"allday": false,
-"k": "CAD|ivey pmi",
-"id": "CAD|ivey pmi|2026-12-04T15:00:00Z"
-},
 {
 "t": "2026-12-07T00:29:00Z",
 "cur": "AUD",
