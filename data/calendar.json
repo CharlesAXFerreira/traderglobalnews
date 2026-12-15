@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15T21:49:57Z",
+"updated": "2026-12-15T22:00:23Z",
 "events": [
 {
 "t": "2026-12-07T00:29:00Z",
@@ -2048,9 +2048,9 @@
 "cur": "AUD",
 "en": "Flash Manufacturing PMI",
 "imp": 1,
-"f": "",
+"f": "-",
 "p": "48.7",
-"a": "",
+"a": "42.4",
 "src": "ff",
 "allday": false,
 "k": "AUD|flash manufacturing pmi",
@@ -2061,9 +2061,9 @@
 "cur": "AUD",
 "en": "Flash Services PMI",
 "imp": 1,
-"f": "",
+"f": "-",
 "p": "46.2",
-"a": "",
+"a": "42.4",
 "src": "ff",
 "allday": false,
 "k": "AUD|flash services pmi",
@@ -4525,6 +4525,20 @@
 "d": "2026-12-15",
 "a": "NZ$-9.33B",
 "f": "-9.14B"
+}
+],
+"AUD|flash manufacturing pmi": [
+{
+"d": "2026-12-15",
+"a": "42.4",
+"f": "-"
+}
+],
+"AUD|flash services pmi": [
+{
+"d": "2026-12-15",
+"a": "42.4",
+"f": "-"
 }
 ]
 }
