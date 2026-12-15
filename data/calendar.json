@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15T13:33:37Z",
+"updated": "2026-12-15T14:45:22Z",
 "events": [
 {
 "t": "2026-12-07T00:29:00Z",
@@ -1927,6 +1927,19 @@
 "id": "USD|empire state manufacturing index|2026-12-15T13:30:00Z"
 },
 {
+"t": "2026-12-15T14:13:00Z",
+"cur": "NZD",
+"en": "GDT Price Index",
+"imp": 1,
+"f": "",
+"p": "-3.6%",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "NZD|gdt price index",
+"id": "NZD|gdt price index|2026-12-15T14:13:00Z"
+},
+{
 "t": "2026-12-15T15:00:00Z",
 "cur": "USD",
 "en": "FOMC Member Bowman Speaks",
@@ -1938,19 +1951,6 @@
 "allday": false,
 "k": "USD|fomc member bowman speaks",
 "id": "USD|fomc member bowman speaks|2026-12-15T15:00:00Z"
-},
-{
-"t": "2026-12-15T15:50:00Z",
-"cur": "NZD",
-"en": "GDT Price Index",
-"imp": 1,
-"f": "",
-"p": "-3.6%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|gdt price index",
-"id": "NZD|gdt price index|2026-12-15T15:50:00Z"
 },
 {
 "t": "2026-12-15T16:15:00Z",
