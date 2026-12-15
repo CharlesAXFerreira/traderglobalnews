@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T23:33:31Z",
+"updated": "2026-12-15T01:59:59Z",
 "events": [
 {
 "t": "2026-12-07T00:29:00Z",
@@ -1660,7 +1660,7 @@
 "imp": 1,
 "f": "-8.4%",
 "p": "-8.1%",
-"a": "",
+"a": "-8.9%",
 "src": "ff",
 "allday": false,
 "k": "CNY|fixed asset investment ytd y",
@@ -1673,7 +1673,7 @@
 "imp": 1,
 "f": "5.0%",
 "p": "4.8%",
-"a": "",
+"a": "4.6%",
 "src": "ff",
 "allday": false,
 "k": "CNY|industrial production yoy",
@@ -1699,7 +1699,7 @@
 "imp": 1,
 "f": "0.8%",
 "p": "0.4%",
-"a": "",
+"a": "0.5%",
 "src": "ff",
 "allday": false,
 "k": "CNY|retail sales yoy",
@@ -1712,7 +1712,7 @@
 "imp": 1,
 "f": "5.1%",
 "p": "5.1%",
-"a": "",
+"a": "5.1%",
 "src": "ff",
 "allday": false,
 "k": "CNY|unemployment rate",
@@ -4381,6 +4381,34 @@
 "d": "2026-12-14",
 "a": "83.4",
 "f": "78.6"
+}
+],
+"CNY|fixed asset investment ytd y": [
+{
+"d": "2026-12-15",
+"a": "-8.9%",
+"f": "-8.4%"
+}
+],
+"CNY|industrial production yoy": [
+{
+"d": "2026-12-15",
+"a": "4.6%",
+"f": "5.0%"
+}
+],
+"CNY|retail sales yoy": [
+{
+"d": "2026-12-15",
+"a": "0.5%",
+"f": "0.8%"
+}
+],
+"CNY|unemployment rate": [
+{
+"d": "2026-12-15",
+"a": "5.1%",
+"f": "5.1%"
 }
 ]
 }
