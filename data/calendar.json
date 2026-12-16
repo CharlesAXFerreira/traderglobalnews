@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16T07:01:10Z",
+"updated": "2026-12-16T08:29:04Z",
 "events": [
 {
 "t": "2026-12-07T00:29:00Z",
@@ -2206,7 +2206,7 @@
 "imp": 2,
 "f": "47.9",
 "p": "47.9",
-"a": "",
+"a": "48.7",
 "src": "ff",
 "allday": false,
 "k": "EUR|french flash manufacturing pmi",
@@ -2219,7 +2219,7 @@
 "imp": 2,
 "f": "48.1",
 "p": "46.6",
-"a": "",
+"a": "45.9",
 "src": "ff",
 "allday": false,
 "k": "EUR|french flash services pmi",
@@ -4602,6 +4602,20 @@
 "d": "2026-12-16",
 "a": "0.1%",
 "f": "-0.1%"
+}
+],
+"EUR|french flash manufacturing pmi": [
+{
+"d": "2026-12-16",
+"a": "48.7",
+"f": "47.9"
+}
+],
+"EUR|french flash services pmi": [
+{
+"d": "2026-12-16",
+"a": "45.9",
+"f": "48.1"
 }
 ]
 }
