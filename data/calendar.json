@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16T14:51:58Z",
+"updated": "2026-12-16T15:02:18Z",
 "events": [
 {
 "t": "2026-12-07T00:29:00Z",
@@ -2453,7 +2453,7 @@
 "imp": 1,
 "f": "0.7%",
 "p": "0.5%",
-"a": "",
+"a": "0.7%",
 "src": "ff",
 "allday": false,
 "k": "USD|business inventories mom",
@@ -2466,7 +2466,7 @@
 "imp": 1,
 "f": "25",
 "p": "25",
-"a": "",
+"a": "24.0",
 "src": "ff",
 "allday": false,
 "k": "USD|nahb housing market index",
@@ -4714,6 +4714,20 @@
 "d": "2026-12-16",
 "a": "51.7",
 "f": "54.5"
+}
+],
+"USD|business inventories mom": [
+{
+"d": "2026-12-16",
+"a": "0.7%",
+"f": "0.7%"
+}
+],
+"USD|nahb housing market index": [
+{
+"d": "2026-12-16",
+"a": "24.0",
+"f": "25"
 }
 ]
 }
