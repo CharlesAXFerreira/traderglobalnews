@@ -1,58 +1,6 @@
 {
-"updated": "2026-12-17T23:34:30Z",
+"updated": "2026-12-17T23:50:12Z",
 "events": [
-{
-"t": "2026-12-07T23:50:00Z",
-"cur": "JPY",
-"en": "Bank Lending y/y",
-"imp": 1,
-"f": "5.2%",
-"p": "5.2%",
-"a": "5.1%",
-"src": "ff",
-"allday": false,
-"k": "JPY|bank lending yoy",
-"id": "JPY|bank lending yoy|2026-12-07T23:50:00Z"
-},
-{
-"t": "2026-12-07T23:50:00Z",
-"cur": "JPY",
-"en": "Current Account",
-"imp": 1,
-"f": "2.32T",
-"p": "1.82T",
-"a": "¥1.903B",
-"src": "ff",
-"allday": false,
-"k": "JPY|current account",
-"id": "JPY|current account|2026-12-07T23:50:00Z"
-},
-{
-"t": "2026-12-07T23:50:00Z",
-"cur": "JPY",
-"en": "Final GDP Price Index y/y",
-"imp": 1,
-"f": "2.4%",
-"p": "2.4%",
-"a": "2.5%",
-"src": "ff",
-"allday": false,
-"k": "JPY|final gdp price index yoy",
-"id": "JPY|final gdp price index yoy|2026-12-07T23:50:00Z"
-},
-{
-"t": "2026-12-07T23:50:00Z",
-"cur": "JPY",
-"en": "Final GDP q/q",
-"imp": 1,
-"f": "0.0%",
-"p": "0.0%",
-"a": "-0.2%",
-"src": "ff",
-"allday": false,
-"k": "JPY|final gdp qoq",
-"id": "JPY|final gdp qoq|2026-12-07T23:50:00Z"
-},
 {
 "t": "2026-12-08T00:01:00Z",
 "cur": "GBP",
