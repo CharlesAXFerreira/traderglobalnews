@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-17T00:32:31Z",
+"updated": "2026-12-17T05:01:12Z",
 "events": [
-{
-"t": "2026-12-07T05:00:00Z",
-"cur": "JPY",
-"en": "Leading Indicators",
-"imp": 1,
-"f": "117.0%",
-"p": "116.4%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "JPY|leading indicators",
-"id": "JPY|leading indicators|2026-12-07T05:00:00Z"
-},
 {
 "t": "2026-12-07T07:00:00Z",
 "cur": "EUR",
