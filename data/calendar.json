@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-17T21:48:31Z",
+"updated": "2026-12-17T23:34:30Z",
 "events": [
-{
-"t": "2026-12-07T23:30:00Z",
-"cur": "JPY",
-"en": "Average Cash Earnings y/y",
-"imp": 1,
-"f": "3.8%",
-"p": "4.6%",
-"a": "3.6%",
-"src": "ff",
-"allday": false,
-"k": "JPY|average cash earnings yoy",
-"id": "JPY|average cash earnings yoy|2026-12-07T23:30:00Z"
-},
-{
-"t": "2026-12-07T23:30:00Z",
-"cur": "JPY",
-"en": "Household Spending y/y",
-"imp": 1,
-"f": "-2.1%",
-"p": "-6.8%",
-"a": "-1.4%",
-"src": "ff",
-"allday": false,
-"k": "JPY|household spending yoy",
-"id": "JPY|household spending yoy|2026-12-07T23:30:00Z"
-},
 {
 "t": "2026-12-07T23:50:00Z",
 "cur": "JPY",
@@ -2661,7 +2635,7 @@
 "imp": 1,
 "f": "2.6%",
 "p": "2.2%",
-"a": "",
+"a": "2.6%",
 "src": "ff",
 "allday": false,
 "k": "JPY|national core cpi yoy",
@@ -4625,6 +4599,13 @@
 "d": "2026-12-17",
 "a": "NZ$-1341.0B",
 "f": "-1630M"
+}
+],
+"JPY|national core cpi yoy": [
+{
+"d": "2026-12-17",
+"a": "2.6%",
+"f": "2.6%"
 }
 ]
 }
