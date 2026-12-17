@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-17T09:30:15Z",
+"updated": "2026-12-17T10:01:33Z",
 "events": [
-{
-"t": "2026-12-07T10:00:00Z",
-"cur": "EUR",
-"en": "Final Employment Change q/q",
-"imp": 1,
-"f": "0.0%",
-"p": "0.0%",
-"a": "0.0%",
-"src": "ff",
-"allday": false,
-"k": "EUR|final employment change qoq",
-"id": "EUR|final employment change qoq|2026-12-07T10:00:00Z"
-},
-{
-"t": "2026-12-07T10:00:00Z",
-"cur": "EUR",
-"en": "Revised GDP q/q",
-"imp": 1,
-"f": "0.4%",
-"p": "0.4%",
-"a": "0.4%",
-"src": "ff",
-"allday": false,
-"k": "EUR|revised gdp qoq",
-"id": "EUR|revised gdp qoq|2026-12-07T10:00:00Z"
-},
 {
 "t": "2026-12-07T10:30:00Z",
 "cur": "GBP",
@@ -2453,7 +2427,7 @@
 "imp": 1,
 "f": "2.4%",
 "p": "2.4%",
-"a": "",
+"a": "2.4%",
 "src": "ff",
 "allday": false,
 "k": "EUR|final core cpi yoy",
@@ -2466,7 +2440,7 @@
 "imp": 1,
 "f": "3.7%",
 "p": "3.7%",
-"a": "",
+"a": "104.12",
 "src": "ff",
 "allday": false,
 "k": "EUR|final cpi yoy",
@@ -4659,6 +4633,20 @@
 "d": "2026-12-17",
 "a": "90.7",
 "f": "90.9"
+}
+],
+"EUR|final core cpi yoy": [
+{
+"d": "2026-12-17",
+"a": "2.4%",
+"f": "2.4%"
+}
+],
+"EUR|final cpi yoy": [
+{
+"d": "2026-12-17",
+"a": "104.12",
+"f": "3.7%"
 }
 ]
 }
