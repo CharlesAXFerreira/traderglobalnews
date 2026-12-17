@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16T21:49:57Z",
+"updated": "2026-12-17T00:01:13Z",
 "events": [
 {
 "t": "2026-12-07T00:29:00Z",
@@ -3149,6 +3149,19 @@
 "ref": "11/2026",
 "k": "BRL|taxa de desemprego pnad contínua",
 "id": "BRL|taxa de desemprego pnad contínua|2026-12-29T12:00:00Z"
+},
+{
+"t": "2027-01-07T12:00:00Z",
+"cur": "BRL",
+"en": "",
+"pt": "Produção industrial (PIM)",
+"imp": 2,
+"f": "",
+"p": "",
+"a": "",
+"src": "ibge",
+"k": "BRL|produção industrial pim",
+"id": "BRL|produção industrial pim|2027-01-07T12:00:00Z"
 }
 ],
 "hist": {
