@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-17T10:32:57Z",
+"updated": "2026-12-17T11:30:13Z",
 "events": [
-{
-"t": "2026-12-07T11:30:00Z",
-"cur": "GBP",
-"en": "MPC Member Ramsden Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|mpc member ramsden speaks",
-"id": "GBP|mpc member ramsden speaks|2026-12-07T11:30:00Z"
-},
 {
 "t": "2026-12-07T13:30:00Z",
 "cur": "EUR",
