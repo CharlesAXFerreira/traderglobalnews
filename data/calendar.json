@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-17T00:06:27Z",
+"updated": "2026-12-17T00:32:31Z",
 "events": [
-{
-"t": "2026-12-07T00:29:00Z",
-"cur": "AUD",
-"en": "ANZ Job Advertisements m/m",
-"imp": 1,
-"f": "-0.7",
-"p": "2.2%",
-"a": "3.2",
-"src": "ff",
-"allday": false,
-"k": "AUD|anz job advertisements mom",
-"id": "AUD|anz job advertisements mom|2026-12-07T00:29:00Z"
-},
-{
-"t": "2026-12-07T00:30:00Z",
-"cur": "AUD",
-"en": "ANZ Job Advertisements m/m",
-"imp": 1,
-"f": "-0.7",
-"p": "4.1%",
-"a": "3.2",
-"src": "ff",
-"allday": false,
-"k": "AUD|anz job advertisements mom",
-"id": "AUD|anz job advertisements mom|2026-12-07T00:30:00Z"
-},
 {
 "t": "2026-12-07T05:00:00Z",
 "cur": "JPY",
@@ -2518,7 +2492,7 @@
 "imp": 3,
 "f": "21.5K",
 "p": "-43.5K",
-"a": "",
+"a": "17.9K",
 "src": "ff",
 "allday": false,
 "k": "AUD|employment change",
@@ -2531,7 +2505,7 @@
 "imp": 3,
 "f": "4.9%",
 "p": "4.9%",
-"a": "",
+"a": "4.8%",
 "src": "ff",
 "allday": false,
 "k": "AUD|unemployment rate",
@@ -4755,6 +4729,20 @@
 "d": "2026-12-17",
 "a": "4.8%",
 "f": "5.2%"
+}
+],
+"AUD|employment change": [
+{
+"d": "2026-12-17",
+"a": "17.9K",
+"f": "21.5K"
+}
+],
+"AUD|unemployment rate": [
+{
+"d": "2026-12-17",
+"a": "4.8%",
+"f": "4.9%"
 }
 ]
 }
