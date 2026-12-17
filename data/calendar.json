@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-17T13:34:07Z",
+"updated": "2026-12-17T13:44:21Z",
 "events": [
 {
 "t": "2026-12-07T20:00:00Z",
@@ -2540,19 +2540,6 @@
 {
 "t": "2026-12-17T13:30:00Z",
 "cur": "CAD",
-"en": "NHPI m/m",
-"imp": 1,
-"f": "-0.1%",
-"p": "-0.2%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CAD|nhpi mom",
-"id": "CAD|nhpi mom|2026-12-17T13:30:00Z"
-},
-{
-"t": "2026-12-17T13:30:00Z",
-"cur": "CAD",
 "en": "RMPI m/m",
 "imp": 1,
 "f": "-2.3%",
@@ -2627,6 +2614,19 @@
 "allday": false,
 "k": "EUR|ecb press conference",
 "id": "EUR|ecb press conference|2026-12-17T13:45:00Z"
+},
+{
+"t": "2026-12-17T14:35:00Z",
+"cur": "CAD",
+"en": "NHPI m/m",
+"imp": 1,
+"f": "-0.1%",
+"p": "-0.2%",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "CAD|nhpi mom",
+"id": "CAD|nhpi mom|2026-12-17T14:35:00Z"
 },
 {
 "t": "2026-12-17T15:00:00Z",
