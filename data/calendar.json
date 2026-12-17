@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-17T20:04:15Z",
+"updated": "2026-12-17T21:48:31Z",
 "events": [
-{
-"t": "2026-12-07T21:45:00Z",
-"cur": "NZD",
-"en": "Manufacturing Sales q/q",
-"imp": 1,
-"f": "-",
-"p": "3.1%",
-"a": "0%",
-"src": "ff",
-"allday": false,
-"k": "NZD|manufacturing sales qoq",
-"id": "NZD|manufacturing sales qoq|2026-12-07T21:45:00Z"
-},
 {
 "t": "2026-12-07T23:30:00Z",
 "cur": "JPY",
@@ -2661,7 +2648,7 @@
 "imp": 1,
 "f": "-1630M",
 "p": "-2772M",
-"a": "",
+"a": "NZ$-1341.0B",
 "src": "ff",
 "allday": false,
 "k": "NZD|trade balance",
@@ -4631,6 +4618,13 @@
 "d": "2026-12-17",
 "a": "-0.6%",
 "f": "0.2%"
+}
+],
+"NZD|trade balance": [
+{
+"d": "2026-12-17",
+"a": "NZ$-1341.0B",
+"f": "-1630M"
 }
 ]
 }
