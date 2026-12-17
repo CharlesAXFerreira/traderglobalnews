@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-17T05:01:12Z",
+"updated": "2026-12-17T07:04:42Z",
 "events": [
-{
-"t": "2026-12-07T07:00:00Z",
-"cur": "EUR",
-"en": "German Factory Orders m/m",
-"imp": 1,
-"f": "0.9%",
-"p": "4.4%",
-"a": "-3.1%",
-"src": "ff",
-"allday": false,
-"k": "EUR|german factory orders mom",
-"id": "EUR|german factory orders mom|2026-12-07T07:00:00Z"
-},
-{
-"t": "2026-12-07T07:04:00Z",
-"cur": "GBP",
-"en": "Lloyds HPI m/m",
-"imp": 1,
-"f": "0.2%",
-"p": "-0.6%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|lloyds hpi mom",
-"id": "GBP|lloyds hpi mom|2026-12-07T07:04:00Z"
-},
 {
 "t": "2026-12-07T08:00:00Z",
 "cur": "CHF",
