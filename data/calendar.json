@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-17T11:30:13Z",
+"updated": "2026-12-17T13:34:07Z",
 "events": [
-{
-"t": "2026-12-07T13:30:00Z",
-"cur": "EUR",
-"en": "ECB President-Designate Hernandez de Cos Speaks",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|ecb president designate hernandez de cos speaks",
-"id": "EUR|ecb president designate hernandez de cos speaks|2026-12-07T13:30:00Z"
-},
 {
 "t": "2026-12-07T20:00:00Z",
 "cur": "USD",
@@ -2518,7 +2505,7 @@
 "imp": 2,
 "f": "12.3",
 "p": "6.3",
-"a": "",
+"a": "35.1",
 "src": "ff",
 "allday": false,
 "k": "USD|philly fed manufacturing index",
@@ -2531,7 +2518,7 @@
 "imp": 1,
 "f": "15.48B",
 "p": "19.46B",
-"a": "",
+"a": "C$28.8B",
 "src": "ff",
 "allday": false,
 "k": "CAD|foreign securities purchases",
@@ -2570,7 +2557,7 @@
 "imp": 1,
 "f": "-2.3%",
 "p": "-1.0%",
-"a": "",
+"a": "-7.2%",
 "src": "ff",
 "allday": false,
 "k": "CAD|rmpi mom",
@@ -2583,7 +2570,7 @@
 "imp": 1,
 "f": "1.31M",
 "p": "1.30M",
-"a": "",
+"a": "1.191M",
 "src": "ff",
 "allday": false,
 "k": "USD|building permits",
@@ -2596,7 +2583,7 @@
 "imp": 1,
 "f": "1.26M",
 "p": "1.31M",
-"a": "",
+"a": "1.191M",
 "src": "ff",
 "allday": false,
 "k": "USD|housing starts",
@@ -2609,7 +2596,7 @@
 "imp": 1,
 "f": "-0.4%",
 "p": "1.1%",
-"a": "",
+"a": "0.8%",
 "src": "ff",
 "allday": false,
 "k": "USD|import prices mom",
@@ -4621,6 +4608,48 @@
 "d": "2026-12-17",
 "a": "104.12",
 "f": "3.7%"
+}
+],
+"CAD|foreign securities purchases": [
+{
+"d": "2026-12-17",
+"a": "C$28.8B",
+"f": "15.48B"
+}
+],
+"CAD|rmpi mom": [
+{
+"d": "2026-12-17",
+"a": "-7.2%",
+"f": "-2.3%"
+}
+],
+"USD|philly fed manufacturing index": [
+{
+"d": "2026-12-17",
+"a": "35.1",
+"f": "12.3"
+}
+],
+"USD|building permits": [
+{
+"d": "2026-12-17",
+"a": "1.191M",
+"f": "1.31M"
+}
+],
+"USD|housing starts": [
+{
+"d": "2026-12-17",
+"a": "1.191M",
+"f": "1.26M"
+}
+],
+"USD|import prices mom": [
+{
+"d": "2026-12-17",
+"a": "0.8%",
+"f": "-0.4%"
 }
 ]
 }
