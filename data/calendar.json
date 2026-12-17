@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-17T07:04:42Z",
+"updated": "2026-12-17T08:01:52Z",
 "events": [
-{
-"t": "2026-12-07T08:00:00Z",
-"cur": "CHF",
-"en": "Foreign Currency Reserves",
-"imp": 1,
-"f": "CHF750.0B",
-"p": "759B",
-"a": "CHF765.7B",
-"src": "ff",
-"allday": false,
-"k": "CHF|foreign currency reserves",
-"id": "CHF|foreign currency reserves|2026-12-07T08:00:00Z"
-},
-{
-"t": "2026-12-07T08:00:00Z",
-"cur": "CHF",
-"en": "Unemployment Rate",
-"imp": 1,
-"f": "3.1%",
-"p": "3.1%",
-"a": "3.1%",
-"src": "ff",
-"allday": false,
-"k": "CHF|unemployment rate",
-"id": "CHF|unemployment rate|2026-12-07T08:00:00Z"
-},
 {
 "t": "2026-12-07T09:15:00Z",
 "cur": "GBP",
