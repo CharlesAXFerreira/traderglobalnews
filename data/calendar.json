@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-17T15:01:54Z",
+"updated": "2026-12-17T20:04:15Z",
 "events": [
-{
-"t": "2026-12-07T20:00:00Z",
-"cur": "USD",
-"en": "Consumer Credit m/m",
-"imp": 1,
-"f": "12.6B",
-"p": "27.8B",
-"a": "$6.15B",
-"src": "ff",
-"allday": false,
-"k": "USD|consumer credit mom",
-"id": "USD|consumer credit mom|2026-12-07T20:00:00Z"
-},
 {
 "t": "2026-12-07T21:45:00Z",
 "cur": "NZD",
