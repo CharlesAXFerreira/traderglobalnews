@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-18T01:29:25Z",
+"updated": "2026-12-18T02:32:03Z",
 "events": [
-{
-"t": "2026-12-08T02:30:00Z",
-"cur": "CNY",
-"en": "Trade Balance",
-"imp": 1,
-"f": "810B",
-"p": "713B",
-"a": "$117.54B",
-"src": "ff",
-"allday": false,
-"k": "CNY|trade balance",
-"id": "CNY|trade balance|2026-12-08T02:30:00Z"
-},
-{
-"t": "2026-12-08T02:30:00Z",
-"cur": "CNY",
-"en": "USD-Denominated Trade Balance",
-"imp": 1,
-"f": "120.4B",
-"p": "105.3B",
-"a": "$117.54B",
-"src": "ff",
-"allday": false,
-"k": "CNY|usd denominated trade balance",
-"id": "CNY|usd denominated trade balance|2026-12-08T02:30:00Z"
-},
 {
 "t": "2026-12-08T03:30:00Z",
 "cur": "AUD",
