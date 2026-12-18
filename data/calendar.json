@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-18T09:05:05Z",
+"updated": "2026-12-18T10:02:21Z",
 "events": [
-{
-"t": "2026-12-08T10:02:00Z",
-"cur": "GBP",
-"en": "10-y Bond Auction",
-"imp": 1,
-"f": "",
-"p": "5.27|3.4",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|10 y bond auction",
-"id": "GBP|10 y bond auction|2026-12-08T10:02:00Z"
-},
 {
 "t": "2026-12-08T11:00:00Z",
 "cur": "USD",
