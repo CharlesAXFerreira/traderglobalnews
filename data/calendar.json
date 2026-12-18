@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-18T21:30:51Z",
+"updated": "2026-12-18T23:51:27Z",
 "events": [
-{
-"t": "2026-12-08T23:50:00Z",
-"cur": "JPY",
-"en": "M2 Money Stock y/y",
-"imp": 1,
-"f": "1.7%",
-"p": "1.7%",
-"a": "1.5%",
-"src": "ff",
-"allday": false,
-"k": "JPY|m2 money stock yoy",
-"id": "JPY|m2 money stock yoy|2026-12-08T23:50:00Z"
-},
 {
 "t": "2026-12-09T01:00:00Z",
 "cur": "NZD",
