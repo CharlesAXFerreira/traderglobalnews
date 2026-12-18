@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-18T12:02:59Z",
+"updated": "2026-12-18T13:15:42Z",
 "events": [
-{
-"t": "2026-12-08T13:14:00Z",
-"cur": "USD",
-"en": "ADP Weekly Employment Change",
-"imp": 1,
-"f": "",
-"p": "21.0K",
-"a": "9.0K",
-"src": "ff",
-"allday": false,
-"k": "USD|adp weekly employment change",
-"id": "USD|adp weekly employment change|2026-12-08T13:14:00Z"
-},
-{
-"t": "2026-12-08T13:15:00Z",
-"cur": "USD",
-"en": "ADP Weekly Employment Change",
-"imp": 1,
-"f": "",
-"p": "16.5K",
-"a": "9.0K",
-"src": "ff",
-"allday": false,
-"k": "USD|adp weekly employment change",
-"id": "USD|adp weekly employment change|2026-12-08T13:15:00Z"
-},
 {
 "t": "2026-12-08T13:30:00Z",
 "cur": "CAD",
