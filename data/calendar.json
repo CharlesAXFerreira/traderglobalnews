@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-18T00:05:58Z",
+"updated": "2026-12-18T00:32:04Z",
 "events": [
-{
-"t": "2026-12-08T00:30:00Z",
-"cur": "AUD",
-"en": "NAB Business Confidence",
-"imp": 1,
-"f": "-14.0",
-"p": "-15",
-"a": "-19.0",
-"src": "ff",
-"allday": false,
-"k": "AUD|nab business confidence",
-"id": "AUD|nab business confidence|2026-12-08T00:30:00Z"
-},
 {
 "t": "2026-12-08T02:30:00Z",
 "cur": "CNY",
