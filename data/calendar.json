@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-18T02:32:03Z",
+"updated": "2026-12-18T03:34:55Z",
 "events": [
-{
-"t": "2026-12-08T03:30:00Z",
-"cur": "AUD",
-"en": "Cash Rate",
-"imp": 3,
-"f": "4.85%",
-"p": "4.85%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "AUD|cash rate",
-"id": "AUD|cash rate|2026-12-08T03:30:00Z"
-},
-{
-"t": "2026-12-08T03:30:00Z",
-"cur": "AUD",
-"en": "RBA Rate Statement",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "AUD|rba rate statement",
-"id": "AUD|rba rate statement|2026-12-08T03:30:00Z"
-},
 {
 "t": "2026-12-08T03:35:00Z",
 "cur": "JPY",
