@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-18T11:00:26Z",
+"updated": "2026-12-18T12:02:59Z",
 "events": [
-{
-"t": "2026-12-08T12:00:00Z",
-"cur": "BRL",
-"en": "",
-"pt": "Vendas no varejo (PMC)",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ibge",
-"k": "BRL|vendas no varejo pmc",
-"id": "BRL|vendas no varejo pmc|2026-12-08T12:00:00Z"
-},
 {
 "t": "2026-12-08T13:14:00Z",
 "cur": "USD",
