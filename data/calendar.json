@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-18T13:31:34Z",
+"updated": "2026-12-18T14:34:08Z",
 "events": [
-{
-"t": "2026-12-08T14:30:00Z",
-"cur": "USD",
-"en": "Treasury Sec Bessent Speaks",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|treasury sec bessent speaks",
-"id": "USD|treasury sec bessent speaks|2026-12-08T14:30:00Z"
-},
 {
 "t": "2026-12-08T18:01:00Z",
 "cur": "USD",
