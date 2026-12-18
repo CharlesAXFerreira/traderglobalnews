@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-18T03:40:09Z",
+"updated": "2026-12-18T03:45:22Z",
 "events": [
 {
 "t": "2026-12-08T04:30:00Z",
@@ -2525,7 +2525,7 @@
 "id": "GBP|gfk consumer confidence|2026-12-18T00:01:00Z"
 },
 {
-"t": "2026-12-18T03:30:00Z",
+"t": "2026-12-18T02:53:00Z",
 "cur": "JPY",
 "en": "BOJ Policy Rate",
 "imp": 3,
@@ -2535,10 +2535,10 @@
 "src": "ff",
 "allday": false,
 "k": "JPY|boj policy rate",
-"id": "JPY|boj policy rate|2026-12-18T03:30:00Z"
+"id": "JPY|boj policy rate|2026-12-18T02:53:00Z"
 },
 {
-"t": "2026-12-18T03:30:00Z",
+"t": "2026-12-18T02:53:00Z",
 "cur": "JPY",
 "en": "Monetary Policy Statement",
 "imp": 3,
@@ -2548,7 +2548,7 @@
 "src": "ff",
 "allday": false,
 "k": "JPY|monetary policy statement",
-"id": "JPY|monetary policy statement|2026-12-18T03:30:00Z"
+"id": "JPY|monetary policy statement|2026-12-18T02:53:00Z"
 },
 {
 "t": "2026-12-18T06:30:00Z",
