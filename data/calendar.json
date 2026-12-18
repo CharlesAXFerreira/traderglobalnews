@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-18T04:32:58Z",
+"updated": "2026-12-18T05:05:03Z",
 "events": [
-{
-"t": "2026-12-08T05:00:00Z",
-"cur": "JPY",
-"en": "Economy Watchers Sentiment",
-"imp": 1,
-"f": "45.7",
-"p": "46.1",
-"a": "45.7",
-"src": "ff",
-"allday": false,
-"k": "JPY|economy watchers sentiment",
-"id": "JPY|economy watchers sentiment|2026-12-08T05:00:00Z"
-},
 {
 "t": "2026-12-08T07:00:00Z",
 "cur": "EUR",
