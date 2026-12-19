@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-19T16:04:32Z",
+"updated": "2026-12-19T18:04:40Z",
 "events": [
-{
-"t": "2026-12-09T18:00:00Z",
-"cur": "EUR",
-"en": "German Buba President Nagel Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|german buba president nagel speaks",
-"id": "EUR|german buba president nagel speaks|2026-12-09T18:00:00Z"
-},
 {
 "t": "2026-12-09T19:00:00Z",
 "cur": "USD",
