@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-19T15:01:55Z",
+"updated": "2026-12-19T15:33:13Z",
 "events": [
-{
-"t": "2026-12-09T15:30:00Z",
-"cur": "CAD",
-"en": "BOC Press Conference",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CAD|boc press conference",
-"id": "CAD|boc press conference|2026-12-09T15:30:00Z"
-},
-{
-"t": "2026-12-09T15:30:00Z",
-"cur": "USD",
-"en": "Crude Oil Inventories",
-"imp": 1,
-"f": "1.5M",
-"p": "3.3M",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|crude oil inventories",
-"id": "USD|crude oil inventories|2026-12-09T15:30:00Z"
-},
 {
 "t": "2026-12-09T18:00:00Z",
 "cur": "EUR",
