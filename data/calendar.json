@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-19T19:33:13Z",
+"updated": "2026-12-19T21:35:09Z",
 "events": [
-{
-"t": "2026-12-09T21:30:00Z",
-"cur": "BRL",
-"en": "",
-"pt": "Decisão de juros do Copom (Selic)",
-"imp": 3,
-"f": "",
-"p": "13.75%",
-"a": "13.75%",
-"src": "bcb",
-"k": "BRL|decisão de juros do copom selic",
-"id": "BRL|decisão de juros do copom selic|2026-12-09T21:30:00Z"
-},
 {
 "t": "2026-12-09T21:45:00Z",
 "cur": "NZD",
