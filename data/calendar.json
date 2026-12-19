@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-19T19:01:59Z",
+"updated": "2026-12-19T19:33:13Z",
 "events": [
-{
-"t": "2026-12-09T19:30:00Z",
-"cur": "USD",
-"en": "FOMC Press Conference",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc press conference",
-"id": "USD|fomc press conference|2026-12-09T19:30:00Z"
-},
 {
 "t": "2026-12-09T21:30:00Z",
 "cur": "BRL",
