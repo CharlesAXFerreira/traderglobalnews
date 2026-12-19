@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-19T02:14:38Z",
+"updated": "2026-12-19T06:04:19Z",
 "events": [
-{
-"t": "2026-12-09T06:00:00Z",
-"cur": "JPY",
-"en": "Prelim Machine Tool Orders y/y",
-"imp": 1,
-"f": "45.2%",
-"p": "42.5%",
-"a": "46.2%",
-"src": "ff",
-"allday": false,
-"k": "JPY|prelim machine tool orders yoy",
-"id": "JPY|prelim machine tool orders yoy|2026-12-09T06:00:00Z"
-},
 {
 "t": "2026-12-09T07:00:00Z",
 "cur": "EUR",
