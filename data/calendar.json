@@ -1,45 +1,6 @@
 {
-"updated": "2026-12-19T18:04:40Z",
+"updated": "2026-12-19T19:01:59Z",
 "events": [
-{
-"t": "2026-12-09T19:00:00Z",
-"cur": "USD",
-"en": "Federal Funds Rate",
-"imp": 3,
-"f": "4.25%",
-"p": "4.00%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|federal funds rate",
-"id": "USD|federal funds rate|2026-12-09T19:00:00Z"
-},
-{
-"t": "2026-12-09T19:00:00Z",
-"cur": "USD",
-"en": "FOMC Economic Projections",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc economic projections",
-"id": "USD|fomc economic projections|2026-12-09T19:00:00Z"
-},
-{
-"t": "2026-12-09T19:00:00Z",
-"cur": "USD",
-"en": "FOMC Statement",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc statement",
-"id": "USD|fomc statement|2026-12-09T19:00:00Z"
-},
 {
 "t": "2026-12-09T19:30:00Z",
 "cur": "USD",
