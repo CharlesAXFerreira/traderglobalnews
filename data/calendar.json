@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-19T21:35:09Z",
+"updated": "2026-12-19T21:45:41Z",
 "events": [
-{
-"t": "2026-12-09T21:45:00Z",
-"cur": "NZD",
-"en": "Visitor Arrivals m/m",
-"imp": 1,
-"f": "-",
-"p": "2.6%",
-"a": "2,810",
-"src": "ff",
-"allday": false,
-"k": "NZD|visitor arrivals mom",
-"id": "NZD|visitor arrivals mom|2026-12-09T21:45:00Z"
-},
 {
 "t": "2026-12-09T23:50:00Z",
 "cur": "JPY",
