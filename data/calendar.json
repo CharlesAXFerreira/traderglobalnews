@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-19T14:46:17Z",
+"updated": "2026-12-19T15:01:55Z",
 "events": [
-{
-"t": "2026-12-09T15:00:00Z",
-"cur": "USD",
-"en": "Existing Home Sales",
-"imp": 1,
-"f": "3.65M",
-"p": "3.75M",
-"a": "-6.2%",
-"src": "ff",
-"allday": false,
-"k": "USD|existing home sales",
-"id": "USD|existing home sales|2026-12-09T15:00:00Z"
-},
-{
-"t": "2026-12-09T15:00:00Z",
-"cur": "USD",
-"en": "Final Wholesale Inventories m/m",
-"imp": 1,
-"f": "0.8%",
-"p": "0.9%",
-"a": "1.0%",
-"src": "ff",
-"allday": false,
-"k": "USD|final wholesale inventories mom",
-"id": "USD|final wholesale inventories mom|2026-12-09T15:00:00Z"
-},
 {
 "t": "2026-12-09T15:30:00Z",
 "cur": "CAD",
