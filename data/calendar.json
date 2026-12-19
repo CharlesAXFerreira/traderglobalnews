@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-19T13:30:07Z",
+"updated": "2026-12-19T14:46:17Z",
 "events": [
-{
-"t": "2026-12-09T14:45:00Z",
-"cur": "CAD",
-"en": "BOC Rate Statement",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CAD|boc rate statement",
-"id": "CAD|boc rate statement|2026-12-09T14:45:00Z"
-},
-{
-"t": "2026-12-09T14:45:00Z",
-"cur": "CAD",
-"en": "Overnight Rate",
-"imp": 3,
-"f": "2.75%",
-"p": "2.50%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CAD|overnight rate",
-"id": "CAD|overnight rate|2026-12-09T14:45:00Z"
-},
 {
 "t": "2026-12-09T15:00:00Z",
 "cur": "USD",
