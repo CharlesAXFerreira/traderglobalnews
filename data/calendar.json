@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-20T08:34:12Z",
+"updated": "2026-12-20T09:05:07Z",
 "events": [
-{
-"t": "2026-12-10T09:00:00Z",
-"cur": "CHF",
-"en": "SNB Press Conference",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CHF|snb press conference",
-"id": "CHF|snb press conference|2026-12-10T09:00:00Z"
-},
 {
 "t": "2026-12-10T10:15:00Z",
 "cur": "EUR",
