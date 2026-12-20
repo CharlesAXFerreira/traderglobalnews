@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-20T16:30:16Z",
+"updated": "2026-12-20T18:03:45Z",
 "events": [
-{
-"t": "2026-12-10T18:01:00Z",
-"cur": "USD",
-"en": "30-y Bond Auction",
-"imp": 1,
-"f": "",
-"p": "5.44|2.4",
-"a": "5.3%",
-"src": "ff",
-"allday": false,
-"k": "USD|30 y bond auction",
-"id": "USD|30 y bond auction|2026-12-10T18:01:00Z"
-},
 {
 "t": "2026-12-10T18:58:00Z",
 "cur": "USD",
