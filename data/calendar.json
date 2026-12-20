@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-20T09:05:07Z",
+"updated": "2026-12-20T10:16:46Z",
 "events": [
-{
-"t": "2026-12-10T10:15:00Z",
-"cur": "EUR",
-"en": "Eurogroup Meetings",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|eurogroup meetings",
-"id": "EUR|eurogroup meetings|2026-12-10T10:15:00Z"
-},
 {
 "t": "2026-12-10T12:00:00Z",
 "cur": "BRL",
