@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-20T07:00:53Z",
+"updated": "2026-12-20T08:34:12Z",
 "events": [
-{
-"t": "2026-12-10T08:30:00Z",
-"cur": "CHF",
-"en": "SNB Monetary Policy Assessment",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CHF|snb monetary policy assessment",
-"id": "CHF|snb monetary policy assessment|2026-12-10T08:30:00Z"
-},
-{
-"t": "2026-12-10T08:30:00Z",
-"cur": "CHF",
-"en": "SNB Policy Rate",
-"imp": 3,
-"f": "0.00%",
-"p": "0.00%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CHF|snb policy rate",
-"id": "CHF|snb policy rate|2026-12-10T08:30:00Z"
-},
 {
 "t": "2026-12-10T09:00:00Z",
 "cur": "CHF",
