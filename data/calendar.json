@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-20T19:01:02Z",
+"updated": "2026-12-20T21:30:56Z",
 "events": [
-{
-"t": "2026-12-10T21:30:00Z",
-"cur": "AUD",
-"en": "Mid-Year Economic and Fiscal Outlook",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "AUD|mid year economic and fiscal outlook",
-"id": "AUD|mid year economic and fiscal outlook|2026-12-10T21:30:00Z"
-},
-{
-"t": "2026-12-10T21:30:00Z",
-"cur": "NZD",
-"en": "BusinessNZ Manufacturing Index",
-"imp": 1,
-"f": "",
-"p": "54.9",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|businessnz manufacturing index",
-"id": "NZD|businessnz manufacturing index|2026-12-10T21:30:00Z"
-},
 {
 "t": "2026-12-11T07:00:00Z",
 "cur": "GBP",
