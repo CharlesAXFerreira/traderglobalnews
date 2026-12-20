@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-20T10:16:46Z",
+"updated": "2026-12-20T12:04:26Z",
 "events": [
-{
-"t": "2026-12-10T12:00:00Z",
-"cur": "BRL",
-"en": "",
-"pt": "Volume de serviços (PMS)",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ibge",
-"k": "BRL|volume de serviços pms",
-"id": "BRL|volume de serviços pms|2026-12-10T12:00:00Z"
-},
 {
 "t": "2026-12-10T13:30:00Z",
 "cur": "USD",
