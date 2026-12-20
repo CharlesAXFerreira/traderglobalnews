@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-19T23:51:46Z",
+"updated": "2026-12-20T00:02:19Z",
 "events": [
-{
-"t": "2026-12-10T00:01:00Z",
-"cur": "GBP",
-"en": "RICS House Price Balance",
-"imp": 1,
-"f": "-37%",
-"p": "-36%",
-"a": "-41.0%",
-"src": "ff",
-"allday": false,
-"k": "GBP|rics house price balance",
-"id": "GBP|rics house price balance|2026-12-10T00:01:00Z"
-},
 {
 "t": "2026-12-10T07:00:00Z",
 "cur": "EUR",
