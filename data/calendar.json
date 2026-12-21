@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-21T09:00:36Z",
+"updated": "2026-12-21T09:31:44Z",
 "events": [
-{
-"t": "2026-12-11T09:30:00Z",
-"cur": "GBP",
-"en": "Consumer Inflation Expectations",
-"imp": 1,
-"f": "",
-"p": "3.2%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|consumer inflation expectations",
-"id": "GBP|consumer inflation expectations|2026-12-11T09:30:00Z"
-},
 {
 "t": "2026-12-11T10:00:00Z",
 "cur": "EUR",
