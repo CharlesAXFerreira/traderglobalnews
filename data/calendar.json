@@ -1,33 +1,6 @@
 {
-"updated": "2026-12-21T10:44:30Z",
+"updated": "2026-12-21T12:02:39Z",
 "events": [
-{
-"t": "2026-12-11T12:00:00Z",
-"cur": "BRL",
-"en": "",
-"pt": "IPCA, inflação ao consumidor (mensal)",
-"imp": 3,
-"f": "",
-"p": "0.14%",
-"a": "0.36%",
-"src": "ibge",
-"ref": "11/2026",
-"k": "BRL|ipca inflação ao consumidor mensal",
-"id": "BRL|ipca inflação ao consumidor mensal|2026-12-11T12:00:00Z"
-},
-{
-"t": "2026-12-11T12:00:00Z",
-"cur": "BRL",
-"en": "",
-"pt": "INPC (mensal)",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ibge",
-"k": "BRL|inpc mensal",
-"id": "BRL|inpc mensal|2026-12-11T12:00:00Z"
-},
 {
 "t": "2026-12-11T13:30:00Z",
 "cur": "CAD",
