@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-21T19:04:53Z",
+"updated": "2026-12-21T19:15:28Z",
 "events": [
-{
-"t": "2026-12-11T19:15:00Z",
-"cur": "USD",
-"en": "FOMC Member Cook Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc member cook speaks",
-"id": "USD|fomc member cook speaks|2026-12-11T19:15:00Z"
-},
 {
 "t": "2026-12-13T21:30:00Z",
 "cur": "NZD",
