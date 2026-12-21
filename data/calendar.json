@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-21T13:33:37Z",
+"updated": "2026-12-21T14:41:14Z",
 "events": [
-{
-"t": "2026-12-11T14:40:00Z",
-"cur": "USD",
-"en": "FOMC Member Barkin Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc member barkin speaks",
-"id": "USD|fomc member barkin speaks|2026-12-11T14:40:00Z"
-},
-{
-"t": "2026-12-11T14:40:00Z",
-"cur": "USD",
-"en": "FOMC Member Goolsbee Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc member goolsbee speaks",
-"id": "USD|fomc member goolsbee speaks|2026-12-11T14:40:00Z"
-},
 {
 "t": "2026-12-11T15:30:00Z",
 "cur": "AUD",
