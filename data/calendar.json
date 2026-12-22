@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T19:15:28Z",
+"updated": "2026-12-22T00:03:03Z",
 "events": [
 {
 "t": "2026-12-13T21:30:00Z",
@@ -2394,6 +2394,33 @@
 "src": "ibge",
 "k": "BRL|produção industrial pim",
 "id": "BRL|produção industrial pim|2027-01-07T12:00:00Z"
+},
+{
+"t": "2027-01-12T12:00:00Z",
+"cur": "BRL",
+"en": "",
+"pt": "IPCA, inflação ao consumidor (mensal)",
+"imp": 3,
+"f": "",
+"p": "0.36%",
+"a": "",
+"src": "ibge",
+"ref": "12/2026",
+"k": "BRL|ipca inflação ao consumidor mensal",
+"id": "BRL|ipca inflação ao consumidor mensal|2027-01-12T12:00:00Z"
+},
+{
+"t": "2027-01-12T12:00:00Z",
+"cur": "BRL",
+"en": "",
+"pt": "INPC (mensal)",
+"imp": 1,
+"f": "",
+"p": "",
+"a": "",
+"src": "ibge",
+"k": "BRL|inpc mensal",
+"id": "BRL|inpc mensal|2027-01-12T12:00:00Z"
 }
 ],
 "hist": {
