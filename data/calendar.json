@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22T07:06:11Z",
+"updated": "2026-12-22T07:47:48Z",
 "events": [
 {
 "t": "2026-12-13T21:30:00Z",
@@ -1874,19 +1874,6 @@
 "id": "GBP|revised business investment qoq|2026-12-22T07:00:00Z"
 },
 {
-"t": "2026-12-22T07:02:00Z",
-"cur": "CNY",
-"en": "Foreign Direct Investment ytd/y",
-"imp": 1,
-"f": "",
-"p": "-2.4%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CNY|foreign direct investment ytd y",
-"id": "CNY|foreign direct investment ytd y|2026-12-22T07:02:00Z"
-},
-{
 "t": "2026-12-22T13:15:00Z",
 "cur": "USD",
 "en": "ADP Weekly Employment Change",
@@ -1976,6 +1963,19 @@
 "allday": false,
 "k": "JPY|monetary policy meeting minutes",
 "id": "JPY|monetary policy meeting minutes|2026-12-22T23:50:00Z"
+},
+{
+"t": "2026-12-23T07:02:00Z",
+"cur": "CNY",
+"en": "Foreign Direct Investment ytd/y",
+"imp": 1,
+"f": "",
+"p": "-2.4%",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "CNY|foreign direct investment ytd y",
+"id": "CNY|foreign direct investment ytd y|2026-12-23T07:02:00Z"
 },
 {
 "t": "2026-12-23T09:00:00Z",
