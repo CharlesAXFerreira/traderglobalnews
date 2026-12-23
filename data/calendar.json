@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T07:00:47Z",
+"updated": "2026-12-23T07:47:42Z",
 "events": [
 {
 "t": "2026-12-13T21:30:00Z",
@@ -1978,19 +1978,6 @@
 "id": "EUR|german import prices mom|2026-12-23T07:00:00Z"
 },
 {
-"t": "2026-12-23T07:02:00Z",
-"cur": "CNY",
-"en": "Foreign Direct Investment ytd/y",
-"imp": 1,
-"f": "",
-"p": "-2.4%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CNY|foreign direct investment ytd y",
-"id": "CNY|foreign direct investment ytd y|2026-12-23T07:02:00Z"
-},
-{
 "t": "2026-12-23T09:00:00Z",
 "cur": "CHF",
 "en": "UBS Economic Expectations",
@@ -2198,6 +2185,19 @@
 "allday": false,
 "k": "JPY|boj gov ueda speaks",
 "id": "JPY|boj gov ueda speaks|2026-12-24T01:05:00Z"
+},
+{
+"t": "2026-12-24T07:02:00Z",
+"cur": "CNY",
+"en": "Foreign Direct Investment ytd/y",
+"imp": 1,
+"f": "",
+"p": "-2.4%",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "CNY|foreign direct investment ytd y",
+"id": "CNY|foreign direct investment ytd y|2026-12-24T07:02:00Z"
 },
 {
 "t": "2026-12-24T07:02:00Z",
