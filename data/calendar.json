@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-23T14:18:25Z",
+"updated": "2026-12-23T21:30:58Z",
 "events": [
-{
-"t": "2026-12-13T21:30:00Z",
-"cur": "NZD",
-"en": "BusinessNZ Services Index",
-"imp": 1,
-"f": "",
-"p": "51.7",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|businessnz services index",
-"id": "NZD|businessnz services index|2026-12-13T21:30:00Z"
-},
 {
 "t": "2026-12-13T23:50:00Z",
 "cur": "JPY",
