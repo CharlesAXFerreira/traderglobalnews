@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T13:30:51Z",
+"updated": "2026-12-23T13:46:42Z",
 "events": [
 {
 "t": "2026-12-13T21:30:00Z",
@@ -2109,6 +2109,19 @@
 "id": "USD|personal spending mom|2026-12-23T13:30:00Z"
 },
 {
+"t": "2026-12-23T13:30:00Z",
+"cur": "USD",
+"en": "Unemployment Claims",
+"imp": 1,
+"f": "190K",
+"p": "181K",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "USD|unemployment claims",
+"id": "USD|unemployment claims|2026-12-23T13:30:00Z"
+},
+{
 "t": "2026-12-23T15:00:00Z",
 "cur": "USD",
 "en": "New Home Sales",
@@ -2211,19 +2224,6 @@
 "allday": false,
 "k": "EUR|german bank holiday",
 "id": "EUR|german bank holiday|2026-12-24T07:02:00Z"
-},
-{
-"t": "2026-12-24T13:30:00Z",
-"cur": "USD",
-"en": "Unemployment Claims",
-"imp": 1,
-"f": "190K",
-"p": "181K",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|unemployment claims",
-"id": "USD|unemployment claims|2026-12-24T13:30:00Z"
 },
 {
 "t": "2026-12-24T20:00:00Z",
