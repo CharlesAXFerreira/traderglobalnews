@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T12:43:11Z",
+"updated": "2026-12-23T13:30:51Z",
 "events": [
 {
 "t": "2026-12-13T21:30:00Z",
@@ -2011,7 +2011,7 @@
 "imp": 3,
 "f": "0.2%",
 "p": "-0.3%",
-"a": "",
+"a": "0.2%",
 "src": "ff",
 "allday": false,
 "k": "CAD|gdp mom",
@@ -2024,7 +2024,7 @@
 "imp": 3,
 "f": "0.2%",
 "p": "0.3%",
-"a": "",
+"a": "0.1%",
 "src": "ff",
 "allday": false,
 "k": "USD|core pce price index mom",
@@ -2037,7 +2037,7 @@
 "imp": 3,
 "f": "4.3%",
 "p": "4.3%",
-"a": "",
+"a": "2.4%",
 "src": "ff",
 "allday": false,
 "k": "USD|final gdp qoq",
@@ -2050,7 +2050,7 @@
 "imp": 2,
 "f": "1.9%",
 "p": "1.9%",
-"a": "",
+"a": "4.3%",
 "src": "ff",
 "allday": false,
 "k": "USD|final gdp price index qoq",
@@ -2063,7 +2063,7 @@
 "imp": 1,
 "f": "0.4%",
 "p": "0.5%",
-"a": "",
+"a": "-1.6%",
 "src": "ff",
 "allday": false,
 "k": "USD|core durable goods orders mom",
@@ -2076,7 +2076,7 @@
 "imp": 1,
 "f": "-0.7%",
 "p": "0.2%",
-"a": "",
+"a": "-0.2%",
 "src": "ff",
 "allday": false,
 "k": "USD|durable goods orders mom",
@@ -2089,7 +2089,7 @@
 "imp": 1,
 "f": "0.3%",
 "p": "0.7%",
-"a": "",
+"a": "0.3%",
 "src": "ff",
 "allday": false,
 "k": "USD|personal income mom",
@@ -2102,7 +2102,7 @@
 "imp": 1,
 "f": "0.3%",
 "p": "0.3%",
-"a": "",
+"a": "0.4%",
 "src": "ff",
 "allday": false,
 "k": "USD|personal spending mom",
@@ -2631,6 +2631,11 @@
 "d": "2026-11-30",
 "a": "-0.3%",
 "f": "-0.1%"
+},
+{
+"d": "2026-12-23",
+"a": "0.2%",
+"f": "0.2%"
 }
 ],
 "USD|chicago pmi": [
@@ -4270,6 +4275,55 @@
 "d": "2026-11-01",
 "a": "0.36%",
 "f": ""
+}
+],
+"USD|core pce price index mom": [
+{
+"d": "2026-12-23",
+"a": "0.1%",
+"f": "0.2%"
+}
+],
+"USD|final gdp qoq": [
+{
+"d": "2026-12-23",
+"a": "2.4%",
+"f": "4.3%"
+}
+],
+"USD|final gdp price index qoq": [
+{
+"d": "2026-12-23",
+"a": "4.3%",
+"f": "1.9%"
+}
+],
+"USD|core durable goods orders mom": [
+{
+"d": "2026-12-23",
+"a": "-1.6%",
+"f": "0.4%"
+}
+],
+"USD|durable goods orders mom": [
+{
+"d": "2026-12-23",
+"a": "-0.2%",
+"f": "-0.7%"
+}
+],
+"USD|personal income mom": [
+{
+"d": "2026-12-23",
+"a": "0.3%",
+"f": "0.3%"
+}
+],
+"USD|personal spending mom": [
+{
+"d": "2026-12-23",
+"a": "0.4%",
+"f": "0.3%"
 }
 ]
 }
