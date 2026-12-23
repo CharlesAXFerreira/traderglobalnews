@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-23T21:30:58Z",
+"updated": "2026-12-23T23:53:24Z",
 "events": [
-{
-"t": "2026-12-13T23:50:00Z",
-"cur": "JPY",
-"en": "Tankan Manufacturing Index",
-"imp": 1,
-"f": "26",
-"p": "24",
-"a": "36.0",
-"src": "ff",
-"allday": false,
-"k": "JPY|tankan manufacturing index",
-"id": "JPY|tankan manufacturing index|2026-12-13T23:50:00Z"
-},
-{
-"t": "2026-12-13T23:50:00Z",
-"cur": "JPY",
-"en": "Tankan Non-Manufacturing Index",
-"imp": 1,
-"f": "35",
-"p": "35",
-"a": "31.0",
-"src": "ff",
-"allday": false,
-"k": "JPY|tankan non manufacturing index",
-"id": "JPY|tankan non manufacturing index|2026-12-13T23:50:00Z"
-},
 {
 "t": "2026-12-14T00:01:00Z",
 "cur": "GBP",
