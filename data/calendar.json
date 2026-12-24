@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24T06:09:49Z",
+"updated": "2026-12-24T06:46:22Z",
 "events": [
 {
 "t": "2026-12-14T08:00:00Z",
@@ -2136,19 +2136,6 @@
 },
 {
 "t": "2026-12-24T07:02:00Z",
-"cur": "CNY",
-"en": "Foreign Direct Investment ytd/y",
-"imp": 1,
-"f": "",
-"p": "-2.4%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CNY|foreign direct investment ytd y",
-"id": "CNY|foreign direct investment ytd y|2026-12-24T07:02:00Z"
-},
-{
-"t": "2026-12-24T07:02:00Z",
 "cur": "EUR",
 "en": "German Bank Holiday",
 "imp": 0,
@@ -2250,6 +2237,19 @@
 "allday": false,
 "k": "EUR|french bank holiday",
 "id": "EUR|french bank holiday|2026-12-25T07:01:00Z"
+},
+{
+"t": "2026-12-25T07:02:00Z",
+"cur": "CNY",
+"en": "Foreign Direct Investment ytd/y",
+"imp": 1,
+"f": "",
+"p": "-2.4%",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "CNY|foreign direct investment ytd y",
+"id": "CNY|foreign direct investment ytd y|2026-12-25T07:02:00Z"
 },
 {
 "t": "2026-12-25T07:02:00Z",
