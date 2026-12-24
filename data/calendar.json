@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-24T16:19:16Z",
+"updated": "2026-12-24T22:33:08Z",
 "events": [
-{
-"t": "2026-12-14T22:30:00Z",
-"cur": "AUD",
-"en": "RBA Assist Gov Kent Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "AUD|rba assist gov kent speaks",
-"id": "AUD|rba assist gov kent speaks|2026-12-14T22:30:00Z"
-},
 {
 "t": "2026-12-14T23:30:00Z",
 "cur": "AUD",
