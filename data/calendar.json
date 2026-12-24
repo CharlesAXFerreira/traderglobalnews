@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-24T14:34:02Z",
+"updated": "2026-12-24T16:19:16Z",
 "events": [
-{
-"t": "2026-12-14T16:15:00Z",
-"cur": "ALL",
-"en": "G20 Meetings",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "ALL|g20 meetings",
-"id": "ALL|g20 meetings|2026-12-14T16:15:00Z"
-},
 {
 "t": "2026-12-14T22:30:00Z",
 "cur": "AUD",
