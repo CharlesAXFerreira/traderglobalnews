@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24T04:35:11Z",
+"updated": "2026-12-24T04:45:44Z",
 "events": [
 {
 "t": "2026-12-14T08:00:00Z",
@@ -2122,7 +2122,7 @@
 "id": "JPY|sppi yoy|2026-12-23T23:50:00Z"
 },
 {
-"t": "2026-12-24T04:35:00Z",
+"t": "2026-12-24T03:44:00Z",
 "cur": "JPY",
 "en": "BOJ Gov Ueda Speaks",
 "imp": 3,
@@ -2132,7 +2132,7 @@
 "src": "ff",
 "allday": false,
 "k": "JPY|boj gov ueda speaks",
-"id": "JPY|boj gov ueda speaks|2026-12-24T04:35:00Z"
+"id": "JPY|boj gov ueda speaks|2026-12-24T03:44:00Z"
 },
 {
 "t": "2026-12-24T07:02:00Z",
