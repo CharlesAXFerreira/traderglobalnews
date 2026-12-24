@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-24T03:47:57Z",
+"updated": "2026-12-24T04:35:11Z",
 "events": [
-{
-"t": "2026-12-14T04:30:00Z",
-"cur": "JPY",
-"en": "Revised Industrial Production m/m",
-"imp": 1,
-"f": "-1.6%",
-"p": "-1.6%",
-"a": "-1.4%",
-"src": "ff",
-"allday": false,
-"k": "JPY|revised industrial production mom",
-"id": "JPY|revised industrial production mom|2026-12-14T04:30:00Z"
-},
 {
 "t": "2026-12-14T08:00:00Z",
 "cur": "CHF",
