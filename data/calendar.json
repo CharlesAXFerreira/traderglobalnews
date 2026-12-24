@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-24T08:00:23Z",
+"updated": "2026-12-24T09:02:15Z",
 "events": [
-{
-"t": "2026-12-14T09:02:00Z",
-"cur": "CNY",
-"en": "M2 Money Supply y/y",
-"imp": 1,
-"f": "7.1%",
-"p": "7.1%",
-"a": "7.1%",
-"src": "ff",
-"allday": false,
-"k": "CNY|m2 money supply yoy",
-"id": "CNY|m2 money supply yoy|2026-12-14T09:02:00Z"
-},
-{
-"t": "2026-12-14T09:02:00Z",
-"cur": "CNY",
-"en": "New Loans",
-"imp": 1,
-"f": "220B",
-"p": "-100B",
-"a": "CNY220.0B",
-"src": "ff",
-"allday": false,
-"k": "CNY|new loans",
-"id": "CNY|new loans|2026-12-14T09:02:00Z"
-},
 {
 "t": "2026-12-14T13:30:00Z",
 "cur": "CAD",
