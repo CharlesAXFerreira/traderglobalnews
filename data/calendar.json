@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-23T23:53:24Z",
+"updated": "2026-12-24T00:03:57Z",
 "events": [
-{
-"t": "2026-12-14T00:01:00Z",
-"cur": "GBP",
-"en": "Rightmove HPI m/m",
-"imp": 1,
-"f": "",
-"p": "-1.8%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|rightmove hpi mom",
-"id": "GBP|rightmove hpi mom|2026-12-14T00:01:00Z"
-},
 {
 "t": "2026-12-14T04:30:00Z",
 "cur": "JPY",
