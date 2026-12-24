@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-24T22:33:08Z",
+"updated": "2026-12-24T23:30:26Z",
 "events": [
-{
-"t": "2026-12-14T23:30:00Z",
-"cur": "AUD",
-"en": "Westpac Consumer Sentiment",
-"imp": 1,
-"f": "78.6",
-"p": "-2.7%",
-"a": "83.4",
-"src": "ff",
-"allday": false,
-"k": "AUD|westpac consumer sentiment",
-"id": "AUD|westpac consumer sentiment|2026-12-14T23:30:00Z"
-},
 {
 "t": "2026-12-15T01:30:00Z",
 "cur": "CNY",
@@ -2024,7 +2011,7 @@
 "imp": 2,
 "f": "3.2%",
 "p": "2.9%",
-"a": "",
+"a": "3.1%",
 "src": "ff",
 "allday": false,
 "k": "JPY|tokyo core cpi yoy",
@@ -2037,7 +2024,7 @@
 "imp": 1,
 "f": "2.4%",
 "p": "2.4%",
-"a": "",
+"a": "2.5%",
 "src": "ff",
 "allday": false,
 "k": "JPY|unemployment rate",
@@ -2428,6 +2415,11 @@
 {
 "d": "2026-11-30",
 "a": "2.4%",
+"f": "2.4%"
+},
+{
+"d": "2026-12-24",
+"a": "2.5%",
 "f": "2.4%"
 }
 ],
@@ -4110,6 +4102,13 @@
 "d": "2026-11-01",
 "a": "0.36%",
 "f": ""
+}
+],
+"JPY|tokyo core cpi yoy": [
+{
+"d": "2026-12-24",
+"a": "3.1%",
+"f": "3.2%"
 }
 ]
 }
