@@ -1,58 +1,6 @@
 {
-"updated": "2026-12-25T13:18:54Z",
+"updated": "2026-12-25T13:34:30Z",
 "events": [
-{
-"t": "2026-12-15T13:30:00Z",
-"cur": "USD",
-"en": "Core PPI m/m",
-"imp": 3,
-"f": "0.2%",
-"p": "0.3%",
-"a": "0.4%",
-"src": "ff",
-"allday": false,
-"k": "USD|core ppi mom",
-"id": "USD|core ppi mom|2026-12-15T13:30:00Z"
-},
-{
-"t": "2026-12-15T13:30:00Z",
-"cur": "USD",
-"en": "PPI m/m",
-"imp": 3,
-"f": "-0.1%",
-"p": "0.3%",
-"a": "159.731",
-"src": "ff",
-"allday": false,
-"k": "USD|ppi mom",
-"id": "USD|ppi mom|2026-12-15T13:30:00Z"
-},
-{
-"t": "2026-12-15T13:30:00Z",
-"cur": "CAD",
-"en": "Wholesale Sales m/m",
-"imp": 1,
-"f": "-1.7%",
-"p": "0.7%",
-"a": "-0.8%",
-"src": "ff",
-"allday": false,
-"k": "CAD|wholesale sales mom",
-"id": "CAD|wholesale sales mom|2026-12-15T13:30:00Z"
-},
-{
-"t": "2026-12-15T13:30:00Z",
-"cur": "USD",
-"en": "Empire State Manufacturing Index",
-"imp": 1,
-"f": "10.4",
-"p": "7.8",
-"a": "15.9",
-"src": "ff",
-"allday": false,
-"k": "USD|empire state manufacturing index",
-"id": "USD|empire state manufacturing index|2026-12-15T13:30:00Z"
-},
 {
 "t": "2026-12-15T14:13:00Z",
 "cur": "NZD",
