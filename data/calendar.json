@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T19:21:58Z",
+"updated": "2026-12-25T20:04:08Z",
 "events": [
-{
-"t": "2026-12-15T20:00:00Z",
-"cur": "NZD",
-"en": "Westpac Consumer Sentiment",
-"imp": 1,
-"f": "",
-"p": "89.5",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|westpac consumer sentiment",
-"id": "NZD|westpac consumer sentiment|2026-12-15T20:00:00Z"
-},
 {
 "t": "2026-12-15T21:00:00Z",
 "cur": "USD",
