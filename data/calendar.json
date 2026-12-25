@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24T23:30:26Z",
+"updated": "2026-12-25T00:04:10Z",
 "events": [
 {
 "t": "2026-12-15T01:30:00Z",
@@ -2213,6 +2213,19 @@
 "src": "ibge",
 "k": "BRL|volume de serviços pms",
 "id": "BRL|volume de serviços pms|2027-01-13T12:00:00Z"
+},
+{
+"t": "2027-01-15T12:00:00Z",
+"cur": "BRL",
+"en": "",
+"pt": "Vendas no varejo (PMC)",
+"imp": 2,
+"f": "",
+"p": "",
+"a": "",
+"src": "ibge",
+"k": "BRL|vendas no varejo pmc",
+"id": "BRL|vendas no varejo pmc|2027-01-15T12:00:00Z"
 }
 ],
 "hist": {
