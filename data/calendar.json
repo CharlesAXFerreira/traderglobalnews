@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-25T12:06:06Z",
+"updated": "2026-12-25T13:18:54Z",
 "events": [
-{
-"t": "2026-12-15T13:15:00Z",
-"cur": "CAD",
-"en": "Housing Starts",
-"imp": 1,
-"f": "248K",
-"p": "245K",
-"a": "258.4K",
-"src": "ff",
-"allday": false,
-"k": "CAD|housing starts",
-"id": "CAD|housing starts|2026-12-15T13:15:00Z"
-},
-{
-"t": "2026-12-15T13:15:00Z",
-"cur": "USD",
-"en": "ADP Weekly Employment Change",
-"imp": 1,
-"f": "",
-"p": "9.0K",
-"a": "1.25K",
-"src": "ff",
-"allday": false,
-"k": "USD|adp weekly employment change",
-"id": "USD|adp weekly employment change|2026-12-15T13:15:00Z"
-},
 {
 "t": "2026-12-15T13:30:00Z",
 "cur": "USD",
