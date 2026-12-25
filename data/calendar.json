@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T21:33:51Z",
+"updated": "2026-12-25T21:54:58Z",
 "events": [
-{
-"t": "2026-12-15T21:45:00Z",
-"cur": "NZD",
-"en": "Current Account",
-"imp": 1,
-"f": "-9.14B",
-"p": "-1.67B",
-"a": "NZ$-9.33B",
-"src": "ff",
-"allday": false,
-"k": "NZD|current account",
-"id": "NZD|current account|2026-12-15T21:45:00Z"
-},
 {
 "t": "2026-12-15T22:00:00Z",
 "cur": "AUD",
