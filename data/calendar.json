@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T13:34:30Z",
+"updated": "2026-12-25T14:16:07Z",
 "events": [
-{
-"t": "2026-12-15T14:13:00Z",
-"cur": "NZD",
-"en": "GDT Price Index",
-"imp": 1,
-"f": "",
-"p": "-3.6%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "NZD|gdt price index",
-"id": "NZD|gdt price index|2026-12-15T14:13:00Z"
-},
 {
 "t": "2026-12-15T15:00:00Z",
 "cur": "USD",
