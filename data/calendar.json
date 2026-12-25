@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T18:18:46Z",
+"updated": "2026-12-25T19:21:58Z",
 "events": [
-{
-"t": "2026-12-15T19:20:00Z",
-"cur": "CAD",
-"en": "BOC Gov Macklem Speaks",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CAD|boc gov macklem speaks",
-"id": "CAD|boc gov macklem speaks|2026-12-15T19:20:00Z"
-},
 {
 "t": "2026-12-15T20:00:00Z",
 "cur": "NZD",
