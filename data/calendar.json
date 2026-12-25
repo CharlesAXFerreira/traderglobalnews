@@ -1,45 +1,6 @@
 {
-"updated": "2026-12-25T07:31:40Z",
+"updated": "2026-12-25T10:00:31Z",
 "events": [
-{
-"t": "2026-12-15T10:00:00Z",
-"cur": "EUR",
-"en": "Industrial Production m/m",
-"imp": 1,
-"f": "-0.1%",
-"p": "0.2%",
-"a": "0.2%",
-"src": "ff",
-"allday": false,
-"k": "EUR|industrial production mom",
-"id": "EUR|industrial production mom|2026-12-15T10:00:00Z"
-},
-{
-"t": "2026-12-15T10:00:00Z",
-"cur": "EUR",
-"en": "German ZEW Economic Sentiment",
-"imp": 1,
-"f": "31.5",
-"p": "35.6",
-"a": "24.0",
-"src": "ff",
-"allday": false,
-"k": "EUR|german zew economic sentiment",
-"id": "EUR|german zew economic sentiment|2026-12-15T10:00:00Z"
-},
-{
-"t": "2026-12-15T10:00:00Z",
-"cur": "EUR",
-"en": "ZEW Economic Sentiment",
-"imp": 1,
-"f": "23.3",
-"p": "26.5",
-"a": "21.6",
-"src": "ff",
-"allday": false,
-"k": "EUR|zew economic sentiment",
-"id": "EUR|zew economic sentiment|2026-12-15T10:00:00Z"
-},
 {
 "t": "2026-12-15T12:00:00Z",
 "cur": "USD",
