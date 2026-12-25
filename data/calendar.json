@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T11:50:25Z",
+"updated": "2026-12-25T12:00:54Z",
 "events": [
-{
-"t": "2026-12-15T12:00:00Z",
-"cur": "USD",
-"en": "FOMC Member Bowman Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc member bowman speaks",
-"id": "USD|fomc member bowman speaks|2026-12-15T12:00:00Z"
-},
 {
 "t": "2026-12-15T13:15:00Z",
 "cur": "CAD",
