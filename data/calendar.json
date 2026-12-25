@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T16:15:45Z",
+"updated": "2026-12-25T18:18:46Z",
 "events": [
-{
-"t": "2026-12-15T18:15:00Z",
-"cur": "USD",
-"en": "FOMC Member Williams Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|fomc member williams speaks",
-"id": "USD|fomc member williams speaks|2026-12-15T18:15:00Z"
-},
 {
 "t": "2026-12-15T19:20:00Z",
 "cur": "CAD",
