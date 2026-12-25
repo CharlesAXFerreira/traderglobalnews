@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-25T21:54:58Z",
+"updated": "2026-12-25T22:00:15Z",
 "events": [
-{
-"t": "2026-12-15T22:00:00Z",
-"cur": "AUD",
-"en": "Flash Manufacturing PMI",
-"imp": 1,
-"f": "-",
-"p": "48.7",
-"a": "42.4",
-"src": "ff",
-"allday": false,
-"k": "AUD|flash manufacturing pmi",
-"id": "AUD|flash manufacturing pmi|2026-12-15T22:00:00Z"
-},
-{
-"t": "2026-12-15T22:00:00Z",
-"cur": "AUD",
-"en": "Flash Services PMI",
-"imp": 1,
-"f": "-",
-"p": "46.2",
-"a": "42.4",
-"src": "ff",
-"allday": false,
-"k": "AUD|flash services pmi",
-"id": "AUD|flash services pmi|2026-12-15T22:00:00Z"
-},
 {
 "t": "2026-12-15T23:50:00Z",
 "cur": "JPY",
