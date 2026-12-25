@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T21:18:00Z",
+"updated": "2026-12-25T21:33:51Z",
 "events": [
-{
-"t": "2026-12-15T21:30:00Z",
-"cur": "USD",
-"en": "API Weekly Statistical Bulletin",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|api weekly statistical bulletin",
-"id": "USD|api weekly statistical bulletin|2026-12-15T21:30:00Z"
-},
 {
 "t": "2026-12-15T21:45:00Z",
 "cur": "NZD",
