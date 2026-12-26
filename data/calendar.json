@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-26T14:00:23Z",
+"updated": "2026-12-26T14:16:04Z",
 "events": [
-{
-"t": "2026-12-16T14:15:00Z",
-"cur": "USD",
-"en": "Capacity Utilization Rate",
-"imp": 1,
-"f": "76.7%",
-"p": "76.4%",
-"a": "76.7%",
-"src": "ff",
-"allday": false,
-"k": "USD|capacity utilization rate",
-"id": "USD|capacity utilization rate|2026-12-16T14:15:00Z"
-},
-{
-"t": "2026-12-16T14:15:00Z",
-"cur": "USD",
-"en": "Industrial Production m/m",
-"imp": 1,
-"f": "0.1%",
-"p": "-0.4%",
-"a": "-0.2%",
-"src": "ff",
-"allday": false,
-"k": "USD|industrial production mom",
-"id": "USD|industrial production mom|2026-12-16T14:15:00Z"
-},
 {
 "t": "2026-12-16T14:45:00Z",
 "cur": "USD",
