@@ -1,45 +1,6 @@
 {
-"updated": "2026-12-26T09:02:36Z",
+"updated": "2026-12-26T09:33:56Z",
 "events": [
-{
-"t": "2026-12-16T09:30:00Z",
-"cur": "GBP",
-"en": "Flash Manufacturing PMI",
-"imp": 2,
-"f": "52.9",
-"p": "52.7",
-"a": "51.5",
-"src": "ff",
-"allday": false,
-"k": "GBP|flash manufacturing pmi",
-"id": "GBP|flash manufacturing pmi|2026-12-16T09:30:00Z"
-},
-{
-"t": "2026-12-16T09:30:00Z",
-"cur": "GBP",
-"en": "Flash Services PMI",
-"imp": 2,
-"f": "53.0",
-"p": "52.0",
-"a": "50.5",
-"src": "ff",
-"allday": false,
-"k": "GBP|flash services pmi",
-"id": "GBP|flash services pmi|2026-12-16T09:30:00Z"
-},
-{
-"t": "2026-12-16T09:30:00Z",
-"cur": "GBP",
-"en": "HPI y/y",
-"imp": 1,
-"f": "1.0%",
-"p": "1.2%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|hpi yoy",
-"id": "GBP|hpi yoy|2026-12-16T09:30:00Z"
-},
 {
 "t": "2026-12-16T10:00:00Z",
 "cur": "EUR",
