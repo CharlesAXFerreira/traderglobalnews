@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-26T00:04:00Z",
+"updated": "2026-12-26T00:30:11Z",
 "events": [
-{
-"t": "2026-12-16T00:30:00Z",
-"cur": "JPY",
-"en": "Flash Manufacturing PMI",
-"imp": 1,
-"f": "53.5",
-"p": "53.7",
-"a": "54.8",
-"src": "ff",
-"allday": false,
-"k": "JPY|flash manufacturing pmi",
-"id": "JPY|flash manufacturing pmi|2026-12-16T00:30:00Z"
-},
 {
 "t": "2026-12-16T04:30:00Z",
 "cur": "JPY",
