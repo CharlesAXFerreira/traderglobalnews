@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-25T23:53:30Z",
+"updated": "2026-12-26T00:04:00Z",
 "events": [
-{
-"t": "2026-12-16T00:02:00Z",
-"cur": "AUD",
-"en": "MI Leading Index m/m",
-"imp": 1,
-"f": "-0.1%",
-"p": "0.0%",
-"a": "-0.1%",
-"src": "ff",
-"allday": false,
-"k": "AUD|mi leading index mom",
-"id": "AUD|mi leading index mom|2026-12-16T00:02:00Z"
-},
 {
 "t": "2026-12-16T00:30:00Z",
 "cur": "JPY",
