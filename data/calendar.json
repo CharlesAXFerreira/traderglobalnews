@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-26T10:00:41Z",
+"updated": "2026-12-26T13:34:20Z",
 "events": [
-{
-"t": "2026-12-16T13:30:00Z",
-"cur": "USD",
-"en": "Core Retail Sales m/m",
-"imp": 3,
-"f": "-0.1%",
-"p": "0.6%",
-"a": "0.0%",
-"src": "ff",
-"allday": false,
-"k": "USD|core retail sales mom",
-"id": "USD|core retail sales mom|2026-12-16T13:30:00Z"
-},
-{
-"t": "2026-12-16T13:30:00Z",
-"cur": "USD",
-"en": "Retail Sales m/m",
-"imp": 3,
-"f": "0.0%",
-"p": "0.2%",
-"a": "0.7%",
-"src": "ff",
-"allday": false,
-"k": "USD|retail sales mom",
-"id": "USD|retail sales mom|2026-12-16T13:30:00Z"
-},
 {
 "t": "2026-12-16T14:00:00Z",
 "cur": "CHF",
