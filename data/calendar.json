@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-26T09:33:56Z",
+"updated": "2026-12-26T10:00:41Z",
 "events": [
-{
-"t": "2026-12-16T10:00:00Z",
-"cur": "EUR",
-"en": "Italian Trade Balance",
-"imp": 1,
-"f": "2.87B",
-"p": "2.08B",
-"a": "€0.913B",
-"src": "ff",
-"allday": false,
-"k": "EUR|italian trade balance",
-"id": "EUR|italian trade balance|2026-12-16T10:00:00Z"
-},
-{
-"t": "2026-12-16T10:00:00Z",
-"cur": "EUR",
-"en": "Trade Balance",
-"imp": 1,
-"f": "-5.2B",
-"p": "-8.7B",
-"a": "€-18.3B",
-"src": "ff",
-"allday": false,
-"k": "EUR|trade balance",
-"id": "EUR|trade balance|2026-12-16T10:00:00Z"
-},
 {
 "t": "2026-12-16T13:30:00Z",
 "cur": "USD",
