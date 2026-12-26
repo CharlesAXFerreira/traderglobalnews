@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-26T07:02:28Z",
+"updated": "2026-12-26T08:15:34Z",
 "events": [
-{
-"t": "2026-12-16T08:15:00Z",
-"cur": "EUR",
-"en": "French Flash Manufacturing PMI",
-"imp": 2,
-"f": "47.9",
-"p": "47.9",
-"a": "48.7",
-"src": "ff",
-"allday": false,
-"k": "EUR|french flash manufacturing pmi",
-"id": "EUR|french flash manufacturing pmi|2026-12-16T08:15:00Z"
-},
-{
-"t": "2026-12-16T08:15:00Z",
-"cur": "EUR",
-"en": "French Flash Services PMI",
-"imp": 2,
-"f": "48.1",
-"p": "46.6",
-"a": "45.9",
-"src": "ff",
-"allday": false,
-"k": "EUR|french flash services pmi",
-"id": "EUR|french flash services pmi|2026-12-16T08:15:00Z"
-},
 {
 "t": "2026-12-16T08:30:00Z",
 "cur": "EUR",
