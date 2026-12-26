@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-26T08:31:16Z",
+"updated": "2026-12-26T09:02:36Z",
 "events": [
-{
-"t": "2026-12-16T09:00:00Z",
-"cur": "EUR",
-"en": "Flash Manufacturing PMI",
-"imp": 1,
-"f": "52.9",
-"p": "52.9",
-"a": "52.1",
-"src": "ff",
-"allday": false,
-"k": "EUR|flash manufacturing pmi",
-"id": "EUR|flash manufacturing pmi|2026-12-16T09:00:00Z"
-},
-{
-"t": "2026-12-16T09:00:00Z",
-"cur": "EUR",
-"en": "Flash Services PMI",
-"imp": 1,
-"f": "51.6",
-"p": "51.2",
-"a": "50.9",
-"src": "ff",
-"allday": false,
-"k": "EUR|flash services pmi",
-"id": "EUR|flash services pmi|2026-12-16T09:00:00Z"
-},
 {
 "t": "2026-12-16T09:30:00Z",
 "cur": "GBP",
