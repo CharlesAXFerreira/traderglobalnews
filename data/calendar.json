@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-27T21:46:49Z",
+"updated": "2026-12-27T23:30:40Z",
 "events": [
-{
-"t": "2026-12-17T23:30:00Z",
-"cur": "JPY",
-"en": "National Core CPI y/y",
-"imp": 1,
-"f": "2.6%",
-"p": "2.2%",
-"a": "2.6%",
-"src": "ff",
-"allday": false,
-"k": "JPY|national core cpi yoy",
-"id": "JPY|national core cpi yoy|2026-12-17T23:30:00Z"
-},
 {
 "t": "2026-12-18T00:00:00Z",
 "cur": "NZD",
