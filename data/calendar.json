@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-27T15:30:19Z",
+"updated": "2026-12-27T19:04:33Z",
 "events": [
-{
-"t": "2026-12-17T19:00:00Z",
-"cur": "GBP",
-"en": "MPC Member Mann Speaks",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|mpc member mann speaks",
-"id": "GBP|mpc member mann speaks|2026-12-17T19:00:00Z"
-},
 {
 "t": "2026-12-17T21:45:00Z",
 "cur": "NZD",
