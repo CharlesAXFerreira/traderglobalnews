@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-27T09:02:43Z",
+"updated": "2026-12-27T10:04:56Z",
 "events": [
-{
-"t": "2026-12-17T10:00:00Z",
-"cur": "EUR",
-"en": "Final Core CPI y/y",
-"imp": 1,
-"f": "2.4%",
-"p": "2.4%",
-"a": "2.4%",
-"src": "ff",
-"allday": false,
-"k": "EUR|final core cpi yoy",
-"id": "EUR|final core cpi yoy|2026-12-17T10:00:00Z"
-},
-{
-"t": "2026-12-17T10:00:00Z",
-"cur": "EUR",
-"en": "Final CPI y/y",
-"imp": 1,
-"f": "3.7%",
-"p": "3.7%",
-"a": "104.12",
-"src": "ff",
-"allday": false,
-"k": "EUR|final cpi yoy",
-"id": "EUR|final cpi yoy|2026-12-17T10:00:00Z"
-},
 {
 "t": "2026-12-17T11:15:00Z",
 "cur": "EUR",
