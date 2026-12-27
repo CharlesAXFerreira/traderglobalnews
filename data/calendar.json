@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-27T13:32:38Z",
+"updated": "2026-12-27T13:48:15Z",
 "events": [
-{
-"t": "2026-12-17T13:45:00Z",
-"cur": "EUR",
-"en": "ECB Press Conference",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|ecb press conference",
-"id": "EUR|ecb press conference|2026-12-17T13:45:00Z"
-},
 {
 "t": "2026-12-17T15:00:00Z",
 "cur": "USD",
