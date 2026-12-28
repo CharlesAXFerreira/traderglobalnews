@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-28T07:02:50Z",
+"updated": "2026-12-28T09:04:09Z",
 "events": [
-{
-"t": "2026-12-18T09:00:00Z",
-"cur": "EUR",
-"en": "Current Account",
-"imp": 1,
-"f": "10.2B",
-"p": "12.5B",
-"a": "€8.5B",
-"src": "ff",
-"allday": false,
-"k": "EUR|current account",
-"id": "EUR|current account|2026-12-18T09:00:00Z"
-},
 {
 "t": "2026-12-18T11:00:00Z",
 "cur": "GBP",
