@@ -1,45 +1,6 @@
 {
-"updated": "2026-12-28T06:33:42Z",
+"updated": "2026-12-28T07:02:50Z",
 "events": [
-{
-"t": "2026-12-18T07:00:00Z",
-"cur": "GBP",
-"en": "Retail Sales m/m",
-"imp": 2,
-"f": "-0.3%",
-"p": "0.7%",
-"a": "0.3%",
-"src": "ff",
-"allday": false,
-"k": "GBP|retail sales mom",
-"id": "GBP|retail sales mom|2026-12-18T07:00:00Z"
-},
-{
-"t": "2026-12-18T07:00:00Z",
-"cur": "EUR",
-"en": "German GfK Consumer Climate",
-"imp": 1,
-"f": "-29.7",
-"p": "-30.2",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|german gfk consumer climate",
-"id": "EUR|german gfk consumer climate|2026-12-18T07:00:00Z"
-},
-{
-"t": "2026-12-18T07:00:00Z",
-"cur": "EUR",
-"en": "German PPI m/m",
-"imp": 1,
-"f": "-0.1%",
-"p": "1.4%",
-"a": "0.4%",
-"src": "ff",
-"allday": false,
-"k": "EUR|german ppi mom",
-"id": "EUR|german ppi mom|2026-12-18T07:00:00Z"
-},
 {
 "t": "2026-12-18T09:00:00Z",
 "cur": "EUR",
