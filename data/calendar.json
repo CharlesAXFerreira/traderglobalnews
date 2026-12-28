@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-28T13:45:49Z",
+"updated": "2026-12-28T14:01:33Z",
 "events": [
-{
-"t": "2026-12-18T14:00:00Z",
-"cur": "EUR",
-"en": "Belgian NBB Business Climate",
-"imp": 1,
-"f": "-14.1",
-"p": "-14.7",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|belgian nbb business climate",
-"id": "EUR|belgian nbb business climate|2026-12-18T14:00:00Z"
-},
 {
 "t": "2026-12-18T15:00:00Z",
 "cur": "USD",
