@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-28T02:57:20Z",
+"updated": "2026-12-28T06:33:42Z",
 "events": [
-{
-"t": "2026-12-18T06:30:00Z",
-"cur": "JPY",
-"en": "BOJ Press Conference",
-"imp": 3,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "JPY|boj press conference",
-"id": "JPY|boj press conference|2026-12-18T06:30:00Z"
-},
 {
 "t": "2026-12-18T07:00:00Z",
 "cur": "GBP",
