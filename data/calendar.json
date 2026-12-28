@@ -1,45 +1,6 @@
 {
-"updated": "2026-12-28T14:01:33Z",
+"updated": "2026-12-28T15:04:41Z",
 "events": [
-{
-"t": "2026-12-18T15:00:00Z",
-"cur": "USD",
-"en": "Revised UoM Consumer Sentiment",
-"imp": 2,
-"f": "55.8",
-"p": "55.7",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|revised uom consumer sentiment",
-"id": "USD|revised uom consumer sentiment|2026-12-18T15:00:00Z"
-},
-{
-"t": "2026-12-18T15:00:00Z",
-"cur": "USD",
-"en": "Revised UoM Inflation Expectations",
-"imp": 2,
-"f": "",
-"p": "3.5%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|revised uom inflation expectations",
-"id": "USD|revised uom inflation expectations|2026-12-18T15:00:00Z"
-},
-{
-"t": "2026-12-18T15:00:00Z",
-"cur": "USD",
-"en": "CB Leading Index m/m",
-"imp": 1,
-"f": "-0.1%",
-"p": "-0.3%",
-"a": "-0.5%",
-"src": "ff",
-"allday": false,
-"k": "USD|cb leading index mom",
-"id": "USD|cb leading index mom|2026-12-18T15:00:00Z"
-},
 {
 "t": "2026-12-21T00:30:00Z",
 "cur": "AUD",
