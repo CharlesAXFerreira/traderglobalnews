@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-28T11:05:03Z",
+"updated": "2026-12-28T11:15:25Z",
 "events": [
-{
-"t": "2026-12-18T11:15:00Z",
-"cur": "EUR",
-"en": "EU Economic Summit",
-"imp": 2,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|eu economic summit",
-"id": "EUR|eu economic summit|2026-12-18T11:15:00Z"
-},
 {
 "t": "2026-12-18T13:30:00Z",
 "cur": "CAD",
