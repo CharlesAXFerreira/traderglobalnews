@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-27T23:51:26Z",
+"updated": "2026-12-28T00:01:57Z",
 "events": [
-{
-"t": "2026-12-18T00:00:00Z",
-"cur": "NZD",
-"en": "ANZ Business Confidence",
-"imp": 1,
-"f": "58.0",
-"p": "57.0",
-"a": "54.3",
-"src": "ff",
-"allday": false,
-"k": "NZD|anz business confidence",
-"id": "NZD|anz business confidence|2026-12-18T00:00:00Z"
-},
-{
-"t": "2026-12-18T00:01:00Z",
-"cur": "GBP",
-"en": "GfK Consumer Confidence",
-"imp": 1,
-"f": "-21",
-"p": "-22",
-"a": "-22.0",
-"src": "ff",
-"allday": false,
-"k": "GBP|gfk consumer confidence",
-"id": "GBP|gfk consumer confidence|2026-12-18T00:01:00Z"
-},
 {
 "t": "2026-12-18T02:53:00Z",
 "cur": "JPY",
