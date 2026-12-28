@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-28T09:04:09Z",
+"updated": "2026-12-28T11:05:03Z",
 "events": [
-{
-"t": "2026-12-18T11:00:00Z",
-"cur": "GBP",
-"en": "CBI Industrial Order Expectations",
-"imp": 1,
-"f": "-13",
-"p": "-12",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|cbi industrial order expectations",
-"id": "GBP|cbi industrial order expectations|2026-12-18T11:00:00Z"
-},
 {
 "t": "2026-12-18T11:15:00Z",
 "cur": "EUR",
