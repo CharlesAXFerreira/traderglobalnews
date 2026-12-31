@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-31T02:01:29Z",
+"updated": "2026-12-31T11:04:54Z",
 "events": [
-{
-"t": "2026-12-21T11:00:00Z",
-"cur": "EUR",
-"en": "German Buba Monthly Report",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "EUR|german buba monthly report",
-"id": "EUR|german buba monthly report|2026-12-21T11:00:00Z"
-},
-{
-"t": "2026-12-21T11:00:00Z",
-"cur": "GBP",
-"en": "CBI Realized Sales",
-"imp": 1,
-"f": "8",
-"p": "9",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "GBP|cbi realized sales",
-"id": "GBP|cbi realized sales|2026-12-21T11:00:00Z"
-},
 {
 "t": "2026-12-21T15:00:00Z",
 "cur": "EUR",
