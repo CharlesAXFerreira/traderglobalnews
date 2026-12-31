@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-31T01:35:08Z",
+"updated": "2026-12-31T02:01:29Z",
 "events": [
-{
-"t": "2026-12-21T02:00:00Z",
-"cur": "NZD",
-"en": "Credit Card Spending y/y",
-"imp": 1,
-"f": "6.0%",
-"p": "5.0%",
-"a": "1.8%",
-"src": "ff",
-"allday": false,
-"k": "NZD|credit card spending yoy",
-"id": "NZD|credit card spending yoy|2026-12-21T02:00:00Z"
-},
 {
 "t": "2026-12-21T11:00:00Z",
 "cur": "EUR",
