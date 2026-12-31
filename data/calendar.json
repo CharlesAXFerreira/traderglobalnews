@@ -1,32 +1,6 @@
 {
-"updated": "2026-12-31T00:32:10Z",
+"updated": "2026-12-31T01:03:38Z",
 "events": [
-{
-"t": "2026-12-21T01:00:00Z",
-"cur": "CNY",
-"en": "1-y Loan Prime Rate",
-"imp": 1,
-"f": "3.00%",
-"p": "3.00%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CNY|1 y loan prime rate",
-"id": "CNY|1 y loan prime rate|2026-12-21T01:00:00Z"
-},
-{
-"t": "2026-12-21T01:00:00Z",
-"cur": "CNY",
-"en": "5-y Loan Prime Rate",
-"imp": 1,
-"f": "3.50%",
-"p": "3.50%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CNY|5 y loan prime rate",
-"id": "CNY|5 y loan prime rate|2026-12-21T01:00:00Z"
-},
 {
 "t": "2026-12-21T02:00:00Z",
 "cur": "NZD",
