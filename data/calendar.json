@@ -1,19 +1,6 @@
 {
-"updated": "2026-12-31T15:31:57Z",
+"updated": "2027-01-01T00:32:31Z",
 "events": [
-{
-"t": "2026-12-22T00:30:00Z",
-"cur": "AUD",
-"en": "Monetary Policy Meeting Minutes",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "AUD|monetary policy meeting minutes",
-"id": "AUD|monetary policy meeting minutes|2026-12-22T00:30:00Z"
-},
 {
 "t": "2026-12-22T05:00:00Z",
 "cur": "JPY",
