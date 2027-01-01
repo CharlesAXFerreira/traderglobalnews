@@ -1,19 +1,6 @@
 {
-"updated": "2027-01-01T00:32:31Z",
+"updated": "2027-01-01T05:01:25Z",
 "events": [
-{
-"t": "2026-12-22T05:00:00Z",
-"cur": "JPY",
-"en": "BOJ Core CPI y/y",
-"imp": 1,
-"f": "",
-"p": "2.3%",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "JPY|boj core cpi yoy",
-"id": "JPY|boj core cpi yoy|2026-12-22T05:00:00Z"
-},
 {
 "t": "2026-12-22T07:00:00Z",
 "cur": "GBP",
