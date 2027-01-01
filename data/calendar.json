@@ -1,32 +1,6 @@
 {
-"updated": "2027-01-01T14:02:46Z",
+"updated": "2027-01-01T15:00:31Z",
 "events": [
-{
-"t": "2026-12-22T15:00:00Z",
-"cur": "USD",
-"en": "CB Consumer Confidence",
-"imp": 2,
-"f": "101.6",
-"p": "103.3",
-"a": "92.2",
-"src": "ff",
-"allday": false,
-"k": "USD|cb consumer confidence",
-"id": "USD|cb consumer confidence|2026-12-22T15:00:00Z"
-},
-{
-"t": "2026-12-22T15:00:00Z",
-"cur": "USD",
-"en": "Richmond Manufacturing Index",
-"imp": 1,
-"f": "4",
-"p": "3",
-"a": "4.0",
-"src": "ff",
-"allday": false,
-"k": "USD|richmond manufacturing index",
-"id": "USD|richmond manufacturing index|2026-12-22T15:00:00Z"
-},
 {
 "t": "2026-12-22T21:30:00Z",
 "cur": "USD",
