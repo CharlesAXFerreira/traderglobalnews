@@ -1,19 +1,6 @@
 {
-"updated": "2027-01-02T13:31:34Z",
+"updated": "2027-01-02T15:00:31Z",
 "events": [
-{
-"t": "2026-12-23T15:00:00Z",
-"cur": "USD",
-"en": "New Home Sales",
-"imp": 1,
-"f": "655K",
-"p": "701K",
-"a": "655.0M",
-"src": "ff",
-"allday": false,
-"k": "USD|new home sales",
-"id": "USD|new home sales|2026-12-23T15:00:00Z"
-},
 {
 "t": "2026-12-23T15:30:00Z",
 "cur": "USD",
