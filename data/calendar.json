@@ -1,19 +1,6 @@
 {
-"updated": "2027-01-02T17:01:07Z",
+"updated": "2027-01-02T18:30:06Z",
 "events": [
-{
-"t": "2026-12-23T18:30:00Z",
-"cur": "CAD",
-"en": "BOC Summary of Deliberations",
-"imp": 1,
-"f": "",
-"p": "",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CAD|boc summary of deliberations",
-"id": "CAD|boc summary of deliberations|2026-12-23T18:30:00Z"
-},
 {
 "t": "2026-12-23T23:50:00Z",
 "cur": "JPY",
