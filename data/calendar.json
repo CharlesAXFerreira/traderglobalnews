@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T23:53:38Z",
+"updated": "2027-01-02T03:45:11Z",
 "events": [
 {
 "t": "2026-12-23T07:00:00Z",
@@ -925,6 +925,19 @@
 "allday": false,
 "k": "USD|bank holiday",
 "id": "USD|bank holiday|2027-01-01T13:00:00Z"
+},
+{
+"t": "2027-01-02T14:00:00Z",
+"cur": "USD",
+"en": "President Trump Speaks",
+"imp": 2,
+"f": "",
+"p": "",
+"a": "",
+"src": "ff",
+"allday": false,
+"k": "USD|president trump speaks",
+"id": "USD|president trump speaks|2027-01-02T14:00:00Z"
 },
 {
 "t": "2027-01-07T12:00:00Z",
