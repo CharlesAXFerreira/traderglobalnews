@@ -1,19 +1,6 @@
 {
-"updated": "2027-01-02T07:03:26Z",
+"updated": "2027-01-02T09:02:58Z",
 "events": [
-{
-"t": "2026-12-23T09:00:00Z",
-"cur": "CHF",
-"en": "UBS Economic Expectations",
-"imp": 1,
-"f": "",
-"p": "2.3",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "CHF|ubs economic expectations",
-"id": "CHF|ubs economic expectations|2026-12-23T09:00:00Z"
-},
 {
 "t": "2026-12-23T12:00:00Z",
 "cur": "BRL",
