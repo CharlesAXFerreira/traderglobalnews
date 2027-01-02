@@ -1,19 +1,6 @@
 {
-"updated": "2027-01-02T15:31:51Z",
+"updated": "2027-01-02T17:01:07Z",
 "events": [
-{
-"t": "2026-12-23T17:00:00Z",
-"cur": "USD",
-"en": "Natural Gas Storage",
-"imp": 1,
-"f": "-100B",
-"p": "-55B",
-"a": "",
-"src": "ff",
-"allday": false,
-"k": "USD|natural gas storage",
-"id": "USD|natural gas storage|2026-12-23T17:00:00Z"
-},
 {
 "t": "2026-12-23T18:30:00Z",
 "cur": "CAD",
